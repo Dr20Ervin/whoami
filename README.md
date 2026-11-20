@@ -4,7 +4,7 @@ Self-hosted static personal portfolio website for **Vajda Ervin-Olivér**, serve
 
 ## Architecture & Hardening
 
-- **Base Image:** `nginxinc/nginx-unprivileged:1.27-alpine` running strictly as non-root UID/GID `101:101` on port `8080`.
+- **Base Image:** `nginx/nginx-unprivileged:stable-alpine-slim` running strictly as non-root UID/GID `101:101` on port `8080`.
 - **Read-Only Container Compatible:** Built to run with `--read-only`, `--cap-drop=ALL`, `--security-opt=no-new-privileges:true`, and ephemeral `tmpfs` mounts for `/tmp`, `/var/cache/nginx`, and `/var/run`.
 - **Hardened Nginx Configuration (`nginx/default.conf`):**
   - Disables `server_tokens` and directory listings (`autoindex off`).

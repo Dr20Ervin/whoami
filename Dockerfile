@@ -1,4 +1,4 @@
-FROM nginxinc/nginx-unprivileged:1.27-alpine
+FROM nginx/nginx-unprivileged:stable-alpine-slim
 
 LABEL org.opencontainers.image.source="https://github.com/Dr20Ervin/whoami" \
       org.opencontainers.image.url="https://me.205hlab.com" \
@@ -9,7 +9,8 @@ LABEL org.opencontainers.image.source="https://github.com/Dr20Ervin/whoami" \
 
 USER root
 
-RUN rm -rf /usr/share/nginx/html/*
+RUN apk upgrade --no-cache && \
+    rm -rf /usr/share/nginx/html/*
 
 COPY --chown=root:root --chmod=0644 nginx/default.conf /etc/nginx/conf.d/default.conf
 COPY --chown=root:root site/ /usr/share/nginx/html/
