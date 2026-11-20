@@ -1,0 +1,32 @@
+# IDEs & Editors
+.idea/
+.vscode/
+*.iml
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Node / Frontend build artifacts
+node_modules/
+dist/
+.astro/
+.vite/
+.cache/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Environment & secrets
+.env
+.env.*
+*.pem
+*.key
+
+# OS temp files
+.DS_Store
+Thumbs.db
+Desktop.ini
+*~
