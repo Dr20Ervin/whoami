@@ -75,8 +75,10 @@ docker stop whoami-test
 
 ## CI/CD & `Dr20Ervin/205hlab` Integration
 
-- **Pull Requests (`main`):** `.github/workflows/build-and-push.yml` builds the image and scans it with Trivy (`CRITICAL` / `HIGH` severities fail the build) without pushing.
-- **Pushes to `main`:** Builds, scans with Trivy, and pushes to `ghcr.io/dr20ervin/whoami` tagged with both `sha-<short>` and `latest`.
+- **Pull Requests (`main`, `dev`):** `.github/workflows/build-and-push.yml` builds the image and scans it with Trivy (`CRITICAL` / `HIGH` severities fail the build) without pushing.
+- **Pushes to `main`:** Builds, scans with Trivy, and pushes to `ghcr.io/dr20ervin/whoami` tagged with `latest` and `sha-<short>`.
+- **Pushes to `dev`:** Builds, scans with Trivy, and pushes to `ghcr.io/dr20ervin/whoami` tagged with `dev` and `sha-<short>`.
+- **Version Tags (`v*.*.*`):** Builds, scans with Trivy, and pushes to `ghcr.io/dr20ervin/whoami` tagged with `vX.Y.Z`, `vX.Y`, `latest` (for stable releases), and `sha-<short>`.
 - **Homelab Deployment (`Dr20Ervin/205hlab`):** The `205hlab` infrastructure repository deploys `ghcr.io/dr20ervin/whoami` behind **Traefik v3** and **Cloudflare**, routing `https://me.205hlab.com` to container port `8080` and monitoring `/healthz` with hardened container constraints (`read_only: true`, `cap_drop: [ALL]`).
 
 ## Copyright & License — All Rights Reserved
