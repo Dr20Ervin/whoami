@@ -1,30 +1,92 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Page not found — me.205hlab.com">
-  <title>404 Not Found — me.205hlab.com</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="404 Not Found — me.205hlab.com">
+  <meta property="og:title" content="404 Not Found | Vajda Ervin-Olivér">
+  <meta property="og:description" content="The requested resource does not exist on me.205hlab.com.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="whoami">
+  <title>404 Not Found | Vajda Ervin-Olivér</title>
+  <link rel="preload" href="/fonts/ibm-plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/ibm-plex-sans-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/jetbrains-mono-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles.css">
 </head>
-<body>
-  <main class="container">
-    <section class="card" aria-labelledby="error-title">
-      <div class="status-pill status-pill--error">
-        <span>HTTP 404</span>
-      </div>
-      <h1 id="error-title">Page Not Found</h1>
-      <p class="domain">me.205hlab.com</p>
-      <p class="description">
-        The requested resource does not exist on this server.
+<body class="surface-grain">
+<div class="reading-progress" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="/" class="brand"><span class="prompt">$</span> whoami</a>
+    <nav aria-label="Primary">
+      <ul class="nav-links">
+        <li><a href="/"><span class="nav-index">01</span> Home</a></li>
+        <li><a href="/about.html"><span class="nav-index">02</span> About Me</a></li>
+        <li><a href="/projects.html"><span class="nav-index">03</span> Projects</a></li>
+        <li><a href="/journey.html"><span class="nav-index">04</span> My Journey</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="container page-content">
+  <header class="swiss-header">
+    <div class="swiss-header-main">
+      <p class="eyebrow">$ stat requested-path # HTTP 404</p>
+      <h1>Page Not Found</h1>
+      <p class="lead">
+        The requested resource does not exist on <code>me.205hlab.com</code>.
       </p>
-      <div class="actions">
-        <a class="button" href="/">Return to me.205hlab.com</a>
+    </div>
+  </header>
+
+  <section class="swiss-section" aria-labelledby="sec-recovery">
+    <div class="section-rail">
+      <span class="rail-index">01 / NAVIGATION</span>
+      <h2 id="sec-recovery">Where to go</h2>
+      <p class="rail-meta">Main Pages</p>
+    </div>
+    <div class="section-body">
+      <div class="hairline-grid">
+        <article class="hairline-cell">
+          <div class="cell-head">
+            <span>404</span>
+            <span class="cell-tag">NOT FOUND</span>
+          </div>
+          <div class="cell-body">
+            <h3>Where would you like to go?</h3>
+            <p>
+              Check the URL for typos or navigate back to one of the main pages below.
+            </p>
+            <div class="term-actions">
+              <a href="/" class="term-link btn-tactile">[ ./home ]</a>
+              <a href="/about.html" class="term-link btn-tactile">[ ./about ]</a>
+              <a href="/projects.html" class="term-link btn-tactile">[ ./projects ]</a>
+              <a href="/journey.html" class="term-link btn-tactile">[ ./journey ]</a>
+            </div>
+          </div>
+          <div class="cell-foot">
+            <span>me.205hlab.com</span>
+            <span>HTTP 404</span>
+          </div>
+        </article>
       </div>
-      <footer class="footer">
-        <span>&copy; 2026 Vajda Ervin-Olivér. All rights reserved.</span>
-      </footer>
-    </section>
-  </main>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="footer-copy">&copy; 2026 Vajda Ervin-Olivér. All Rights Reserved.</p>
+    <div class="footer-links">
+      <a href="https://github.com/Dr20Ervin" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://www.linkedin.com/in/ervin-vajda-970436152" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="/healthz">/healthz</a>
+    </div>
+  </div>
+</footer>
 </body>
 </html>

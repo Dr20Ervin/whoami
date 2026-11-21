@@ -1,30 +1,153 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Personal portfolio of Vajda Ervin-Olivér — me.205hlab.com">
-  <title>Vajda Ervin-Olivér — me.205hlab.com</title>
-  <link rel="stylesheet" href="/styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Lorem ipsum dolor sit amet, consectetur adipiscing elit — Vajda Ervin-Olivér.">
+  <meta property="og:title" content="whoami | Vajda Ervin-Olivér">
+  <meta property="og:description" content="Lorem ipsum dolor sit amet, consectetur adipiscing elit — Vajda Ervin-Olivér.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://me.205hlab.com/">
+  <meta property="og:site_name" content="whoami">
+  <title>whoami | Vajda Ervin-Olivér</title>
+  <link rel="preload" href="fonts/ibm-plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/ibm-plex-sans-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/jetbrains-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
 </head>
-<body>
-  <main class="container">
-    <section class="card" aria-labelledby="site-title">
-      <div class="status-pill">
-        <span class="status-dot" aria-hidden="true"></span>
-        <span>ONLINE · 205HLAB</span>
+<body class="page-home surface-grain">
+<div class="reading-progress" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="index.html" class="brand"><span class="prompt">$</span> whoami</a>
+    <nav aria-label="Primary">
+      <ul class="nav-links">
+        <li><a href="index.html" aria-current="page"><span class="nav-index">01</span> Home</a></li>
+        <li><a href="about.html"><span class="nav-index">02</span> About Me</a></li>
+        <li><a href="projects.html"><span class="nav-index">03</span> Projects</a></li>
+        <li><a href="journey.html"><span class="nav-index">04</span> My Journey</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="split-hero">
+  <section class="split-left" aria-label="Terminal introduction">
+    <div class="terminal">
+      <div class="terminal-bar">
+        <div class="terminal-bar-left">
+          <span class="dot dot-red" aria-hidden="true"></span>
+          <span class="dot dot-yellow" aria-hidden="true"></span>
+          <span class="dot dot-green" aria-hidden="true"></span>
+          <span class="terminal-title">ervin@me.205hlab.com: ~</span>
+        </div>
       </div>
-      <h1 id="site-title">Vajda Ervin-Olivér</h1>
-      <p class="domain">me.205hlab.com</p>
-      <p class="description">
-        Personal portfolio site in active development. Currently verifying the
-        hardened container runtime and automated CI/CD delivery pipeline behind
-        Traefik v3 and Cloudflare.
-      </p>
-      <footer class="footer">
-        <span>&copy; 2026 Vajda Ervin-Olivér. All rights reserved.</span>
-      </footer>
-    </section>
-  </main>
+
+      <div class="terminal-body">
+        <div class="term-line">
+          <span class="term-prompt">&gt;</span>
+          <span class="cmd cmd-1">whoami</span>
+        </div>
+        <h1 class="term-output out-1">Vajda Ervin-Olivér</h1>
+
+        <div class="term-line line-2">
+          <span class="term-prompt">&gt;</span>
+          <span class="cmd cmd-2">cat Introduction.txt</span>
+        </div>
+        <div class="term-output out-2">
+          <p>
+            <strong>Lorem ipsum</strong> dolor sit amet, consectetur adipiscing elit. Dictum vitae semper nullam eros sociosqu suscipit quis auctor mi metus dignissim tincidunt eget. Varius eget ultrices molestie nunc ultricies justo euismod donec malesuada massa rhoncus nullam id.
+          </p>
+          <p>
+            Nascetur cubilia tincidunt mi sodales erat himenaeos aenean eu montes nisi eros elit eu. Fermentum iaculis sed posuere metus <code>dictum</code> dapibus blandit ligula aptent penatibus donec eleifend ante.
+          </p>
+          <div class="term-actions">
+            <a href="projects.html" class="term-link btn-tactile">[ ./projects ]</a>
+            <a href="journey.html" class="term-link btn-tactile">[ ./journey ]</a>
+            <a href="about.html" class="term-link btn-tactile">[ ./about ]</a>
+          </div>
+        </div>
+
+        <div class="term-line line-3">
+          <span class="term-prompt">&gt;</span>
+          <span class="cursor" aria-hidden="true"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="split-right" aria-label="Profile and social links">
+    <div class="console-unit">
+      <div class="console-bar">
+        <span>PROFILE</span>
+        <span class="status-indicator"><span class="status-pip" aria-hidden="true"></span> LOREM IPSUM</span>
+      </div>
+
+      <div class="avatar-chassis">
+        <div class="avatar-frame">
+          <!-- Rectangular personal photo: <img src="assets/me.webp" width="196" height="196" alt="Vajda Ervin-Olivér"> -->
+          <!-- Circular GitHub avatar (add "avatar-frame-circle" to .avatar-frame): <img src="assets/avatar.webp" width="196" height="196" alt="Vajda Ervin-Olivér"> -->
+          <span class="avatar-placeholder">VE</span>
+        </div>
+      </div>
+
+      <div class="telemetry-grid">
+        <div class="telemetry-cell">
+          <span class="telemetry-key">LOREM</span>
+          <span class="telemetry-val telemetry-val-accent">IPSUM DOLOR</span>
+        </div>
+        <div class="telemetry-cell">
+          <span class="telemetry-key">SIT AMET</span>
+          <span class="telemetry-val">CONSECTETUR</span>
+        </div>
+        <div class="telemetry-cell">
+          <span class="telemetry-key">ADIPISCING</span>
+          <span class="telemetry-val">DICTUM VITAE</span>
+        </div>
+        <div class="telemetry-cell">
+          <span class="telemetry-key">SEMPER</span>
+          <span class="telemetry-val">NULLAM EROS</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="socials-block">
+      <div class="socials-header">
+        <span>My Socials</span>
+      </div>
+      <div class="socials-grid">
+        <a href="https://github.com/Dr20Ervin" target="_blank" rel="noopener noreferrer" class="social-btn">
+          <span>GitHub</span>
+          <span class="social-arrow" aria-hidden="true">→</span>
+        </a>
+        <a href="https://www.linkedin.com/in/ervin-vajda-970436152" target="_blank" rel="noopener noreferrer" class="social-btn">
+          <span>LinkedIn</span>
+          <span class="social-arrow" aria-hidden="true">→</span>
+        </a>
+        <a href="mailto:dr20ervin@outlook.com" class="social-btn">
+          <span>Email</span>
+          <span class="social-arrow" aria-hidden="true">→</span>
+        </a>
+        <a href="https://status.205hlab.com" target="_blank" rel="noopener noreferrer" class="social-btn">
+          <span>Status</span>
+          <span class="social-arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="footer-copy">&copy; 2026 Vajda Ervin-Olivér. All Rights Reserved.</p>
+    <div class="footer-links">
+      <a href="https://github.com/Dr20Ervin" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://www.linkedin.com/in/ervin-vajda-970436152" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="/healthz">/healthz</a>
+    </div>
+  </div>
+</footer>
 </body>
 </html>
