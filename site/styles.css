@@ -1078,9 +1078,7 @@ th,
 }
 
 .edu-cell-left:hover::after,
-.edu-cell-left:focus-within::after,
-.edu-cell-right:hover::after,
-.edu-cell-right:focus-within::after {
+.edu-cell-right:hover::after {
   pointer-events: auto;
 }
 
@@ -1141,36 +1139,30 @@ th,
   color: var(--primary);
 }
 
-.edu-cell:hover,
-.edu-cell:focus-within {
+.edu-cell:hover {
   z-index: 10;
   background-color: var(--surface);
   border-color: var(--border);
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
 }
 
-.edu-cell-left:hover,
-.edu-cell-left:focus-within {
+.edu-cell-left:hover {
   transform: translateX(212px);
 }
 
-.edu-cell-right:hover,
-.edu-cell-right:focus-within {
+.edu-cell-right:hover {
   transform: translateX(-212px);
 }
 
 .edu-cell-left:hover .edu-popup-left,
-.edu-cell-left:focus-within .edu-popup-left,
-.edu-cell-right:hover .edu-popup-right,
-.edu-cell-right:focus-within .edu-popup-right {
+.edu-cell-right:hover .edu-popup-right {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
   transform: translateX(0);
 }
 
-.edu-grid:has(.edu-cell:hover) .edu-cell:not(:hover),
-.edu-grid:has(.edu-cell:focus-within) .edu-cell:not(:focus-within) {
+.edu-grid:has(.edu-cell:hover) .edu-cell:not(:hover) {
   opacity: 0.25;
   filter: blur(3px);
 }
