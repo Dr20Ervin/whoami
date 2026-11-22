@@ -30,8 +30,9 @@ Self-hosted static personal portfolio website for **Vajda Ervin-Olivér**, serve
 ├── nginx/
 │   └── default.conf            # Hardened unprivileged Nginx server configuration
 ├── site/
-│   ├── assets/                 # Static media & photos (e.g. me.webp, avatar.webp)
-│   │   └── icons/              # Self-hosted monochrome SVG social & UI icons
+│   ├── assets/                 # Static media & icons
+│   │   ├── icons/              # Self-hosted monochrome SVG social & UI icons
+│   │   └── images/             # Optimized WebP profile & site imagery (me.webp)
 │   ├── fonts/                  # Self-hosted subsetted WOFF2 fonts (IBM Plex Sans & JetBrains Mono)
 │   ├── 404.html                # Custom 404 error page
 │   ├── about.html              # About Me & technical overview page

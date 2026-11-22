@@ -630,8 +630,8 @@ th,
 
 .avatar-frame {
   position: relative;
-  width: 196px;
-  height: 196px;
+  width: 221px;
+  height: 221px;
   aspect-ratio: 1 / 1;
   background-color: var(--surface);
   border: 1px solid var(--border);
@@ -681,6 +681,10 @@ th,
   color: var(--foreground);
   letter-spacing: 0.06em;
   font-variant-numeric: tabular-nums;
+}
+
+.avatar-frame img ~ .avatar-placeholder {
+  display: none;
 }
 
 .telemetry-grid {
