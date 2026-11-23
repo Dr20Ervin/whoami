@@ -1167,6 +1167,49 @@ th,
   filter: blur(3px);
 }
 
+.edu-extra {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.edu-extra-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding: 0.55rem 1.25rem;
+  background-color: var(--background);
+  border-bottom: 1px solid var(--border);
+  font-family: var(--font-mono), monospace;
+  font-size: var(--text-xs);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted-foreground);
+}
+
+.edu-extra-body {
+  position: relative;
+  padding: 1.25rem 1.5rem;
+  background-color: var(--surface);
+  border-left: 2px solid var(--primary);
+}
+
+.edu-extra-body p {
+  max-width: none;
+  color: var(--muted-foreground);
+  font-size: var(--text-base);
+  line-height: 1.65;
+}
+
+.edu-extra-body strong {
+  color: var(--foreground);
+  font-weight: 700;
+}
+
 .metric-cell {
   padding: 1.35rem 1.25rem;
   background-color: var(--background);
