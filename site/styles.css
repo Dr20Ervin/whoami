@@ -947,9 +947,17 @@ th,
   background-color: var(--background);
 }
 
+.hairline-cell-compact {
+  grid-row: span 2;
+}
+
 @supports not (grid-template-rows: subgrid) {
   .hairline-cell {
     grid-template-rows: auto 1fr auto;
+  }
+
+  .hairline-cell-compact {
+    grid-template-rows: auto 1fr;
   }
 }
 
@@ -992,6 +1000,7 @@ th,
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: var(--space-3);
 }
 
 .edu-cell {
