@@ -223,18 +223,24 @@
     </div>
   </section>
 
-  <section class="swiss-section" aria-labelledby="sec-status">
+  <section class="swiss-section" aria-labelledby="sec-habits">
     <div class="section-rail">
       <span class="rail-index">03 / SECTION</span>
-      <h2 id="sec-status">Sollicitudin Placerat</h2>
+      <h2 id="sec-habits">How I Build</h2>
     </div>
     <div class="section-body">
       <div class="ledger-table">
         <div class="ledger-row">
-          <span class="ledger-id">01</span>
-          <span class="ledger-title">Consectetur Orci Mattis</span>
-          <span class="ledger-desc">Consectetur orci mattis vel sollicitudin placerat neque elementum duis vivamus vestibulum dolor tortor euismod.</span>
-          <span class="ledger-arrow">Lorem</span>
+          <span class="ledger-id">01 · ISOLATE</span>
+          <span class="ledger-title">Isolate critical services</span>
+          <span class="ledger-desc">If people at home rely on DNS or smart-home automation, it shouldn’t go offline each time a compute host is rebooted for maintenance. I segregate core network services from experimental tasks to make sure an experiment doesn’t bring the network down.</span>
+          <span class="ledger-arrow">Fault Domains</span>
+        </div>
+        <div class="ledger-row">
+          <span class="ledger-id">02 · VERIFY</span>
+          <span class="ledger-title">Untested backups don’t count</span>
+          <span class="ledger-desc">Backup archives on disk do not serve much purpose if restoring fails during a real disaster. I perform automated test-restores in disposable containers to verify my PostgreSQL schemas and checksums, use ZFS snapshots together with UPS-enabled graceful shutdowns, and keep versioned disaster recovery documentation.</span>
+          <span class="ledger-arrow">Data &amp; Recovery</span>
         </div>
         <div class="ledger-row">
           <span class="ledger-id">02</span>
