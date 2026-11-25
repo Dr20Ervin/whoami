@@ -40,7 +40,7 @@
       <p class="eyebrow">$ cat about.md</p>
       <h1>About Me</h1>
       <p class="lead">
-        I am an <strong>engineering student</strong> in my second year at UTCN in Cluj-Napoca. Over the last <strong>five years</strong>, I have built and broken a variety of Linux servers and VMs, home networks, and hardware in my personal lab. I have learned the most from my desire not to be dependent on third-party clouds for storage and my interest in seeing how things really work under the hood. Currently, I am searching for a <strong>Junior DevOps, SysAdmin, or Infrastructure Engineering</strong> position.
+        I’m a second-year <strong>engineering student</strong> at UTCN in Cluj-Napoca. Over the last <strong>five years</strong>, I have built and broken a variety of Linux servers and VMs, home networks, and hardware in my personal lab. I have learned most from my desire to avoid third-party cloud dependencies for storage and my interest in seeing how things really work under the hood. Currently, I am searching for a <strong>Junior DevOps, SysAdmin, or Infrastructure Engineering</strong> position.
       </p>
     </div>
     <aside class="swiss-header-ledger" aria-label="Summary details">
@@ -156,9 +156,17 @@
       <span class="rail-index">02 / SECTION</span>
       <h2 id="sec-pillars">What I Work With</h2>
     </div>
-    <div class="section-body">
-      <div class="hairline-grid hairline-grid-3">
-        <article class="hairline-cell hairline-cell-compact">
+    <div class="section-body pillars-scope">
+      <div class="pillar-filter" role="radiogroup" aria-label="Filter technical areas">
+        <input type="radio" name="pillar-filter" id="filter-all" class="sr-only" checked>
+        <label for="filter-all" class="filter-tab">All <span class="filter-count">06</span></label>
+        <input type="radio" name="pillar-filter" id="filter-infra" class="sr-only">
+        <label for="filter-infra" class="filter-tab">Infra &amp; Net <span class="filter-count">03</span></label>
+        <input type="radio" name="pillar-filter" id="filter-hardware" class="sr-only">
+        <label for="filter-hardware" class="filter-tab">Hardware &amp; Power <span class="filter-count">03</span></label>
+      </div>
+      <div class="hairline-grid hairline-grid-3 pillars-grid">
+        <article class="hairline-cell hairline-cell-compact pillar-cell" data-group="infra">
           <div class="cell-head">
             <span>01</span>
             <span class="cell-tag">INFRASTRUCTURE</span>
@@ -169,7 +177,7 @@
           </div>
         </article>
 
-        <article class="hairline-cell hairline-cell-compact">
+        <article class="hairline-cell hairline-cell-compact pillar-cell" data-group="infra">
           <div class="cell-head">
             <span>02</span>
             <span class="cell-tag">EDGE &amp; SECURITY</span>
@@ -180,7 +188,7 @@
           </div>
         </article>
 
-        <article class="hairline-cell hairline-cell-compact">
+        <article class="hairline-cell hairline-cell-compact pillar-cell" data-group="infra">
           <div class="cell-head">
             <span>03</span>
             <span class="cell-tag">SYSTEMS &amp; DATA</span>
@@ -191,7 +199,7 @@
           </div>
         </article>
 
-        <article class="hairline-cell hairline-cell-compact">
+        <article class="hairline-cell hairline-cell-compact pillar-cell" data-group="hardware">
           <div class="cell-head">
             <span>04</span>
             <span class="cell-tag">COMPUTE &amp; TUNING</span>
@@ -202,7 +210,7 @@
           </div>
         </article>
 
-        <article class="hairline-cell hairline-cell-compact">
+        <article class="hairline-cell hairline-cell-compact pillar-cell" data-group="hardware">
           <div class="cell-head">
             <span>05</span>
             <span class="cell-tag">ELECTRONICS &amp; IOT</span>
@@ -213,7 +221,7 @@
           </div>
         </article>
 
-        <article class="hairline-cell hairline-cell-compact">
+        <article class="hairline-cell hairline-cell-compact pillar-cell" data-group="hardware">
           <div class="cell-head">
             <span>06</span>
             <span class="cell-tag">POWER &amp; CONTROL</span>
@@ -233,10 +241,10 @@
       <h2 id="sec-habits">How I Build</h2>
     </div>
     <div class="section-body">
-      <div class="ledger-table">
+      <div class="ledger-table ledger-table-even">
         <div class="ledger-row">
           <span class="ledger-id">01 · ISOLATE</span>
-          <span class="ledger-title">Isolate critical services</span>
+          <span class="ledger-title">Separate critical services</span>
           <span class="ledger-desc">If people at home rely on DNS or smart-home automation, it shouldn’t go offline each time a compute host is rebooted for maintenance. I segregate core network services from experimental tasks to make sure an experiment doesn’t bring the network down.</span>
           <span class="ledger-arrow">Fault Domains</span>
         </div>
@@ -292,7 +300,7 @@
           <div class="cell-body">
             <h3>What I’m Exploring Next</h3>
             <p>
-              Alongside second-year ETTI classes in signals, computer architecture, and communication networks, I’m spending lab time on multi-node orchestration (K3s/Kubernetes), declarative infrastructure as code, and sharper Prometheus and Grafana alerting.
+              Alongside second-year ETTI classes in signals, computer architecture, and communication networks, I’m spending lab time on multi-node orchestration (K3s/Kubernetes), declarative infrastructure as code, and experimenting with enterprise tools such as Ansible and many more.
             </p>
             <div class="term-actions">
               <a href="projects.html" class="term-link btn-tactile">[ ./projects ]</a>
