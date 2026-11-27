@@ -514,57 +514,86 @@
             <h3>Architecture Decision Records</h3>
             <span class="cell-tag" data-sync="adr-count">7 ACCEPTED</span>
           </div>
-          <ul class="doc-list" data-sync="adr-list">
-            <li>
-              <a href="https://github.com/Dr20Ervin/205hlab/blob/main/docs/adr/ADR-001-centralized-postgresql-18.md" target="_blank" rel="noopener noreferrer" class="doc-item">
-                <span class="doc-id">ADR-001</span>
-                <span class="doc-title">Centralize Relational Application Data on a Hardened PostgreSQL 18 Instance</span>
-                <span class="doc-meta">Data Tier &#8599;</span>
-              </a>
-            </li>
-            <li>
-              <a href="https://github.com/Dr20Ervin/205hlab/blob/main/docs/adr/ADR-002-authentik-unified-iam.md" target="_blank" rel="noopener noreferrer" class="doc-item">
-                <span class="doc-id">ADR-002</span>
-                <span class="doc-title">Enforce Unified Zero-Trust IAM with Authentik (Native OIDC &amp; Traefik ForwardAuth)</span>
-                <span class="doc-meta">Security &#8599;</span>
-              </a>
-            </li>
-            <li>
-              <a href="https://github.com/Dr20Ervin/205hlab/blob/main/docs/adr/ADR-003-split-horizon-technitium-dns.md" target="_blank" rel="noopener noreferrer" class="doc-item">
-                <span class="doc-id">ADR-003</span>
-                <span class="doc-title">Deploy Split-Horizon Technitium DNS with RFC Catalog Zone HA Replication</span>
-                <span class="doc-meta">Networking &#8599;</span>
-              </a>
-            </li>
-            <li>
-              <a href="https://github.com/Dr20Ervin/205hlab/blob/main/docs/adr/ADR-004-dockhand-gitops-continuous-deployment.md" target="_blank" rel="noopener noreferrer" class="doc-item">
-                <span class="doc-id">ADR-004</span>
-                <span class="doc-title">Adopt Dockhand for GitOps Continuous Deployment and Zero-Plaintext Secret Injection</span>
-                <span class="doc-meta">CI/CD &#8599;</span>
-              </a>
-            </li>
-            <li>
-              <a href="https://github.com/Dr20Ervin/205hlab/blob/main/docs/adr/ADR-005-decouple-smart-home-haos-appliance.md" target="_blank" rel="noopener noreferrer" class="doc-item">
-                <span class="doc-id">ADR-005</span>
-                <span class="doc-title">Decouple Smart Home Infrastructure (HAOS) and Auxiliary DNS onto a Dedicated Hardware Appliance</span>
-                <span class="doc-meta">Hardware &#8599;</span>
-              </a>
-            </li>
-            <li>
-              <a href="https://github.com/Dr20Ervin/205hlab/blob/main/docs/adr/ADR-006-dual-instance-uptime-kuma-monitoring.md" target="_blank" rel="noopener noreferrer" class="doc-item">
-                <span class="doc-id">ADR-006</span>
-                <span class="doc-title">Deploy Dual-Instance Uptime Kuma Monitoring Topology with Dedicated MariaDB and Out-of-Band HAOS Watchdog</span>
-                <span class="doc-meta">Observability &#8599;</span>
-              </a>
-            </li>
-            <li>
-              <a href="https://github.com/Dr20Ervin/205hlab/blob/main/docs/adr/ADR-007-replace-flaresolverr-with-byparr.md" target="_blank" rel="noopener noreferrer" class="doc-item">
-                <span class="doc-id">ADR-007</span>
-                <span class="doc-title">Replace FlareSolverr with Byparr (Camoufox) for Prowlarr Indexer Challenge Bypass</span>
-                <span class="doc-meta">Media Automation &#8599;</span>
-              </a>
-            </li>
-          </ul>
+          <div class="doc-pager" data-sync="adr-body">
+            <input type="radio" name="adr-page" id="adr-page-1" class="sr-only" data-page-radio="1" checked>
+            <input type="radio" name="adr-page" id="adr-page-2" class="sr-only" data-page-radio="2">
+            <input type="radio" name="adr-page" id="adr-page-all" class="sr-only" data-page-radio="all">
+            <ul class="doc-list doc-page" data-page="1">
+              <li>
+                <a href="https://github.com/Dr20Ervin/205hlab/blob/main/docs/adr/ADR-001-centralized-postgresql-18.md" target="_blank" rel="noopener noreferrer" class="doc-item">
+                  <span class="doc-id">ADR-001</span>
+                  <span class="doc-title">Centralize Relational Application Data on a Hardened PostgreSQL 18 Instance</span>
+                  <span class="doc-meta">Data Tier &#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://github.com/Dr20Ervin/205hlab/blob/main/docs/adr/ADR-002-authentik-unified-iam.md" target="_blank" rel="noopener noreferrer" class="doc-item">
+                  <span class="doc-id">ADR-002</span>
+                  <span class="doc-title">Enforce Unified Zero-Trust IAM with Authentik (Native OIDC &amp; Traefik ForwardAuth)</span>
+                  <span class="doc-meta">Security &#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://github.com/Dr20Ervin/205hlab/blob/main/docs/adr/ADR-003-split-horizon-technitium-dns.md" target="_blank" rel="noopener noreferrer" class="doc-item">
+                  <span class="doc-id">ADR-003</span>
+                  <span class="doc-title">Deploy Split-Horizon Technitium DNS with RFC Catalog Zone HA Replication</span>
+                  <span class="doc-meta">Networking &#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://github.com/Dr20Ervin/205hlab/blob/main/docs/adr/ADR-004-dockhand-gitops-continuous-deployment.md" target="_blank" rel="noopener noreferrer" class="doc-item">
+                  <span class="doc-id">ADR-004</span>
+                  <span class="doc-title">Adopt Dockhand for GitOps Continuous Deployment and Zero-Plaintext Secret Injection</span>
+                  <span class="doc-meta">CI/CD &#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://github.com/Dr20Ervin/205hlab/blob/main/docs/adr/ADR-005-decouple-smart-home-haos-appliance.md" target="_blank" rel="noopener noreferrer" class="doc-item">
+                  <span class="doc-id">ADR-005</span>
+                  <span class="doc-title">Decouple Smart Home Infrastructure (HAOS) and Auxiliary DNS onto a Dedicated Hardware Appliance</span>
+                  <span class="doc-meta">Hardware &#8599;</span>
+                </a>
+              </li>
+            </ul>
+            <ul class="doc-list doc-page" data-page="2">
+              <li>
+                <a href="https://github.com/Dr20Ervin/205hlab/blob/main/docs/adr/ADR-006-dual-instance-uptime-kuma-monitoring.md" target="_blank" rel="noopener noreferrer" class="doc-item">
+                  <span class="doc-id">ADR-006</span>
+                  <span class="doc-title">Deploy Dual-Instance Uptime Kuma Monitoring Topology with Dedicated MariaDB and Out-of-Band HAOS Watchdog</span>
+                  <span class="doc-meta">Observability &#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://github.com/Dr20Ervin/205hlab/blob/main/docs/adr/ADR-007-replace-flaresolverr-with-byparr.md" target="_blank" rel="noopener noreferrer" class="doc-item">
+                  <span class="doc-id">ADR-007</span>
+                  <span class="doc-title">Replace FlareSolverr with Byparr (Camoufox) for Prowlarr Indexer Challenge Bypass</span>
+                  <span class="doc-meta">Media Automation &#8599;</span>
+                </a>
+              </li>
+            </ul>
+            <nav class="doc-pager-bar" data-page="1" aria-label="Architecture Decision Records pagination">
+              <span class="doc-pager-nav">
+                <span class="pager-btn pager-btn-disabled" aria-disabled="true">&lt;</span>
+                <span class="pager-status">1 / 2</span>
+                <label for="adr-page-2" class="pager-btn" aria-label="Next page">&gt;</label>
+              </span>
+              <label for="adr-page-all" class="pager-btn">[ All ]</label>
+            </nav>
+            <nav class="doc-pager-bar" data-page="2" aria-label="Architecture Decision Records pagination">
+              <span class="doc-pager-nav">
+                <label for="adr-page-1" class="pager-btn" aria-label="Previous page">&lt;</label>
+                <span class="pager-status">2 / 2</span>
+                <span class="pager-btn pager-btn-disabled" aria-disabled="true">&gt;</span>
+              </span>
+              <label for="adr-page-all" class="pager-btn">[ All ]</label>
+            </nav>
+            <nav class="doc-pager-bar" data-page="all" aria-label="Architecture Decision Records pagination">
+              <span class="doc-pager-nav">
+                <span class="pager-status">Showing all 7</span>
+              </span>
+              <label for="adr-page-1" class="pager-btn pager-btn-active">[ Paginate ]</label>
+            </nav>
+          </div>
           <div class="docs-panel-foot">
             <a href="https://github.com/Dr20Ervin/205hlab/blob/main/docs/adr/README.md" target="_blank" rel="noopener noreferrer" class="term-link">[ View ADR Index in GitHub &#8599; ]</a>
           </div>
@@ -575,43 +604,45 @@
             <h3>Operational Runbooks</h3>
             <span class="cell-tag" data-sync="runbook-count">5 PROCEDURES</span>
           </div>
-          <ul class="doc-list" data-sync="runbook-list">
-            <li>
-              <a href="https://github.com/Dr20Ervin/205hlab/blob/main/docs/runbooks/disaster-recovery.md" target="_blank" rel="noopener noreferrer" class="doc-item">
-                <span class="doc-id">SOP-01</span>
-                <span class="doc-title">PostgreSQL 18 Restore Verification (databasus-verifier), Single-App Rollback, &amp; Bare-Metal Rebuild</span>
-                <span class="doc-meta">RTO &lt; 15m &#8599;</span>
-              </a>
-            </li>
-            <li>
-              <a href="https://github.com/Dr20Ervin/205hlab/blob/main/docs/runbooks/iam-and-ingress-recovery.md" target="_blank" rel="noopener noreferrer" class="doc-item">
-                <span class="doc-id">SOP-02</span>
-                <span class="doc-title">Authentik Lockout (ak create_recovery_key), ForwardAuth / OIDC Triage, ${MNGT_IP} Bypass, &amp; ACME TLS</span>
-                <span class="doc-meta">RTO &lt; 5m &#8599;</span>
-              </a>
-            </li>
-            <li>
-              <a href="https://github.com/Dr20Ervin/205hlab/blob/main/docs/runbooks/dns-failover-and-sync.md" target="_blank" rel="noopener noreferrer" class="doc-item">
-                <span class="doc-id">SOP-03</span>
-                <span class="doc-title">Technitium Split-Horizon Failover (technitium-aux), RFC Catalog Zone AXFR Sync, &amp; DNSSEC</span>
-                <span class="doc-meta">RTO 0m &#8599;</span>
-              </a>
-            </li>
-            <li>
-              <a href="https://github.com/Dr20Ervin/205hlab/blob/main/docs/runbooks/stack-upgrade-and-rollback.md" target="_blank" rel="noopener noreferrer" class="doc-item">
-                <span class="doc-id">SOP-04</span>
-                <span class="doc-title">FreshRSS Release Sentinel → Databasus Pre-Upgrade Snapshot → Dockhand GitOps → Rollback &amp; Hawser</span>
-                <span class="doc-meta">RTO &lt; 5m &#8599;</span>
-              </a>
-            </li>
-            <li>
-              <a href="https://github.com/Dr20Ervin/205hlab/blob/main/docs/runbooks/power-outage-and-storage-health.md" target="_blank" rel="noopener noreferrer" class="doc-item">
-                <span class="doc-id">SOP-05</span>
-                <span class="doc-title">APC Back-UPS XS 950U Events, Post-Outage Boot, OpenZFS Scrubs, S.M.A.R.T., &amp; PG18 Checksums</span>
-                <span class="doc-meta">RTO &lt; 15m &#8599;</span>
-              </a>
-            </li>
-          </ul>
+          <div class="doc-pager" data-sync="runbook-body">
+            <ul class="doc-list">
+              <li>
+                <a href="https://github.com/Dr20Ervin/205hlab/blob/main/docs/runbooks/disaster-recovery.md" target="_blank" rel="noopener noreferrer" class="doc-item">
+                  <span class="doc-id">SOP-01</span>
+                  <span class="doc-title">PostgreSQL 18 Restore Verification (databasus-verifier), Single-App Rollback, &amp; Bare-Metal Rebuild</span>
+                  <span class="doc-meta">RTO &lt; 15m &#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://github.com/Dr20Ervin/205hlab/blob/main/docs/runbooks/iam-and-ingress-recovery.md" target="_blank" rel="noopener noreferrer" class="doc-item">
+                  <span class="doc-id">SOP-02</span>
+                  <span class="doc-title">Authentik Lockout (ak create_recovery_key), ForwardAuth / OIDC Triage, ${MNGT_IP} Bypass, &amp; ACME TLS</span>
+                  <span class="doc-meta">RTO &lt; 5m &#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://github.com/Dr20Ervin/205hlab/blob/main/docs/runbooks/dns-failover-and-sync.md" target="_blank" rel="noopener noreferrer" class="doc-item">
+                  <span class="doc-id">SOP-03</span>
+                  <span class="doc-title">Technitium Split-Horizon Failover (technitium-aux), RFC Catalog Zone AXFR Sync, &amp; DNSSEC</span>
+                  <span class="doc-meta">RTO 0m &#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://github.com/Dr20Ervin/205hlab/blob/main/docs/runbooks/stack-upgrade-and-rollback.md" target="_blank" rel="noopener noreferrer" class="doc-item">
+                  <span class="doc-id">SOP-04</span>
+                  <span class="doc-title">FreshRSS Release Sentinel → Databasus Pre-Upgrade Snapshot → Dockhand GitOps → Rollback &amp; Hawser</span>
+                  <span class="doc-meta">RTO &lt; 5m &#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://github.com/Dr20Ervin/205hlab/blob/main/docs/runbooks/power-outage-and-storage-health.md" target="_blank" rel="noopener noreferrer" class="doc-item">
+                  <span class="doc-id">SOP-05</span>
+                  <span class="doc-title">APC Back-UPS XS 950U Events, Post-Outage Boot, OpenZFS Scrubs, S.M.A.R.T., &amp; PG18 Checksums</span>
+                  <span class="doc-meta">RTO &lt; 15m &#8599;</span>
+                </a>
+              </li>
+            </ul>
+          </div>
           <div class="docs-panel-foot">
             <a href="https://github.com/Dr20Ervin/205hlab/blob/main/docs/runbooks/README.md" target="_blank" rel="noopener noreferrer" class="term-link">[ View Runbooks Index in GitHub &#8599; ]</a>
           </div>

@@ -16,6 +16,9 @@ BLOB_BASE_URL = "https://github.com/Dr20Ervin/205hlab/blob/main"
 ADR_README_REL = "docs/adr/README.md"
 RUNBOOKS_README_REL = "docs/runbooks/README.md"
 
+ITEMS_PER_PAGE = 5
+MAX_PAGES = 12
+
 ADR_ROW_RE = re.compile(
     r"^\|\s*\*\*\[(?P<id>[^\]]+)\]\((?P<href>[^)]+)\)\*\*\s*"
     r"\|\s*(?P<title>[^|]+?)\s*"
@@ -134,6 +137,17 @@ def parse_runbooks(markdown: str) -> list[DocEntry]:
     return entries
 
 
+def _chunk_entries(entries: list[DocEntry]) -> list[list[DocEntry]]:
+    chunks = [
+        entries[i : i + ITEMS_PER_PAGE]
+        for i in range(0, len(entries), ITEMS_PER_PAGE)
+    ]
+    if len(chunks) > MAX_PAGES:
+        overflow = [entry for group in chunks[MAX_PAGES:] for entry in group]
+        chunks = chunks[: MAX_PAGES - 1] + [chunks[MAX_PAGES - 1] + overflow]
+    return chunks
+
+
 def _render_list_items(entries: list[DocEntry]) -> str:
     blocks: list[str] = []
     for entry in entries:
@@ -144,17 +158,89 @@ def _render_list_items(entries: list[DocEntry]) -> str:
         blocks.append(
             "\n".join(
                 [
-                    "            <li>",
-                    f'              <a href="{url}" target="_blank" rel="noopener noreferrer" class="doc-item">',
-                    f'                <span class="doc-id">{doc_id}</span>',
-                    f'                <span class="doc-title">{title}</span>',
-                    f'                <span class="doc-meta">{meta} &#8599;</span>',
-                    "              </a>",
-                    "            </li>",
+                    "              <li>",
+                    f'                <a href="{url}" target="_blank" rel="noopener noreferrer" class="doc-item">',
+                    f'                  <span class="doc-id">{doc_id}</span>',
+                    f'                  <span class="doc-title">{title}</span>',
+                    f'                  <span class="doc-meta">{meta} &#8599;</span>',
+                    "                </a>",
+                    "              </li>",
                 ]
             )
         )
     return "\n".join(blocks)
+
+
+def _render_paginated_body(
+    entries: list[DocEntry], prefix: str, aria_label: str
+) -> str:
+    pages = _chunk_entries(entries)
+    total_pages = len(pages)
+    if total_pages == 1:
+        return "\n".join(
+            [
+                '            <ul class="doc-list">',
+                _render_list_items(pages[0]),
+                "            </ul>",
+            ]
+        )
+
+    parts: list[str] = []
+    for page_num in range(1, total_pages + 1):
+        checked_attr = " checked" if page_num == 1 else ""
+        parts.append(
+            f'            <input type="radio" name="{prefix}-page" id="{prefix}-page-{page_num}" class="sr-only" data-page-radio="{page_num}"{checked_attr}>'
+        )
+    parts.append(
+        f'            <input type="radio" name="{prefix}-page" id="{prefix}-page-all" class="sr-only" data-page-radio="all">'
+    )
+
+    for page_num, page_entries in enumerate(pages, start=1):
+        parts.extend(
+            [
+                f'            <ul class="doc-list doc-page" data-page="{page_num}">',
+                _render_list_items(page_entries),
+                "            </ul>",
+            ]
+        )
+
+    escaped_label = html.escape(aria_label, quote=True)
+    for page_num in range(1, total_pages + 1):
+        prev_ctrl = (
+            '                <span class="pager-btn pager-btn-disabled" aria-disabled="true">&lt;</span>'
+            if page_num == 1
+            else f'                <label for="{prefix}-page-{page_num - 1}" class="pager-btn" aria-label="Previous page">&lt;</label>'
+        )
+        next_ctrl = (
+            '                <span class="pager-btn pager-btn-disabled" aria-disabled="true">&gt;</span>'
+            if page_num == total_pages
+            else f'                <label for="{prefix}-page-{page_num + 1}" class="pager-btn" aria-label="Next page">&gt;</label>'
+        )
+        parts.extend(
+            [
+                f'            <nav class="doc-pager-bar" data-page="{page_num}" aria-label="{escaped_label}">',
+                '              <span class="doc-pager-nav">',
+                prev_ctrl,
+                f'                <span class="pager-status">{page_num} / {total_pages}</span>',
+                next_ctrl,
+                "              </span>",
+                f'              <label for="{prefix}-page-all" class="pager-btn">[ All ]</label>',
+                "            </nav>",
+            ]
+        )
+
+    parts.extend(
+        [
+            f'            <nav class="doc-pager-bar" data-page="all" aria-label="{escaped_label}">',
+            '              <span class="doc-pager-nav">',
+            f'                <span class="pager-status">Showing all {len(entries)}</span>',
+            "              </span>",
+            f'              <label for="{prefix}-page-1" class="pager-btn pager-btn-active">[ Paginate ]</label>',
+            "            </nav>",
+        ]
+    )
+
+    return "\n".join(parts)
 
 
 def _replace_once(content: str, pattern: str, replacement: str, label: str) -> str:
@@ -173,6 +259,13 @@ def sync_projects_html(
     original = target_path.read_text(encoding="utf-8")
     updated = original
 
+    adr_body = _render_paginated_body(
+        adrs, "adr", "Architecture Decision Records pagination"
+    )
+    runbook_body = _render_paginated_body(
+        runbooks, "runbook", "Operational Runbooks pagination"
+    )
+
     updated = _replace_once(
         updated,
         r'(<span class="cell-tag" data-sync="adr-count">)[^<]*(</span>)',
@@ -181,9 +274,9 @@ def sync_projects_html(
     )
     updated = _replace_once(
         updated,
-        r'(<ul class="doc-list" data-sync="adr-list">).*?(</ul>)',
-        lambda m: f"{m.group(1)}\n{_render_list_items(adrs)}\n          {m.group(2)}",
-        "adr-list",
+        r'(<div class="doc-pager" data-sync="adr-body">).*?(</div>)',
+        lambda m: f"{m.group(1)}\n{adr_body}\n          {m.group(2)}",
+        "adr-body",
     )
     updated = _replace_once(
         updated,
@@ -193,9 +286,9 @@ def sync_projects_html(
     )
     updated = _replace_once(
         updated,
-        r'(<ul class="doc-list" data-sync="runbook-list">).*?(</ul>)',
-        lambda m: f"{m.group(1)}\n{_render_list_items(runbooks)}\n          {m.group(2)}",
-        "runbook-list",
+        r'(<div class="doc-pager" data-sync="runbook-body">).*?(</div>)',
+        lambda m: f"{m.group(1)}\n{runbook_body}\n          {m.group(2)}",
+        "runbook-body",
     )
 
     changed = updated != original
