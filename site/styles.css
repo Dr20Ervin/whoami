@@ -2044,7 +2044,7 @@ th,
   align-items: center;
   justify-content: space-between;
   gap: var(--space-4);
-  padding: var(--space-3) var(--space-5);
+  padding: var(--space-3) var(--space-4);
   background: var(--surface-elevated);
   border-bottom: 1px solid var(--border);
   flex-wrap: wrap;
@@ -2054,7 +2054,7 @@ th,
   display: flex;
   align-items: center;
   gap: var(--space-2);
-  font-family: var(--font-mono);
+  font-family: var(--font-mono), monospace;
   font-size: var(--text-xs);
   color: var(--foreground);
 }
@@ -2076,7 +2076,7 @@ th,
   display: inline-flex;
   align-items: center;
   padding: 0.35rem 0.7rem;
-  font-family: var(--font-mono);
+  font-family: var(--font-mono), monospace;
   font-size: var(--text-xs);
   color: var(--muted-foreground);
   background: var(--background);
@@ -2140,20 +2140,20 @@ th,
 }
 
 .topo-node-title {
-  font-family: var(--font-sans);
+  font-family: var(--font-sans), sans-serif;
   font-size: var(--text-sm);
   font-weight: 700;
   color: var(--foreground);
 }
 
 .topo-node-meta {
-  font-family: var(--font-mono);
+  font-family: var(--font-mono), monospace;
   font-size: var(--text-xs);
   color: var(--muted-foreground);
 }
 
 .topo-status {
-  font-family: var(--font-mono);
+  font-family: var(--font-mono), monospace;
   font-size: 0.6875rem;
   letter-spacing: 0.06em;
   padding: 0.12rem 0.45rem;
@@ -2199,7 +2199,7 @@ th,
 }
 
 .topo-pill {
-  font-family: var(--font-mono);
+  font-family: var(--font-mono), monospace;
   font-size: 0.6875rem;
   color: var(--muted-foreground);
   background: var(--surface-elevated);
@@ -2251,7 +2251,7 @@ th,
 }
 
 .wire-label {
-  font-family: var(--font-mono);
+  font-family: var(--font-mono), monospace;
   font-size: 0.6875rem;
   color: var(--muted-foreground);
   margin-top: 0.15rem;
@@ -2265,19 +2265,19 @@ th,
   justify-content: space-between;
   gap: var(--space-3);
   margin-top: auto;
-  padding-top: var(--space-5);
+  padding-top: var(--space-4);
   border-top: 1px dashed var(--border);
   flex-wrap: wrap;
 }
 
 .topo-hint {
-  font-family: var(--font-mono);
+  font-family: var(--font-mono), monospace;
   font-size: var(--text-xs);
   color: var(--muted-foreground);
 }
 
 .topo-reset {
-  font-family: var(--font-mono);
+  font-family: var(--font-mono), monospace;
   font-size: var(--text-xs);
   color: var(--primary);
   cursor: pointer;
@@ -2302,7 +2302,7 @@ th,
 }
 
 .inspector-kicker {
-  font-family: var(--font-mono);
+  font-family: var(--font-mono), monospace;
   font-size: var(--text-xs);
   letter-spacing: 0.08em;
   color: var(--primary);
@@ -2342,12 +2342,12 @@ th,
 }
 
 .mini-spec-row span {
-  font-family: var(--font-mono);
+  font-family: var(--font-mono), monospace;
   color: var(--muted-foreground);
 }
 
 .mini-spec-row strong {
-  font-family: var(--font-mono);
+  font-family: var(--font-mono), monospace;
   color: var(--foreground);
   font-weight: 500;
   text-align: right;
@@ -2355,7 +2355,7 @@ th,
 
 .trace-steps {
   margin: 0;
-  padding-left: var(--space-5);
+  padding-left: var(--space-4);
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
@@ -2373,7 +2373,7 @@ th,
   align-items: center;
   justify-content: space-between;
   gap: var(--space-4);
-  padding: var(--space-4) var(--space-5);
+  padding: var(--space-4) var(--space-4);
   background: var(--surface-elevated);
   border-top: 1px solid var(--border);
   flex-wrap: wrap;
@@ -2497,7 +2497,7 @@ th,
 .sq-list {
   display: flex;
   flex-direction: column;
-  gap: var(--space-10);
+  gap: var(--space-8);
 }
 
 .sq-row {
@@ -2573,7 +2573,7 @@ th,
   padding: var(--space-2) var(--space-4);
   background: var(--surface-elevated);
   border-bottom: 1px solid var(--border);
-  font-family: var(--font-mono);
+  font-family: var(--font-mono), monospace;
   font-size: var(--text-xs);
   color: var(--primary);
 }
@@ -2591,7 +2591,7 @@ th,
   gap: var(--space-3);
   padding: 0.42rem 0;
   border-bottom: 1px solid rgba(35, 41, 44, 0.7);
-  font-family: var(--font-mono);
+  font-family: var(--font-mono), monospace;
   font-size: var(--text-xs);
 }
 
@@ -2617,7 +2617,7 @@ th,
   padding: var(--space-2) var(--space-4);
   border-top: 1px solid var(--border);
   background: var(--surface);
-  font-family: var(--font-mono);
+  font-family: var(--font-mono), monospace;
   font-size: var(--text-xs);
   color: var(--muted-foreground);
 }
@@ -2661,7 +2661,7 @@ th,
   align-items: center;
   justify-content: space-between;
   gap: var(--space-4);
-  padding: var(--space-4) var(--space-5);
+  padding: var(--space-4) var(--space-4);
   background: var(--surface-elevated);
   border-bottom: 1px solid var(--border);
 }
@@ -2672,7 +2672,7 @@ th,
 }
 
 .popover-close {
-  font-family: var(--font-mono);
+  font-family: var(--font-mono), monospace;
   font-size: var(--text-xs);
   color: var(--foreground);
   background: var(--background);
@@ -2683,10 +2683,10 @@ th,
 }
 
 .popover-body {
-  padding: var(--space-5);
+  padding: var(--space-4);
   display: flex;
   flex-direction: column;
-  gap: var(--space-5);
+  gap: var(--space-4);
 }
 
 .uml-grid {
@@ -2716,7 +2716,7 @@ th,
 
 .uml-card-head h4 {
   margin: 0;
-  font-family: var(--font-mono);
+  font-family: var(--font-mono), monospace;
   font-size: var(--text-sm);
   color: var(--foreground);
 }
@@ -2728,7 +2728,7 @@ th,
   gap: var(--space-4);
   padding-top: var(--space-3);
   border-top: 1px solid var(--border);
-  font-family: var(--font-mono);
+  font-family: var(--font-mono), monospace;
   font-size: var(--text-xs);
   color: var(--muted-foreground);
   flex-wrap: wrap;
@@ -2754,7 +2754,7 @@ th,
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
-  padding: var(--space-4) var(--space-5);
+  padding: var(--space-4) var(--space-4);
   background: var(--surface-elevated);
   border-bottom: 1px solid var(--border);
 }
@@ -2777,14 +2777,14 @@ th,
   grid-template-columns: 68px minmax(0, 1fr) auto;
   align-items: baseline;
   gap: var(--space-3);
-  padding: var(--space-3) var(--space-5);
+  padding: var(--space-3) var(--space-4);
   border-bottom: 1px solid var(--border);
   text-decoration: none;
   transition: background-color 150ms var(--ease-out-snappy);
 }
 
 .doc-id {
-  font-family: var(--font-mono);
+  font-family: var(--font-mono), monospace;
   font-size: var(--text-xs);
   color: var(--primary);
 }
@@ -2795,7 +2795,7 @@ th,
 }
 
 .doc-meta {
-  font-family: var(--font-mono);
+  font-family: var(--font-mono), monospace;
   font-size: var(--text-xs);
   color: var(--muted-foreground);
   white-space: nowrap;
@@ -2803,7 +2803,7 @@ th,
 
 .docs-panel-foot {
   margin-top: auto;
-  padding: var(--space-3) var(--space-5);
+  padding: var(--space-3) var(--space-4);
   background: var(--background);
 }
 
