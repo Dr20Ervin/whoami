@@ -1,0 +1,58 @@
+name: Sync 205hlab Docs
+
+on:
+  schedule:
+    - cron: "0 4 * * *"
+  workflow_dispatch:
+  repository_dispatch:
+    types:
+      - sync-205hlab-docs
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Sync ADRs and runbooks from 205hlab
+        run: python scripts/sync_205hlab_docs.py
+
+      - name: Commit and push updated projects page
+        id: commit
+        run: |
+          if git diff --quiet site/projects.html; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/projects.html
+          git commit -m "chore(site): sync 205hlab ADRs and runbooks"
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+  rebuild:
+    needs: sync
+    if: needs.sync.outputs.changed == 'true'
+    permissions:
+      contents: read
+      packages: write
+    uses: ./.github/workflows/build-and-push.yml
+    with:
+      ref: main
