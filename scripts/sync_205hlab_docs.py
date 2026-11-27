@@ -1,0 +1,248 @@
+#!/usr/bin/env python3
+"""Sync 205hlab ADRs and operational runbooks into site/projects.html."""
+
+from __future__ import annotations
+
+import argparse
+import html
+import pathlib
+import re
+import sys
+import urllib.request
+from dataclasses import dataclass
+
+RAW_BASE_URL = "https://raw.githubusercontent.com/Dr20Ervin/205hlab/main"
+BLOB_BASE_URL = "https://github.com/Dr20Ervin/205hlab/blob/main"
+ADR_README_REL = "docs/adr/README.md"
+RUNBOOKS_README_REL = "docs/runbooks/README.md"
+
+ADR_ROW_RE = re.compile(
+    r"^\|\s*\*\*\[(?P<id>[^\]]+)\]\((?P<href>[^)]+)\)\*\*\s*"
+    r"\|\s*(?P<title>[^|]+?)\s*"
+    r"\|\s*(?P<domain>[^|]+?)\s*"
+    r"\|\s*(?P<status>[^|]+?)\s*\|"
+)
+
+RUNBOOK_ROW_RE = re.compile(
+    r"^\|\s*\*\*\[`?(?P<label>[^`\]\)]+)`?\]\((?P<href>[^)]+)\)\*\*\s*"
+    r"\|\s*(?P<scope>[^|]+?)\s*"
+    r"\|\s*(?P<trigger>[^|]+?)\s*"
+    r"\|\s*(?P<sla>[^|]+?)\s*\|"
+)
+
+
+@dataclass(frozen=True)
+class DocEntry:
+    doc_id: str
+    title: str
+    meta: str
+    url: str
+
+
+def _fetch_text(source_dir: pathlib.Path | None, rel_path: str) -> str:
+    if source_dir is not None:
+        return (source_dir / rel_path).read_text(encoding="utf-8")
+    url = f"{RAW_BASE_URL}/{rel_path}"
+    req = urllib.request.Request(url, headers={"User-Agent": "whoami-docs-sync/1.0"})
+    with urllib.request.urlopen(req, timeout=20) as resp:
+        return resp.read().decode("utf-8")
+
+
+def _extract_section_lines(markdown: str, heading_fragment: str) -> list[str]:
+    lines = markdown.splitlines()
+    in_section = False
+    section_lines: list[str] = []
+    for line in lines:
+        if not in_section:
+            if line.lstrip().startswith("##") and heading_fragment in line:
+                in_section = True
+            continue
+        stripped = line.strip()
+        if stripped == "---" or stripped.startswith("##"):
+            break
+        section_lines.append(line)
+    if not section_lines:
+        raise ValueError(f"Section containing {heading_fragment!r} not found")
+    return section_lines
+
+
+def _clean_markdown(text: str) -> str:
+    cleaned = re.sub(r"`([^`]+)`", r"\1", text)
+    cleaned = cleaned.replace(" -> ", " \u2192 ")
+    return " ".join(cleaned.split())
+
+
+def parse_adrs(markdown: str) -> list[DocEntry]:
+    entries: list[DocEntry] = []
+    for line in _extract_section_lines(markdown, "Architecture Decision Log"):
+        match = ADR_ROW_RE.match(line.strip())
+        if not match:
+            continue
+        status = match.group("status").strip().strip("`")
+        if status.lower() != "accepted":
+            continue
+        domain = _clean_markdown(match.group("domain")).split("&")[0].strip()
+        href = match.group("href").strip()
+        url = href if href.startswith("http") else f"{BLOB_BASE_URL}/docs/adr/{href}"
+        entries.append(
+            DocEntry(
+                doc_id=_clean_markdown(match.group("id")),
+                title=_clean_markdown(match.group("title")),
+                meta=domain,
+                url=url,
+            )
+        )
+    if not entries:
+        raise ValueError("No accepted ADRs parsed from 205hlab ADR README")
+    return entries
+
+
+def _extract_sla_meta(sla_cell: str) -> str:
+    rto_match = re.search(r"RTO:\s*([^`]+)", sla_cell)
+    if rto_match:
+        return f"RTO {rto_match.group(1).strip()}"
+    rpo_match = re.search(r"RPO:\s*([^`]+)", sla_cell)
+    if rpo_match:
+        return f"RPO {rpo_match.group(1).strip()}"
+    return "SOP"
+
+
+def parse_runbooks(markdown: str) -> list[DocEntry]:
+    entries: list[DocEntry] = []
+    for idx, line in enumerate(
+        (
+            l
+            for l in _extract_section_lines(markdown, "Master Runbook Catalog")
+            if RUNBOOK_ROW_RE.match(l.strip())
+        ),
+        start=1,
+    ):
+        match = RUNBOOK_ROW_RE.match(line.strip())
+        assert match is not None
+        href = match.group("href").strip()
+        url = href if href.startswith("http") else f"{BLOB_BASE_URL}/docs/runbooks/{href}"
+        entries.append(
+            DocEntry(
+                doc_id=f"SOP-{idx:02d}",
+                title=_clean_markdown(match.group("scope")),
+                meta=_extract_sla_meta(match.group("sla")),
+                url=url,
+            )
+        )
+    if not entries:
+        raise ValueError("No operational runbooks parsed from 205hlab runbooks README")
+    return entries
+
+
+def _render_list_items(entries: list[DocEntry]) -> str:
+    blocks: list[str] = []
+    for entry in entries:
+        url = html.escape(entry.url, quote=True)
+        doc_id = html.escape(entry.doc_id, quote=False)
+        title = html.escape(entry.title, quote=False)
+        meta = html.escape(entry.meta, quote=False)
+        blocks.append(
+            "\n".join(
+                [
+                    "            <li>",
+                    f'              <a href="{url}" target="_blank" rel="noopener noreferrer" class="doc-item">',
+                    f'                <span class="doc-id">{doc_id}</span>',
+                    f'                <span class="doc-title">{title}</span>',
+                    f'                <span class="doc-meta">{meta} &#8599;</span>',
+                    "              </a>",
+                    "            </li>",
+                ]
+            )
+        )
+    return "\n".join(blocks)
+
+
+def _replace_once(content: str, pattern: str, replacement: str, label: str) -> str:
+    updated, count = re.subn(pattern, replacement, content, flags=re.S)
+    if count != 1:
+        raise ValueError(f"Expected 1 match for {label}, found {count}")
+    return updated
+
+
+def sync_projects_html(
+    target_path: pathlib.Path,
+    adrs: list[DocEntry],
+    runbooks: list[DocEntry],
+    check_only: bool = False,
+) -> bool:
+    original = target_path.read_text(encoding="utf-8")
+    updated = original
+
+    updated = _replace_once(
+        updated,
+        r'(<span class="cell-tag" data-sync="adr-count">)[^<]*(</span>)',
+        rf"\g<1>{len(adrs)} ACCEPTED\g<2>",
+        "adr-count",
+    )
+    updated = _replace_once(
+        updated,
+        r'(<ul class="doc-list" data-sync="adr-list">).*?(</ul>)',
+        lambda m: f"{m.group(1)}\n{_render_list_items(adrs)}\n          {m.group(2)}",
+        "adr-list",
+    )
+    updated = _replace_once(
+        updated,
+        r'(<span class="cell-tag" data-sync="runbook-count">)[^<]*(</span>)',
+        rf"\g<1>{len(runbooks)} PROCEDURES\g<2>",
+        "runbook-count",
+    )
+    updated = _replace_once(
+        updated,
+        r'(<ul class="doc-list" data-sync="runbook-list">).*?(</ul>)',
+        lambda m: f"{m.group(1)}\n{_render_list_items(runbooks)}\n          {m.group(2)}",
+        "runbook-list",
+    )
+
+    changed = updated != original
+    if changed and not check_only:
+        target_path.write_text(updated, encoding="utf-8")
+    return changed
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--source-dir",
+        type=pathlib.Path,
+        default=None,
+        help="Optional local 205hlab checkout directory instead of GitHub raw fetch",
+    )
+    parser.add_argument(
+        "--target",
+        type=pathlib.Path,
+        default=pathlib.Path("site/projects.html"),
+        help="Target HTML file to update (default: site/projects.html)",
+    )
+    parser.add_argument(
+        "--check",
+        action="store_true",
+        help="Exit non-zero if site/projects.html would change without writing",
+    )
+    args = parser.parse_args()
+
+    adr_md = _fetch_text(args.source_dir, ADR_README_REL)
+    runbook_md = _fetch_text(args.source_dir, RUNBOOKS_README_REL)
+
+    adrs = parse_adrs(adr_md)
+    runbooks = parse_runbooks(runbook_md)
+    changed = sync_projects_html(args.target, adrs, runbooks, check_only=args.check)
+
+    if args.check and changed:
+        print(
+            f"DRIFT: {args.target} is out of sync with 205hlab ({len(adrs)} ADRs, {len(runbooks)} runbooks)",
+            file=sys.stderr,
+        )
+        return 1
+
+    status = "Updated" if changed else "Already up to date"
+    print(f"{status}: {args.target} ({len(adrs)} ADRs, {len(runbooks)} runbooks)")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

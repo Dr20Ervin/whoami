@@ -2161,7 +2161,21 @@ th,
   border: 1px solid var(--border);
 }
 
-.status-online {
+.status-role {
+  color: var(--muted-foreground);
+  border-color: var(--border);
+  background: var(--surface-elevated);
+}
+
+.blueprint-stage:has(#mode-inspect:checked):has(#node-edge:checked) .topo-node-edge .status-role,
+.blueprint-stage:has(#mode-inspect:checked):has(#node-router:checked) .topo-node-router .status-role,
+.blueprint-stage:has(#mode-inspect:checked):has(#node-p710:checked) .topo-node-p710 .status-role,
+.blueprint-stage:has(#mode-inspect:checked):has(#node-haos:checked) .topo-node-haos .status-role,
+.blueprint-stage:has(#mode-wan:checked) .topo-node-edge .status-role,
+.blueprint-stage:has(#mode-wan:checked) .topo-node-router .status-role,
+.blueprint-stage:has(#mode-wan:checked) .topo-node-p710 .status-role,
+.blueprint-stage:has(#mode-failover:checked) .topo-node-router .status-role,
+.blueprint-stage:has(#mode-failover:checked) .topo-node-haos .status-role {
   color: var(--primary);
   border-color: rgba(34, 211, 166, 0.35);
   background: rgba(34, 211, 166, 0.08);
