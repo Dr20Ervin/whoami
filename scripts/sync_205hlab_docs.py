@@ -9,7 +9,6 @@ import pathlib
 import re
 import sys
 import urllib.request
-from dataclasses import dataclass
 
 RAW_BASE_URL = "https://raw.githubusercontent.com/Dr20Ervin/205hlab/main"
 BLOB_BASE_URL = "https://github.com/Dr20Ervin/205hlab/blob/main"
@@ -34,12 +33,14 @@ RUNBOOK_ROW_RE = re.compile(
 )
 
 
-@dataclass(frozen=True)
 class DocEntry:
-    doc_id: str
-    title: str
-    meta: str
-    url: str
+    __slots__ = ("doc_id", "title", "meta", "url")
+
+    def __init__(self, doc_id: str, title: str, meta: str, url: str):
+        self.doc_id = doc_id
+        self.title = title
+        self.meta = meta
+        self.url = url
 
 
 def _fetch_text(source_dir: pathlib.Path | None, rel_path: str) -> str:
@@ -48,7 +49,8 @@ def _fetch_text(source_dir: pathlib.Path | None, rel_path: str) -> str:
     url = f"{RAW_BASE_URL}/{rel_path}"
     req = urllib.request.Request(url, headers={"User-Agent": "whoami-docs-sync/1.0"})
     with urllib.request.urlopen(req, timeout=20) as resp:
-        return resp.read().decode("utf-8")
+        data: bytes = resp.read()
+    return data.decode("utf-8")
 
 
 def _extract_section_lines(markdown: str, heading_fragment: str) -> list[str]:
