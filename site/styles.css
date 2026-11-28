@@ -569,6 +569,11 @@ th,
   font-variant-numeric: tabular-nums;
 }
 
+button.term-link {
+  font: inherit;
+  cursor: pointer;
+}
+
 .line-3 {
   opacity: 0;
   animation: fade-in 0.1s linear 2.65s forwards;
@@ -2106,6 +2111,7 @@ th,
 }
 
 .topo-node {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
@@ -2118,6 +2124,18 @@ th,
     background-color 150ms var(--ease-out-snappy),
     opacity 150ms var(--ease-out-snappy),
     box-shadow 150ms var(--ease-out-snappy);
+}
+
+.topo-node-hit {
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+  z-index: 1;
+}
+
+.topo-node-deselect {
+  display: none;
+  z-index: 2;
 }
 
 .topo-node-wide {
@@ -2270,21 +2288,14 @@ th,
   flex-wrap: wrap;
 }
 
+.topo-canvas-foot .term-actions {
+  margin-top: 0;
+}
+
 .topo-hint {
   font-family: var(--font-mono), monospace;
   font-size: var(--text-xs);
   color: var(--muted-foreground);
-}
-
-.topo-reset {
-  font-family: var(--font-mono), monospace;
-  font-size: var(--text-xs);
-  color: var(--primary);
-  cursor: pointer;
-  padding: 0.25rem 0.5rem;
-  border: 1px solid rgba(34, 211, 166, 0.35);
-  border-radius: var(--radius-sm);
-  background: rgba(34, 211, 166, 0.06);
 }
 
 .topo-inspector {
@@ -2368,17 +2379,6 @@ th,
   color: var(--foreground);
 }
 
-.blueprint-foot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-4);
-  padding: var(--space-4) var(--space-4);
-  background: var(--surface-elevated);
-  border-top: 1px solid var(--border);
-  flex-wrap: wrap;
-}
-
 .blueprint-stage:has(#mode-inspect:checked) label[for="mode-inspect"],
 .blueprint-stage:has(#mode-wan:checked) label[for="mode-wan"],
 .blueprint-stage:has(#mode-failover:checked) label[for="mode-failover"] {
@@ -2391,11 +2391,10 @@ th,
 .blueprint-stage:has(#mode-inspect:focus-visible) label[for="mode-inspect"],
 .blueprint-stage:has(#mode-wan:focus-visible) label[for="mode-wan"],
 .blueprint-stage:has(#mode-failover:focus-visible) label[for="mode-failover"],
-.blueprint-stage:has(#node-overview:focus-visible) label[for="node-overview"],
-.blueprint-stage:has(#node-edge:focus-visible) label[for="node-edge"],
-.blueprint-stage:has(#node-router:focus-visible) label[for="node-router"],
-.blueprint-stage:has(#node-p710:focus-visible) label[for="node-p710"],
-.blueprint-stage:has(#node-haos:focus-visible) label[for="node-haos"] {
+.blueprint-stage:has(#node-edge:focus-visible) .topo-node-edge,
+.blueprint-stage:has(#node-router:focus-visible) .topo-node-router,
+.blueprint-stage:has(#node-p710:focus-visible) .topo-node-p710,
+.blueprint-stage:has(#node-haos:focus-visible) .topo-node-haos {
   outline: 2px solid var(--ring);
   outline-offset: 2px;
 }
@@ -2410,8 +2409,11 @@ th,
   display: flex;
 }
 
-.blueprint-stage:has(#mode-inspect:checked):has(#node-overview:checked) .topo-reset {
-  opacity: 0.45;
+.blueprint-stage:has(#mode-inspect:checked):has(#node-edge:checked) .topo-node-edge .topo-node-deselect,
+.blueprint-stage:has(#mode-inspect:checked):has(#node-router:checked) .topo-node-router .topo-node-deselect,
+.blueprint-stage:has(#mode-inspect:checked):has(#node-p710:checked) .topo-node-p710 .topo-node-deselect,
+.blueprint-stage:has(#mode-inspect:checked):has(#node-haos:checked) .topo-node-haos .topo-node-deselect {
+  display: block;
 }
 
 .blueprint-stage:has(#mode-inspect:checked):has(#node-edge:checked) .topo-node-edge,
@@ -2556,6 +2558,11 @@ th,
 .sq-copy .detail-list strong {
   color: var(--foreground);
   font-weight: 600;
+}
+
+.sq-copy code,
+.inspector-view code {
+  white-space: nowrap;
 }
 
 .mini-console {
@@ -2943,10 +2950,6 @@ th,
   .topo-node:hover {
     border-color: var(--primary);
     background: var(--surface-elevated);
-  }
-
-  .topo-reset:hover {
-    background: rgba(34, 211, 166, 0.14);
   }
 
   .doc-item:hover {

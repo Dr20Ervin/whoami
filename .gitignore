@@ -30,3 +30,7 @@ pnpm-debug.log*
 Thumbs.db
 Desktop.ini
 *~
+
+# Python
+__pycache__/
+*.pyc

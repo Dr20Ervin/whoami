@@ -95,28 +95,32 @@
 
         <div class="blueprint-body">
           <div class="topo-canvas">
-            <label for="node-edge" class="topo-node topo-node-wide topo-node-edge">
+            <div class="topo-node topo-node-wide topo-node-edge">
+              <label for="node-edge" class="topo-node-hit"><span class="sr-only">Inspect Cloudflare Edge</span></label>
+              <label for="node-overview" class="topo-node-hit topo-node-deselect"><span class="sr-only">Return to lab overview</span></label>
               <span class="topo-node-head">
                 <span class="topo-node-title">Cloudflare Edge</span>
-                <span class="topo-status status-role">EDGE / L7</span>
+                <span class="topo-status status-role">INGRESS / L7</span>
               </span>
-              <span class="topo-node-meta">Zero Trust Ingress &middot; DNS &amp; Tunnels</span>
+              <span class="topo-node-meta">Proxy &middot; WAF &middot; DNS-01 ACME</span>
               <span class="topo-chips">
                 <span class="topo-pill">DNSSEC</span>
-                <span class="topo-pill">Cloudflared</span>
-                <span class="topo-pill">Zero Trust</span>
+                <span class="topo-pill">CF WAF</span>
+                <span class="topo-pill">DNS-01 ACME</span>
               </span>
-            </label>
+            </div>
 
             <div class="topo-wire wire-edge-router" aria-hidden="true">
               <svg class="wire-svg" viewBox="0 0 120 36">
                 <path class="wire-path" d="M60 0 L60 28"></path>
                 <polygon class="wire-arrow" points="55,24 65,24 60,33"></polygon>
               </svg>
-              <span class="wire-label">Encrypted Tunnel / WAN</span>
+              <span class="wire-label">HTTPS (443) &middot; CF CIDRs Only</span>
             </div>
 
-            <label for="node-router" class="topo-node topo-node-wide topo-node-router">
+            <div class="topo-node topo-node-wide topo-node-router">
+              <label for="node-router" class="topo-node-hit"><span class="sr-only">Inspect Xiaomi Redmi Router AX6S</span></label>
+              <label for="node-overview" class="topo-node-hit topo-node-deselect"><span class="sr-only">Return to lab overview</span></label>
               <span class="topo-node-head">
                 <span class="topo-node-title">Xiaomi Redmi Router AX6S</span>
                 <span class="topo-status status-role">GATEWAY</span>
@@ -127,7 +131,7 @@
                 <span class="topo-pill">CF CIDR Allowlist</span>
                 <span class="topo-pill">WireGuard</span>
               </span>
-            </label>
+            </div>
 
             <div class="topo-fork" aria-hidden="true">
               <svg class="fork-svg" viewBox="0 0 400 40" preserveAspectRatio="none">
@@ -139,11 +143,13 @@
             </div>
 
             <div class="topo-nodes-split">
-              <label for="node-p710" class="topo-node topo-node-p710">
+              <div class="topo-node topo-node-p710">
+                <label for="node-p710" class="topo-node-hit"><span class="sr-only">Inspect Fujitsu ESPRIMO P710</span></label>
+                <label for="node-overview" class="topo-node-hit topo-node-deselect"><span class="sr-only">Return to lab overview</span></label>
                 <span class="topo-node-head">
                   <span class="topo-node-title">Fujitsu ESPRIMO P710</span>
                   <span class="topo-status status-role status-p710-live">PRIMARY</span>
-                  <span class="topo-status status-maint status-p710-maint">MAINT (SIM)</span>
+                  <span class="topo-status status-maint status-p710-maint">MAINTENANCE</span>
                 </span>
                 <span class="topo-node-meta">Node 1 &middot; Compute &amp; ZFS Storage</span>
                 <span class="topo-chips">
@@ -154,9 +160,11 @@
                   <span class="topo-pill">Authentik</span>
                   <span class="topo-pill">Traefik</span>
                 </span>
-              </label>
+              </div>
 
-              <label for="node-haos" class="topo-node topo-node-haos">
+              <div class="topo-node topo-node-haos">
+                <label for="node-haos" class="topo-node-hit"><span class="sr-only">Inspect ASUS X540SA Laptop</span></label>
+                <label for="node-overview" class="topo-node-hit topo-node-deselect"><span class="sr-only">Return to lab overview</span></label>
                 <span class="topo-node-head">
                   <span class="topo-node-title">ASUS X540SA Laptop</span>
                   <span class="topo-status status-role">HAOS / AUX</span>
@@ -169,7 +177,7 @@
                   <span class="topo-pill">NUT UPS</span>
                   <span class="topo-pill">Technitium Aux</span>
                 </span>
-              </label>
+              </div>
             </div>
 
             <div class="topo-sync" aria-hidden="true">
@@ -180,8 +188,11 @@
             </div>
 
             <div class="topo-canvas-foot">
-              <span class="topo-hint">Select any node to inspect specs, or switch modes above.</span>
-              <label for="node-overview" class="topo-reset">[ Overview ]</label>
+              <span class="topo-hint">Click a node to inspect specs; click again to return to overview.</span>
+              <div class="term-actions">
+                <a href="https://github.com/Dr20Ervin/205hlab" target="_blank" rel="noopener noreferrer" class="btn-tactile">[ GitHub Repo &#8599; ]</a>
+                <a href="https://uptime.205hlab.com/status/public" target="_blank" rel="noopener noreferrer" class="btn-tactile">[ Live Status &#8599; ]</a>
+              </div>
             </div>
           </div>
 
@@ -196,29 +207,30 @@
                 checks, and restore procedures.
               </p>
               <ul class="detail-list">
-                <li><strong>Primary node:</strong> Salvaged Fujitsu ESPRIMO P710 (Intel i7-3770, 32GB DDR3, dual SSDs and mirrored 4TB enterprise HDDs on OpenZFS) with Ubuntu Server LTS and Docker Compose modules.</li>
-                <li><strong>Isolated HAOS node:</strong> Salvaged ASUS X540SA laptop with bare-metal Home Assistant OS, Zigbee 3.0, APC Back-UPS NUT telemetry, and Technitium DNS as secondary so that even during maintenance of the main host, the house stays online.</li>
-                <li><strong>Perimeter &amp; Edge:</strong> Xiaomi Redmi Router AX6S with customized OpenWrt, VLAN separation, and Cloudflare-only access before Traefik v3 and Authentik SSO.</li>
+                <li><strong>CI &amp; GitOps Delivery:</strong> GitHub Actions validates every compose stack before Dockhand pulls changes from <code>main</code> and injects encrypted secrets at deploy time, keeping plaintext <code>.env</code> files off disk.</li>
+                <li><strong>Verified Backups &amp; Power Resilience:</strong> Databasus runs nightly <code>pg_dump</code> jobs onto the OpenZFS mirror (<code>BinPool</code>) and runs automated restore checks in ephemeral PostgreSQL 18 containers, backed by NUT graceful shutdowns on the APC UPS.</li>
+                <li><strong>Layered Security &amp; Observability:</strong> Public <code>*.205hlab.com</code> routes require Authentik (OIDC or ForwardAuth), internal admin UIs stay LAN-only under <code>*.internal.205hlab.com</code>, and Prometheus v3, Grafana 13, and dual-node Uptime Kuma track health and telemetry.</li>
               </ul>
               <div class="mini-specs">
-                <div class="mini-spec-row"><span>PRIMARY COMPUTE</span><strong>Fujitsu ESPRIMO P710</strong></div>
-                <div class="mini-spec-row"><span>AUXILIARY APPLIANCE</span><strong>ASUS X540SA (HAOS)</strong></div>
-                <div class="mini-spec-row"><span>NETWORKING</span><strong>OpenWrt AX6S + VLANs</strong></div>
-                <div class="mini-spec-row"><span>REPOSITORY LICENSE</span><strong>MIT License</strong></div>
+                <div class="mini-spec-row"><span>CI / GITOPS</span><strong>GitHub Actions &middot; Dockhand</strong></div>
+                <div class="mini-spec-row"><span>BACKUPS / RPO</span><strong>Databasus Verify &middot; 24h RPO</strong></div>
+                <div class="mini-spec-row"><span>OBSERVABILITY</span><strong>Prometheus v3 &middot; Grafana 13 &middot; Kuma</strong></div>
+                <div class="mini-spec-row"><span>SECURITY / TLS</span><strong>CF WAF &middot; DNS-01 ACME &middot; Authentik</strong></div>
               </div>
             </div>
 
             <div class="inspector-view view-edge">
               <span class="inspector-kicker">INGRESS / EDGE LAYER</span>
-              <h3>Cloudflare Edge &amp; Zero Trust</h3>
+              <h3>Cloudflare Edge &amp; WAF</h3>
               <p>
-                External traffic terminates at Cloudflare before touching residential WAN infrastructure. Inbound connections flow
-                through encrypted Cloudflared tunnels or firewall rules locked to Cloudflare source IP ranges, keeping raw ports off the public internet.
+                External HTTPS traffic terminates at Cloudflare Proxy and WAF before reaching residential WAN infrastructure.
+                OpenWrt iptables rules drop all inbound port 443 traffic unless it originates from official Cloudflare IP ranges,
+                while Traefik renews wildcard certificates via DNS-01 ACME.
               </p>
               <div class="mini-specs">
-                <div class="mini-spec-row"><span>TRANSPORT</span><strong>Cloudflared Tunnel + TLS</strong></div>
-                <div class="mini-spec-row"><span>DNS SECURITY</span><strong>DNSSEC &amp; Split-Horizon</strong></div>
-                <div class="mini-spec-row"><span>ORIGIN FILTER</span><strong>CF CIDR Allowlist Only</strong></div>
+                <div class="mini-spec-row"><span>TRANSPORT</span><strong>Cloudflare Proxy &middot; HTTPS 443</strong></div>
+                <div class="mini-spec-row"><span>TLS / DNS</span><strong>DNS-01 ACME &middot; DNSSEC</strong></div>
+                <div class="mini-spec-row"><span>ORIGIN FILTER</span><strong>OpenWrt iptables (CF CIDRs Only)</strong></div>
                 <div class="mini-spec-row"><span>RELATED ADR</span><strong><a href="https://github.com/Dr20Ervin/205hlab/blob/main/docs/adr/ADR-002-authentik-unified-iam.md" target="_blank" rel="noopener noreferrer" class="term-link">ADR-002 &#8599;</a></strong></div>
               </div>
             </div>
@@ -275,7 +287,7 @@
                 Tracing how an external HTTPS request reaches a self-hosted service on Node 1 without exposing raw host ports or fragmenting authentication.
               </p>
               <ol class="trace-steps">
-                <li><strong>Cloudflare Edge:</strong> Resolves DNSSEC hostname, applies edge rules, forwards over encrypted tunnel or CF-allowlisted WAN.</li>
+                <li><strong>Cloudflare Edge:</strong> Resolves DNSSEC hostname, applies WAF rules, and proxies HTTPS (443) to CF-allowlisted WAN.</li>
                 <li><strong>OpenWrt AX6S:</strong> Routes permitted traffic across VLAN boundaries to the Node 1 Traefik entrypoint.</li>
                 <li><strong>Traefik + Authentik:</strong> Evaluates TLS, checks native OIDC or ForwardAuth session policy per <a href="https://github.com/Dr20Ervin/205hlab/blob/main/docs/adr/ADR-002-authentik-unified-iam.md" target="_blank" rel="noopener noreferrer" class="term-link">ADR-002</a>.</li>
                 <li><strong>Application + PostgreSQL 18:</strong> Serves the isolated container workload backed by the centralized database and ZFS mirror.</li>
@@ -295,14 +307,6 @@
               </ol>
             </div>
           </aside>
-        </div>
-
-        <div class="blueprint-foot">
-          <span class="topo-hint">Full network topology diagrams, compose stacks, and configs are versioned in the repository.</span>
-          <div class="term-actions">
-            <a href="https://github.com/Dr20Ervin/205hlab" target="_blank" rel="noopener noreferrer" class="btn-tactile">[ GitHub Repo &#8599; ]</a>
-            <a href="https://status.205hlab.com" target="_blank" rel="noopener noreferrer" class="btn-tactile">[ Live Status &#8599; ]</a>
-          </div>
         </div>
       </div>
     </section>
@@ -345,7 +349,6 @@
                 <span class="cell-tag">ALL RIGHTS RESERVED</span>
               </div>
               <div class="mini-console-body">
-                <div class="mini-kv"><span>HTTP/2</span><strong>200 OK</strong></div>
                 <div class="mini-kv"><span>content-security-policy</span><strong>default-src 'none'</strong></div>
                 <div class="mini-kv"><span>client-javascript</span><strong>0 B</strong></div>
                 <div class="mini-kv"><span>container-user</span><strong>101:101 (non-root nginx)</strong></div>
@@ -374,7 +377,6 @@
               <li><strong>Bonus gameplay and tools:</strong> 3-tier adaptive AI, 1-on-1 game lobby, windowed/resolution/FPS/color theme settings, and a real-time debug console with the <code>F7</code> key.</li>
             </ul>
             <div class="term-actions">
-              <button type="button" popovertarget="pong-uml-popover" class="btn-tactile">[ Inspect Class Map ]</button>
               <a href="https://github.com/Dr20Ervin/Pong-Reloaded" target="_blank" rel="noopener noreferrer" class="btn-tactile">[ GitHub Repo &#8599; ]</a>
               <a href="https://github.com/Dr20Ervin/Pong-Reloaded/releases" target="_blank" rel="noopener noreferrer" class="btn-tactile">[ Releases &#8599; ]</a>
             </div>
@@ -395,7 +397,7 @@
               </div>
               <div class="mini-console-foot">
                 <span>UML Class Architecture Verified</span>
-                <a href="https://github.com/Dr20Ervin/Pong-Reloaded/blob/master/UML.svg" target="_blank" rel="noopener noreferrer" class="term-link">Raw UML.svg &#8599;</a>
+                <button type="button" popovertarget="pong-uml-popover" class="term-link btn-tactile">[ Inspect Class Map ]</button>
               </div>
             </div>
           </div>
@@ -491,7 +493,7 @@
 
           <div class="uml-controls">
             <span>Controls: <code>W/S</code> P1 &middot; <code>Up/Down</code> P2 &middot; <code>Space</code> Serve &middot; <code>P</code> Pause &middot; <code>F7</code> Dev Console</span>
-            <a href="https://github.com/Dr20Ervin/Pong-Reloaded/blob/master/UML.svg" target="_blank" rel="noopener noreferrer" class="term-link">[ Open Full Draw.io UML.svg &#8599; ]</a>
+            <a href="https://github.com/Dr20Ervin/Pong-Reloaded/blob/master/UML.svg" target="_blank" rel="noopener noreferrer" class="term-link">[ Open Full draw.io UML.svg &#8599; ]</a>
           </div>
         </div>
       </div>
