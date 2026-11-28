@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="dark">
   <meta name="description" content="Lorem ipsum dolor sit amet, consectetur adipiscing elit — Journey timeline placeholder.">
+  <link rel="canonical" href="https://me.205hlab.com/journey.html">
   <meta property="og:title" content="My Journey | Vajda Ervin-Olivér">
   <meta property="og:description" content="Lorem ipsum dolor sit amet, consectetur adipiscing elit — Journey timeline placeholder.">
   <meta property="og:type" content="website">
@@ -18,6 +19,7 @@
 </head>
 <body class="surface-grain">
 <div class="reading-progress" aria-hidden="true"></div>
+<a href="#main-content" class="sr-only">Skip to main content</a>
 
 <header class="site-header">
   <div class="container header-inner">
@@ -33,115 +35,117 @@
   </div>
 </header>
 
-<main class="container page-content">
-  <header class="swiss-header">
-    <div class="swiss-header-main">
+<main id="main-content" class="page-content workbench-main">
+  <section class="wb-header container" aria-label="Journey Header">
+    <div class="wb-header-main">
       <p class="eyebrow">$ git log --oneline --graph</p>
       <h1>My Journey</h1>
-      <p class="lead">
-        <strong>Lorem ipsum</strong> dolor sit amet, consectetur adipiscing elit. Dictum vitae semper nullam eros sociosqu suscipit quis auctor mi metus dignissim tincidunt eget.
+      <p class="wb-intro">
+        <strong>Lorem ipsum</strong> dolor sit amet, consectetur adipiscing elit. Massa sociosqu sagittis leo ultrices egestas class bibendum adipiscing laoreet. Magnis diam sagittis nunc ornare class platea vivamus rutrum fusce.
       </p>
     </div>
-    <aside class="swiss-header-ledger" aria-label="Timeline details">
-      <div class="spec-ledger">
-        <div class="spec-row">
-          <span class="spec-key">LOREM</span>
-          <span class="spec-val">IPSUM DOLOR</span>
-        </div>
-        <div class="spec-row">
-          <span class="spec-key">SIT AMET</span>
-          <span class="spec-val">CONSECTETUR</span>
-        </div>
-        <div class="spec-row">
-          <span class="spec-key">ADIPISCING</span>
-          <span class="spec-val">DICTUM VITAE</span>
-        </div>
-        <div class="spec-row">
-          <span class="spec-key">SEMPER</span>
-          <span class="spec-val spec-val-accent">YEAR 05 · NOW</span>
-        </div>
-      </div>
-    </aside>
-  </header>
 
-  <section class="swiss-section" aria-labelledby="sec-chronology">
-    <div class="section-rail">
-      <span class="rail-index">01 / TIMELINE</span>
-      <h2 id="sec-chronology">Lorem Ipsum</h2>
-      <p class="rail-meta">Dolor Sit Amet</p>
+    <nav class="wb-jump" aria-label="Journey sections">
+      <a href="#timeline" class="btn-tactile">[ 01 &middot; Timeline ]</a>
+      <a href="#section-02" class="btn-tactile">[ 02 &middot; Lorem Ipsum ]</a>
+    </nav>
+  </section>
+
+  <section id="timeline" class="wb-band container" aria-labelledby="timeline-title">
+    <div class="wb-band-head">
+      <div>
+        <span class="rail-index">01 / TIMELINE</span>
+        <h2 id="timeline-title">Timeline</h2>
+      </div>
+      <div class="wb-band-meta">
+        <span class="cell-tag">2022 &ndash; 2026</span>
+      </div>
     </div>
-    <div class="section-body">
-      <div class="chronology-ledger" aria-label="Journey timeline">
-        <article class="chronology-row">
-          <div class="chronology-epoch">
-            <span class="epoch-tag">Year 1</span>
-            <span class="epoch-hash">01 · Lorem Ipsum</span>
-          </div>
-          <div class="chronology-body">
-            <h3>Lorem Ipsum Dolor Sit Amet</h3>
-            <p>
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Dictum vitae semper nullam eros sociosqu suscipit quis auctor mi metus dignissim tincidunt eget. Varius eget ultrices molestie nunc ultricies justo euismod donec malesuada massa rhoncus nullam id.
-            </p>
-            <div class="chronology-foot">Lorem · Ipsum · Dolor</div>
-          </div>
+
+    <div class="journey-stage">
+      <input type="radio" name="journey-year" id="year-2022" class="sr-only" checked>
+      <input type="radio" name="journey-year" id="year-2023" class="sr-only">
+      <input type="radio" name="journey-year" id="year-2024" class="sr-only">
+      <input type="radio" name="journey-year" id="year-2025" class="sr-only">
+      <input type="radio" name="journey-year" id="year-2026" class="sr-only">
+
+      <div class="journey-rail" role="group" aria-label="Select year">
+        <label for="year-2022" class="journey-node">
+          <span class="journey-dot" aria-hidden="true"></span>
+          <span class="journey-year">2022</span>
+        </label>
+        <label for="year-2023" class="journey-node">
+          <span class="journey-dot" aria-hidden="true"></span>
+          <span class="journey-year">2023</span>
+        </label>
+        <label for="year-2024" class="journey-node">
+          <span class="journey-dot" aria-hidden="true"></span>
+          <span class="journey-year">2024</span>
+        </label>
+        <label for="year-2025" class="journey-node">
+          <span class="journey-dot" aria-hidden="true"></span>
+          <span class="journey-year">2025</span>
+        </label>
+        <label for="year-2026" class="journey-node">
+          <span class="journey-dot" aria-hidden="true"></span>
+          <span class="journey-year">2026</span>
+        </label>
+      </div>
+
+      <div class="journey-entries">
+        <article class="journey-entry entry-2022">
+          <h2 class="sr-only">2022</h2>
+          <p>
+            <strong>2022 &mdash; Lorem ipsum</strong> dolor sit amet, consectetur adipiscing elit. Massa sociosqu sagittis leo ultrices egestas class bibendum adipiscing laoreet. Magnis diam sagittis nunc ornare class platea vivamus rutrum fusce. Suscipit quisque adipiscing molestie aptent mauris placerat pulvinar congue et. Hendrerit a dictum laoreet erat pharetra natoque condimentum volutpat tempus. Laoreet neque dictumst in ad sollicitudin vestibulum quisque dignissim penatibus. Varius eget ultrices molestie nunc ultricies justo euismod donec malesuada massa rhoncus nullam id pellentesque habitant morbi tristique senectus netus.
+          </p>
         </article>
 
-        <article class="chronology-row">
-          <div class="chronology-epoch">
-            <span class="epoch-tag">Year 2</span>
-            <span class="epoch-hash">02 · Dolor Sit</span>
-          </div>
-          <div class="chronology-body">
-            <h3>Nascetur Cubilia Tincidunt Mi</h3>
-            <p>
-              Nascetur cubilia tincidunt mi sodales erat himenaeos aenean eu montes nisi eros elit eu. Fermentum iaculis sed posuere metus dictum dapibus blandit ligula aptent penatibus donec eleifend ante.
-            </p>
-            <div class="chronology-foot">Nascetur · Cubilia · Eros</div>
-          </div>
+        <article class="journey-entry entry-2023">
+          <h2 class="sr-only">2023</h2>
+          <p>
+            <strong>2023 &mdash; Nascetur cubilia</strong> tincidunt mi sodales erat himenaeos aenean eu montes nisi eros elit eu. Fermentum iaculis sed posuere metus dictum dapibus blandit ligula aptent penatibus donec eleifend ante. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Massa sociosqu sagittis leo ultrices egestas class bibendum adipiscing laoreet. Magnis diam sagittis nunc ornare class platea vivamus rutrum fusce. Suscipit quisque adipiscing molestie aptent mauris placerat pulvinar congue et. Hendrerit a dictum laoreet erat pharetra natoque condimentum volutpat tempus.
+          </p>
         </article>
 
-        <article class="chronology-row">
-          <div class="chronology-epoch">
-            <span class="epoch-tag">Year 3</span>
-            <span class="epoch-hash">03 · Consectetur</span>
-          </div>
-          <div class="chronology-body">
-            <h3>Velit Tempor Ullamcorper Nam</h3>
-            <p>
-              Velit tempor ullamcorper nam elementum dolor volutpat vel velit venenatis cras metus a cras. A rhoncus nullam suspendisse blandit risus duis senectus suspendisse nascetur diam mi accumsan ac.
-            </p>
-            <div class="chronology-foot">Velit · Tempor · Cras</div>
-          </div>
+        <article class="journey-entry entry-2024">
+          <h2 class="sr-only">2024</h2>
+          <p>
+            <strong>2024 &mdash; Velit tempor</strong> ullamcorper nam elementum dolor volutpat vel velit venenatis cras metus a cras. A rhoncus nullam suspendisse blandit risus duis senectus suspendisse nascetur diam mi accumsan ac. Vivamus vestibulum dolor tortor euismod orci mattis vel sollicitudin placerat neque elementum duis. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Massa sociosqu sagittis leo ultrices egestas class bibendum adipiscing laoreet. Magnis diam sagittis nunc ornare class platea vivamus rutrum fusce. Hendrerit a dictum laoreet erat pharetra natoque.
+          </p>
         </article>
 
-        <article class="chronology-row">
-          <div class="chronology-epoch">
-            <span class="epoch-tag">Year 4</span>
-            <span class="epoch-hash">04 · Adipiscing</span>
-          </div>
-          <div class="chronology-body">
-            <h3>Ipsum Magna Aptent Conubia</h3>
-            <p>
-              Ipsum magna aptent conubia himenaeos litora vel magnis bibendum amet senectus aenean vitae fringilla. Consectetur orci mattis vel sollicitudin placerat neque elementum duis vivamus vestibulum dolor tortor euismod.
-            </p>
-            <div class="chronology-foot">Ipsum · Magna · Litora</div>
-          </div>
+        <article class="journey-entry entry-2025">
+          <h2 class="sr-only">2025</h2>
+          <p>
+            <strong>2025 &mdash; Ipsum magna</strong> aptent conubia himenaeos litora vel magnis bibendum amet senectus aenean vitae fringilla. Consectetur orci mattis vel sollicitudin placerat neque elementum duis vivamus vestibulum dolor tortor euismod. Suscipit quisque adipiscing molestie aptent mauris placerat pulvinar congue et. Hendrerit a dictum laoreet erat pharetra natoque condimentum volutpat tempus. Laoreet neque dictumst in ad sollicitudin vestibulum quisque dignissim penatibus. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Massa sociosqu sagittis leo ultrices egestas class bibendum.
+          </p>
         </article>
 
-        <article class="chronology-row">
-          <div class="chronology-epoch">
-            <span class="epoch-tag">Year 5 · Now</span>
-            <span class="epoch-hash">05 · Dictum Vitae</span>
-          </div>
-          <div class="chronology-body">
-            <h3>Sollicitudin Placerat Neque Elementum</h3>
-            <p>
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit. A rhoncus nullam suspendisse blandit risus duis senectus suspendisse nascetur diam mi accumsan ac, vivamus vestibulum dolor tortor euismod.
-            </p>
-            <div class="chronology-foot">Sollicitudin · Placerat · Elementum</div>
-          </div>
+        <article class="journey-entry entry-2026">
+          <h2 class="sr-only">2026</h2>
+          <p>
+            <strong>2026 &mdash; Sollicitudin placerat</strong> neque elementum duis vivamus vestibulum dolor tortor euismod. Lorem ipsum dolor sit amet, consectetur adipiscing elit. A rhoncus nullam suspendisse blandit risus duis senectus suspendisse nascetur diam mi accumsan ac. Massa sociosqu sagittis leo ultrices egestas class bibendum adipiscing laoreet. Magnis diam sagittis nunc ornare class platea vivamus rutrum fusce. Suscipit quisque adipiscing molestie aptent mauris placerat pulvinar congue et. Hendrerit a dictum laoreet erat pharetra natoque condimentum volutpat tempus laoreet neque.
+          </p>
         </article>
       </div>
+    </div>
+  </section>
+
+  <section id="section-02" class="wb-band container" aria-labelledby="section-02-title">
+    <div class="wb-band-head">
+      <div>
+        <span class="rail-index">02 / LOREM IPSUM</span>
+        <h2 id="section-02-title">Lorem Ipsum</h2>
+      </div>
+      <div class="wb-band-meta">
+        <span class="cell-tag">PLACEHOLDER</span>
+      </div>
+    </div>
+
+    <div class="journey-placeholder">
+      <p>
+        <strong>Lorem ipsum</strong> dolor sit amet, consectetur adipiscing elit. Massa sociosqu sagittis leo ultrices egestas class bibendum adipiscing laoreet. Magnis diam sagittis nunc ornare class platea vivamus rutrum fusce.
+      </p>
     </div>
   </section>
 </main>
