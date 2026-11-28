@@ -812,6 +812,10 @@ button.term-link {
   gap: var(--space-4);
 }
 
+.swiss-header-main .wb-jump {
+  margin-top: var(--space-2);
+}
+
 .swiss-header-ledger {
   grid-column: 9 / 13;
 }
@@ -881,6 +885,7 @@ button.term-link {
   gap: var(--space-6);
   padding: var(--space-12) 0;
   border-bottom: 1px solid var(--border);
+  scroll-margin-top: var(--header-height);
 }
 
 .swiss-section:last-child {
