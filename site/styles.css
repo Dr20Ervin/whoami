@@ -2299,17 +2299,22 @@ input[type="radio"].sr-only {
 }
 
 .topo-inspector {
-  display: flex;
-  flex-direction: column;
+  display: grid;
   padding: var(--space-6);
   background: var(--surface);
 }
 
 .inspector-view {
-  display: none;
+  grid-area: 1 / 1;
+  display: flex;
   flex-direction: column;
   gap: var(--space-4);
   height: 100%;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 0;
+  transition: opacity 140ms var(--ease-out-snappy);
 }
 
 .inspector-kicker {
@@ -2406,7 +2411,10 @@ input[type="radio"].sr-only {
 .blueprint-stage:has(#mode-inspect:checked):has(#node-router:checked) .view-router,
 .blueprint-stage:has(#mode-inspect:checked):has(#node-p710:checked) .view-p710,
 .blueprint-stage:has(#mode-inspect:checked):has(#node-haos:checked) .view-haos {
-  display: flex;
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+  z-index: 1;
 }
 
 .blueprint-stage:has(#mode-inspect:checked):has(#node-edge:checked) .topo-node-edge .topo-node-deselect,
@@ -3266,6 +3274,7 @@ input[type="radio"].sr-only {
   .wire-path,
   .bp-mode-btn,
   .topo-node,
+  .inspector-view,
   .doc-item,
   .pager-btn,
   .selfhost-chevron,

@@ -200,15 +200,14 @@
               <span class="inspector-kicker">01 / LAB ARCHITECTURE</span>
               <h3>Two-Host Fault-Isolated Homelab</h3>
               <p>
-                Personal homelab environment and primary build, comprised of salvaged hardware, making it noiseless and
-                cost-effective to operate 24/7. As users in the home depend on its DNS services, smart home automation
-                features, and hosted applications, I consider it a proper system and implement GitOps, nightly backup
-                checks, and restore procedures.
+                Personal homelab and primary build running on refurbished hardware, keeping it silent and cheap to run
+                24/7. Since people at home rely on its DNS services, smart home automation, and hosted applications,
+                I treat it as a proper system with GitOps, nightly backups, and automated restore checks.
               </p>
               <ul class="detail-list">
-                <li><strong>CI &amp; GitOps Delivery:</strong> GitHub Actions validates every compose stack before Dockhand pulls changes from <code>main</code> and injects encrypted secrets at deploy time, keeping plaintext <code>.env</code> files off disk.</li>
-                <li><strong>Verified Backups &amp; Power Resilience:</strong> Databasus runs nightly <code>pg_dump</code> jobs onto the OpenZFS mirror (<code>BinPool</code>) and runs automated restore checks in ephemeral PostgreSQL 18 containers, backed by NUT graceful shutdowns on the APC UPS.</li>
-                <li><strong>Layered Security &amp; Observability:</strong> Public <code>*.205hlab.com</code> routes require Authentik (OIDC or ForwardAuth), internal admin UIs stay LAN-only under <code>*.internal.205hlab.com</code>, and Prometheus v3, Grafana 13, and dual-node Uptime Kuma track health and telemetry.</li>
+                <li><strong>CI &amp; GitOps Deployment:</strong> GitHub Actions tests every compose stack before Dockhand pulls updates from the <code>main</code> branch and injects encrypted secrets at deploy time, keeping plaintext <code>.env</code> files off disk.</li>
+                <li><strong>Backups &amp; Power Redundancy:</strong> Databasus runs daily <code>pg_dump</code> jobs to the OpenZFS mirror (<code>BinPool</code>) and performs restore checks using ephemeral PostgreSQL 18 containers, with NUT gracefully shutting down hosts backed by the APC UPS.</li>
+                <li><strong>Security &amp; Observability:</strong> Public <code>*.205hlab.com</code> routes go through Authentik (OIDC/ForwardAuth), internal admin web interfaces stay LAN-only (<code>*.internal.205hlab.com</code>), and Prometheus v3, Grafana 13, and dual-node Uptime Kuma handle monitoring.</li>
               </ul>
               <div class="mini-specs">
                 <div class="mini-spec-row"><span>CI / GITOPS</span><strong>GitHub Actions &middot; Dockhand</strong></div>
@@ -222,9 +221,8 @@
               <span class="inspector-kicker">INGRESS / EDGE LAYER</span>
               <h3>Cloudflare Edge &amp; WAF</h3>
               <p>
-                External HTTPS traffic terminates at Cloudflare Proxy and WAF before reaching residential WAN infrastructure.
-                OpenWrt iptables rules drop all inbound port 443 traffic unless it originates from official Cloudflare IP ranges,
-                while Traefik renews wildcard certificates via DNS-01 ACME.
+                All external HTTPS traffic terminates at Cloudflare Proxy and WAF before reaching the residential WAN.
+                OpenWrt iptables rules drop all incoming port 443 traffic except connections coming from official Cloudflare IP ranges.
               </p>
               <div class="mini-specs">
                 <div class="mini-spec-row"><span>TRANSPORT</span><strong>Cloudflare Proxy &middot; HTTPS 443</strong></div>
@@ -238,13 +236,13 @@
               <span class="inspector-kicker">NETWORKING / L2-L3</span>
               <h3>Xiaomi Redmi Router AX6S (OpenWrt)</h3>
               <p>
-                OpenWrt provides deterministic firewall zones, segmented VLANs for compute, IoT, and management traffic, and
-                wired distribution through a TP-Link 5-Port Gigabit Ethernet switch to both hosts.
+                OpenWrt handles deterministic firewall zones, VLAN segmentation across LAN, IoT, management, guest, and dev networks,
+                and wired distribution to both hosts through a TP-Link 5-Port Gigabit Ethernet switch.
               </p>
               <div class="mini-specs">
                 <div class="mini-spec-row"><span>FIRMWARE</span><strong>OpenWrt</strong></div>
                 <div class="mini-spec-row"><span>SWITCHING</span><strong>TP-Link 5-Port GbE</strong></div>
-                <div class="mini-spec-row"><span>SEGMENTATION</span><strong>LAN / IoT / Lab VLANs</strong></div>
+                <div class="mini-spec-row"><span>SEGMENTATION</span><strong>LAN / IoT / MNGT / Guest / Dev VLANs</strong></div>
                 <div class="mini-spec-row"><span>DNS RECOVERY</span><strong><a href="https://github.com/Dr20Ervin/205hlab/blob/main/docs/runbooks/dns-failover-and-sync.md" target="_blank" rel="noopener noreferrer" class="term-link">DNS Runbook &#8599;</a></strong></div>
               </div>
             </div>
@@ -253,8 +251,8 @@
               <span class="inspector-kicker">NODE 1 / COMPUTE &amp; STORAGE</span>
               <h3>Fujitsu ESPRIMO P710</h3>
               <p>
-                Refurbished business desktop running container workloads, Traefik reverse proxy ingress, Authentik IAM,
-                hardened PostgreSQL 18 shared database, and a mirrored OpenZFS pool (<code>BinPool</code>) for persistent data.
+                Refurbished business desktop running containerized applications, Traefik reverse proxy ingress, Authentik IAM,
+                a hardened PostgreSQL 18 database server, and the mirrored <code>BinPool</code> OpenZFS pool for persistent storage.
               </p>
               <div class="mini-specs">
                 <div class="mini-spec-row"><span>CPU / RAM</span><strong>Intel i7-3770 &middot; 32 GB DDR3</strong></div>
@@ -269,7 +267,7 @@
               <h3>ASUS X540SA Laptop (HAOS)</h3>
               <p>
                 Decoupled hardware appliance running Home Assistant OS, secondary Technitium DNS with catalog zone replication,
-                local Zigbee 3.0 mesh coordination, NUT monitoring for the APC UPS, and an out-of-band Uptime Kuma watchdog.
+                local Zigbee 3.0 mesh coordination, NUT for monitoring the APC UPS, and an out-of-band Uptime Kuma watchdog.
               </p>
               <div class="mini-specs">
                 <div class="mini-spec-row"><span>CPU / RAM / DISK</span><strong>Celeron N3060 &middot; 4 GB &middot; 240 GB</strong></div>
@@ -283,13 +281,13 @@
               <span class="inspector-kicker">PATH TRACE / INBOUND REQUEST</span>
               <h3>WAN Request Lifecycle</h3>
               <p>
-                Tracing how an external HTTPS request reaches a self-hosted service on Node 1 without exposing raw host ports or fragmenting authentication.
+                How an external HTTPS connection reaches a self-hosted application on Node 1 without opening raw host ports or splitting authentication.
               </p>
               <ol class="trace-steps">
-                <li><strong>Cloudflare Edge:</strong> Resolves DNSSEC hostname, applies WAF rules, and proxies HTTPS (443) to CF-allowlisted WAN.</li>
-                <li><strong>OpenWrt AX6S:</strong> Routes permitted traffic across VLAN boundaries to the Node 1 Traefik entrypoint.</li>
-                <li><strong>Traefik + Authentik:</strong> Evaluates TLS, checks native OIDC or ForwardAuth session policy per <a href="https://github.com/Dr20Ervin/205hlab/blob/main/docs/adr/ADR-002-authentik-unified-iam.md" target="_blank" rel="noopener noreferrer" class="term-link">ADR-002</a>.</li>
-                <li><strong>Application + PostgreSQL 18:</strong> Serves the isolated container workload backed by the centralized database and ZFS mirror.</li>
+                <li><strong>Cloudflare Edge:</strong> Uses DNSSEC hostname lookup, enforces WAF security policies, and routes HTTPS (443) through the Cloudflare-allowlisted WAN port.</li>
+                <li><strong>OpenWrt AX6S:</strong> Routes traffic across VLANs to the Traefik entry point on Node 1.</li>
+                <li><strong>Traefik &amp; Authentik:</strong> Validates TLS and checks native OIDC or ForwardAuth policy per <a href="https://github.com/Dr20Ervin/205hlab/blob/main/docs/adr/ADR-002-authentik-unified-iam.md" target="_blank" rel="noopener noreferrer" class="term-link">ADR-002</a>.</li>
+                <li><strong>Application &amp; PostgreSQL 18:</strong> Serves the isolated container application backed by the centralized database and ZFS mirror.</li>
               </ol>
             </div>
 
@@ -297,12 +295,12 @@
               <span class="inspector-kicker">FAILURE SIMULATION / NODE 1 MAINT</span>
               <h3>Node 1 Reboot / Maintenance Mode</h3>
               <p>
-                When the Fujitsu ESPRIMO P710 goes offline for kernel updates, ZFS scrubs, or stack rollbacks, core household dependencies keep running uninterrupted.
+                During downtime caused by kernel upgrades, unexpected errors, or stack rollbacks on Node 1, core home services stay online.
               </p>
               <ol class="trace-steps">
-                <li><strong>Technitium Aux DNS (Node 2):</strong> Continues answering local and upstream queries immediately via RFC catalog zone sync (<a href="https://github.com/Dr20Ervin/205hlab/blob/main/docs/adr/ADR-003-split-horizon-technitium-dns.md" target="_blank" rel="noopener noreferrer" class="term-link">ADR-003</a>).</li>
-                <li><strong>Home Assistant &amp; Zigbee:</strong> Local lighting, sensors, and automations stay online on the dedicated ASUS X540SA appliance (<a href="https://github.com/Dr20Ervin/205hlab/blob/main/docs/adr/ADR-005-decouple-smart-home-haos-appliance.md" target="_blank" rel="noopener noreferrer" class="term-link">ADR-005</a>).</li>
-                <li><strong>Out-of-Band Watchdog:</strong> Node 2 Uptime Kuma tracks Node 1 recovery independently so monitoring never goes blind during an outage (<a href="https://github.com/Dr20Ervin/205hlab/blob/main/docs/adr/ADR-006-dual-instance-uptime-kuma-monitoring.md" target="_blank" rel="noopener noreferrer" class="term-link">ADR-006</a>).</li>
+                <li><strong>Technitium Aux DNS (Node 2):</strong> Immediately answers queries for both local and remote domains using RFC catalog zone sync (<a href="https://github.com/Dr20Ervin/205hlab/blob/main/docs/adr/ADR-003-split-horizon-technitium-dns.md" target="_blank" rel="noopener noreferrer" class="term-link">ADR-003</a>).</li>
+                <li><strong>Home Assistant &amp; Zigbee:</strong> Local lighting, sensors, and automations keep running on the dedicated ASUS X540SA appliance (<a href="https://github.com/Dr20Ervin/205hlab/blob/main/docs/adr/ADR-005-decouple-smart-home-haos-appliance.md" target="_blank" rel="noopener noreferrer" class="term-link">ADR-005</a>).</li>
+                <li><strong>Out-of-Band Watchdog:</strong> Node 2 Uptime Kuma monitors Node 1 recovery independently so there are no monitoring gaps during an outage (<a href="https://github.com/Dr20Ervin/205hlab/blob/main/docs/adr/ADR-006-dual-instance-uptime-kuma-monitoring.md" target="_blank" rel="noopener noreferrer" class="term-link">ADR-006</a>).</li>
               </ol>
             </div>
           </aside>
