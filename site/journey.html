@@ -47,7 +47,7 @@
 
     <nav class="wb-jump" aria-label="Journey sections">
       <a href="#timeline" class="btn-tactile">[ 01 &middot; Timeline ]</a>
-      <a href="#section-02" class="btn-tactile">[ 02 &middot; Lorem Ipsum ]</a>
+      <a href="#stack-evolution" class="btn-tactile">[ 02 &middot; Lorem Ipsum ]</a>
     </nav>
   </section>
 
@@ -258,21 +258,528 @@
     </div>
   </section>
 
-  <section id="section-02" class="wb-band container" aria-labelledby="section-02-title">
+  <section id="stack-evolution" class="wb-band container" aria-labelledby="stack-evolution-title">
     <div class="wb-band-head">
       <div>
         <span class="rail-index">02 / LOREM IPSUM</span>
-        <h2 id="section-02-title">Lorem Ipsum</h2>
+        <h2 id="stack-evolution-title">Lorem Ipsum</h2>
       </div>
       <div class="wb-band-meta">
-        <span class="cell-tag">PLACEHOLDER</span>
+        <span class="cell-tag">LOREM &rarr; IPSUM</span>
       </div>
     </div>
 
-    <div class="journey-placeholder">
-      <p>
-        <strong>Lorem ipsum</strong> dolor sit amet, consectetur adipiscing elit. Massa sociosqu sagittis leo ultrices egestas class bibendum adipiscing laoreet. Magnis diam sagittis nunc ornare class platea vivamus rutrum fusce.
-      </p>
+    <div class="evo-stage">
+      <input type="radio" name="evo-track" id="evo-01" class="sr-only" checked>
+      <input type="radio" name="evo-track" id="evo-02" class="sr-only">
+      <input type="radio" name="evo-track" id="evo-03" class="sr-only">
+      <input type="radio" name="evo-track" id="evo-04" class="sr-only">
+      <input type="radio" name="evo-track" id="evo-05" class="sr-only">
+
+      <div class="evo-bar">
+        <div class="blueprint-bar-title">
+          <span class="prompt" aria-hidden="true">$</span>
+          <span>git log --graph --all &middot; lorem-ipsum</span>
+        </div>
+        <div class="evo-legend" aria-label="Bubble status legend">
+          <span class="evo-legend-item">
+            <span class="evo-legend-dot evo-legend-replaced" aria-hidden="true">&times;</span>
+            <span>Replaced</span>
+          </span>
+          <span class="evo-legend-item">
+            <span class="evo-legend-dot evo-legend-removed" aria-hidden="true">&times;</span>
+            <span>Removed</span>
+          </span>
+          <span class="cell-tag">5 TRACKS</span>
+        </div>
+      </div>
+
+      <div class="evo-body">
+        <div class="evo-graph">
+          <div class="evo-graph-head" aria-hidden="true">
+            <span class="evo-branch-ref evo-branch-main">main</span>
+            <span class="evo-branch-ref">history</span>
+          </div>
+
+          <div class="evo-tree" role="group" aria-label="Select track">
+            <label for="evo-01" class="evo-row">
+              <span class="evo-merge-head">
+                <span class="evo-merge-rail" aria-hidden="true">
+                  <svg class="evo-merge-svg" viewBox="0 0 46 28">
+                    <path class="evo-merge-path" d="M34 28 C34 16, 22 11, 14 11"></path>
+                  </svg>
+                  <span class="evo-commit-dot"></span>
+                </span>
+                <span class="evo-row-info">
+                  <span class="evo-row-top">
+                    <span class="evo-index">01</span>
+                    <span class="evo-domain">Lorem Ipsum</span>
+                  </span>
+                  <span class="evo-winner">&rarr; Dolor Sit Amet</span>
+                </span>
+              </span>
+              <span class="evo-branch-list">
+                <span class="evo-branch-commit evo-sub-dev">
+                  <span class="evo-sub-dot" aria-hidden="true"></span>
+                  <span class="evo-sub-label">Consectetur</span>
+                  <span class="evo-sub-tag">DEV / LAB</span>
+                </span>
+                <span class="evo-branch-commit evo-sub-muted">
+                  <span class="evo-sub-dot" aria-hidden="true"></span>
+                  <span class="evo-sub-label">Adipiscing</span>
+                </span>
+                <span class="evo-branch-commit evo-sub-muted">
+                  <span class="evo-sub-dot" aria-hidden="true"></span>
+                  <span class="evo-sub-label">Elit Sed</span>
+                </span>
+              </span>
+              <svg class="evo-fork-svg" viewBox="0 0 46 16" aria-hidden="true">
+                <path class="evo-fork-path" d="M14 16 C14 6, 34 10, 34 0"></path>
+              </svg>
+            </label>
+
+            <label for="evo-02" class="evo-row">
+              <span class="evo-merge-head">
+                <span class="evo-merge-rail" aria-hidden="true">
+                  <svg class="evo-merge-svg" viewBox="0 0 46 28">
+                    <path class="evo-merge-path" d="M34 28 C34 16, 22 11, 14 11"></path>
+                  </svg>
+                  <span class="evo-commit-dot"></span>
+                </span>
+                <span class="evo-row-info">
+                  <span class="evo-row-top">
+                    <span class="evo-index">02</span>
+                    <span class="evo-domain">Dolor Sit Amet</span>
+                  </span>
+                  <span class="evo-winner">&rarr; Consectetur Elit</span>
+                </span>
+              </span>
+              <span class="evo-branch-list">
+                <span class="evo-branch-commit evo-sub-dev">
+                  <span class="evo-sub-dot" aria-hidden="true"></span>
+                  <span class="evo-sub-label">Tempor</span>
+                  <span class="evo-sub-tag">DEV / LAB</span>
+                </span>
+                <span class="evo-branch-commit evo-sub-muted">
+                  <span class="evo-sub-dot" aria-hidden="true"></span>
+                  <span class="evo-sub-label">Incididunt</span>
+                </span>
+                <span class="evo-branch-commit evo-sub-muted">
+                  <span class="evo-sub-dot" aria-hidden="true"></span>
+                  <span class="evo-sub-label">Labore</span>
+                </span>
+                <span class="evo-branch-commit evo-sub-muted">
+                  <span class="evo-sub-dot" aria-hidden="true"></span>
+                  <span class="evo-sub-label">Magna</span>
+                </span>
+              </span>
+              <svg class="evo-fork-svg" viewBox="0 0 46 16" aria-hidden="true">
+                <path class="evo-fork-path" d="M14 16 C14 6, 34 10, 34 0"></path>
+              </svg>
+            </label>
+
+            <label for="evo-03" class="evo-row">
+              <span class="evo-merge-head">
+                <span class="evo-merge-rail" aria-hidden="true">
+                  <svg class="evo-merge-svg" viewBox="0 0 46 28">
+                    <path class="evo-merge-path" d="M34 28 C34 16, 22 11, 14 11"></path>
+                  </svg>
+                  <span class="evo-commit-dot"></span>
+                </span>
+                <span class="evo-row-info">
+                  <span class="evo-row-top">
+                    <span class="evo-index">03</span>
+                    <span class="evo-domain">Consectetur Elit</span>
+                  </span>
+                  <span class="evo-winner">&rarr; Eiusmod Tempor</span>
+                </span>
+              </span>
+              <span class="evo-branch-list">
+                <span class="evo-branch-commit evo-sub-standby">
+                  <span class="evo-sub-dot" aria-hidden="true"></span>
+                  <span class="evo-sub-label">Veniam</span>
+                  <span class="evo-sub-tag">STANDBY</span>
+                </span>
+                <span class="evo-branch-commit evo-sub-muted">
+                  <span class="evo-sub-dot" aria-hidden="true"></span>
+                  <span class="evo-sub-label">Nostrud</span>
+                </span>
+                <span class="evo-branch-commit evo-sub-muted">
+                  <span class="evo-sub-dot" aria-hidden="true"></span>
+                  <span class="evo-sub-label">Exercitation</span>
+                </span>
+              </span>
+              <svg class="evo-fork-svg" viewBox="0 0 46 16" aria-hidden="true">
+                <path class="evo-fork-path" d="M14 16 C14 6, 34 10, 34 0"></path>
+              </svg>
+            </label>
+
+            <label for="evo-04" class="evo-row">
+              <span class="evo-merge-head">
+                <span class="evo-merge-rail" aria-hidden="true">
+                  <svg class="evo-merge-svg" viewBox="0 0 46 28">
+                    <path class="evo-merge-path" d="M34 28 C34 16, 22 11, 14 11"></path>
+                  </svg>
+                  <span class="evo-commit-dot"></span>
+                </span>
+                <span class="evo-row-info">
+                  <span class="evo-row-top">
+                    <span class="evo-index">04</span>
+                    <span class="evo-domain">Ullamco Laboris</span>
+                  </span>
+                  <span class="evo-winner">&rarr; Aliquip Commodo</span>
+                </span>
+              </span>
+              <span class="evo-branch-list">
+                <span class="evo-branch-commit evo-sub-muted">
+                  <span class="evo-sub-dot" aria-hidden="true"></span>
+                  <span class="evo-sub-label">Duis Aute</span>
+                </span>
+                <span class="evo-branch-commit evo-sub-muted">
+                  <span class="evo-sub-dot" aria-hidden="true"></span>
+                  <span class="evo-sub-label">Irure Dolor</span>
+                </span>
+              </span>
+              <svg class="evo-fork-svg" viewBox="0 0 46 16" aria-hidden="true">
+                <path class="evo-fork-path" d="M14 16 C14 6, 34 10, 34 0"></path>
+              </svg>
+            </label>
+
+            <label for="evo-05" class="evo-row">
+              <span class="evo-merge-head">
+                <span class="evo-merge-rail" aria-hidden="true">
+                  <svg class="evo-merge-svg" viewBox="0 0 46 28">
+                    <path class="evo-merge-path" d="M34 28 C34 16, 22 11, 14 11"></path>
+                  </svg>
+                  <span class="evo-commit-dot"></span>
+                </span>
+                <span class="evo-row-info">
+                  <span class="evo-row-top">
+                    <span class="evo-index">05</span>
+                    <span class="evo-domain">Reprehenderit</span>
+                  </span>
+                  <span class="evo-winner">&rarr; Fugiat Nulla</span>
+                </span>
+              </span>
+              <span class="evo-branch-list">
+                <span class="evo-branch-commit evo-sub-standby">
+                  <span class="evo-sub-dot" aria-hidden="true"></span>
+                  <span class="evo-sub-label">Pariatur</span>
+                  <span class="evo-sub-tag">STANDBY</span>
+                </span>
+                <span class="evo-branch-commit evo-sub-muted">
+                  <span class="evo-sub-dot" aria-hidden="true"></span>
+                  <span class="evo-sub-label">Excepteur</span>
+                </span>
+                <span class="evo-branch-commit evo-sub-muted">
+                  <span class="evo-sub-dot" aria-hidden="true"></span>
+                  <span class="evo-sub-label">Occaecat</span>
+                </span>
+              </span>
+              <svg class="evo-fork-svg" viewBox="0 0 46 16" aria-hidden="true">
+                <path class="evo-fork-path" d="M14 16 C14 6, 34 10, 34 0"></path>
+              </svg>
+            </label>
+          </div>
+        </div>
+
+        <aside class="evo-inspector" aria-label="Selected track placeholder details">
+          <article class="evo-panel panel-01">
+            <header class="evo-pr-head">
+              <h3 class="evo-pr-title">01 / Lorem Ipsum Dolor</h3>
+              <span class="evo-merged-pill">[ MERGED ]</span>
+            </header>
+            <div class="evo-pr-body">
+              <div class="evo-chain-block">
+                <span class="evo-subhead">Migration Flow</span>
+                <div class="evo-chain">
+                  <div class="evo-node evo-node-replaced">
+                    <span class="evo-bubble">
+                      <span class="evo-x-badge" aria-hidden="true">&times;</span>
+                      <span class="evo-glyph" aria-hidden="true">A</span>
+                    </span>
+                    <span class="evo-node-name">Elit Sed</span>
+                    <span class="evo-branch-pill">DEPRECATED</span>
+                  </div>
+                  <span class="evo-arrow" aria-hidden="true">&rarr;</span>
+                  <div class="evo-node evo-node-removed">
+                    <span class="evo-bubble">
+                      <span class="evo-glyph" aria-hidden="true">B</span>
+                    </span>
+                    <span class="evo-node-name">Adipiscing</span>
+                    <span class="evo-branch-pill">DEPRECATED</span>
+                  </div>
+                  <span class="evo-arrow" aria-hidden="true">&rarr;</span>
+                  <div class="evo-node evo-node-main">
+                    <span class="evo-bubble">
+                      <span class="evo-glyph" aria-hidden="true">C</span>
+                    </span>
+                    <span class="evo-node-name">Dolor Sit Amet</span>
+                    <span class="evo-branch-pill">MAIN</span>
+                  </div>
+                </div>
+                <div class="evo-chain-alt">
+                  <span class="evo-alt-label">Lorem Sandbox</span>
+                  <div class="evo-node evo-node-dev">
+                    <span class="evo-bubble">
+                      <span class="evo-glyph" aria-hidden="true">D</span>
+                    </span>
+                    <span class="evo-node-name">Consectetur</span>
+                    <span class="evo-branch-pill">DEV / LAB</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="evo-rationale">
+                <span class="evo-subhead">Lorem Ipsum</span>
+                <p>
+                  Lorem ipsum dolor sit amet, consectetur adipiscing elit. Massa sociosqu sagittis leo ultrices egestas class bibendum adipiscing laoreet. Magnis diam sagittis nunc ornare class platea vivamus rutrum fusce, suscipit quisque adipiscing molestie aptent mauris placerat pulvinar congue et.
+                </p>
+              </div>
+            </div>
+            <footer class="evo-pr-foot">
+              <span class="term-link">[ Lorem 01 ]</span>
+              <span class="term-link">[ Ipsum Dolor ]</span>
+            </footer>
+          </article>
+
+          <article class="evo-panel panel-02">
+            <header class="evo-pr-head">
+              <h3 class="evo-pr-title">02 / Dolor Sit Amet</h3>
+              <span class="evo-merged-pill">[ MERGED ]</span>
+            </header>
+            <div class="evo-pr-body">
+              <div class="evo-chain-block">
+                <span class="evo-subhead">Migration Flow</span>
+                <div class="evo-chain">
+                  <div class="evo-node evo-node-replaced">
+                    <span class="evo-bubble">
+                      <span class="evo-x-badge" aria-hidden="true">&times;</span>
+                      <span class="evo-glyph" aria-hidden="true">A</span>
+                    </span>
+                    <span class="evo-node-name">Magna</span>
+                    <span class="evo-branch-pill">DEPRECATED</span>
+                  </div>
+                  <span class="evo-arrow" aria-hidden="true">&rarr;</span>
+                  <div class="evo-node evo-node-replaced">
+                    <span class="evo-bubble">
+                      <span class="evo-x-badge" aria-hidden="true">&times;</span>
+                      <span class="evo-glyph" aria-hidden="true">B</span>
+                    </span>
+                    <span class="evo-node-name">Labore</span>
+                    <span class="evo-branch-pill">DEPRECATED</span>
+                  </div>
+                  <span class="evo-arrow" aria-hidden="true">&rarr;</span>
+                  <div class="evo-node evo-node-removed">
+                    <span class="evo-bubble">
+                      <span class="evo-glyph" aria-hidden="true">C</span>
+                    </span>
+                    <span class="evo-node-name">Incididunt</span>
+                    <span class="evo-branch-pill">DEPRECATED</span>
+                  </div>
+                  <span class="evo-arrow" aria-hidden="true">&rarr;</span>
+                  <div class="evo-node evo-node-main">
+                    <span class="evo-bubble">
+                      <span class="evo-glyph" aria-hidden="true">D</span>
+                    </span>
+                    <span class="evo-node-name">Consectetur Elit</span>
+                    <span class="evo-branch-pill">MAIN</span>
+                  </div>
+                </div>
+                <div class="evo-chain-alt">
+                  <span class="evo-alt-label">Lorem Sandbox</span>
+                  <div class="evo-node evo-node-dev">
+                    <span class="evo-bubble">
+                      <span class="evo-glyph" aria-hidden="true">E</span>
+                    </span>
+                    <span class="evo-node-name">Tempor</span>
+                    <span class="evo-branch-pill">DEV / LAB</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="evo-rationale">
+                <span class="evo-subhead">Lorem Ipsum</span>
+                <p>
+                  Nascetur cubilia tincidunt mi sodales erat himenaeos aenean eu montes nisi eros elit eu. Fermentum iaculis sed posuere metus dictum dapibus blandit ligula aptent penatibus donec eleifend ante, hendrerit a dictum laoreet erat pharetra natoque.
+                </p>
+              </div>
+            </div>
+            <footer class="evo-pr-foot">
+              <span class="term-link">[ Lorem 02 ]</span>
+              <span class="term-link">[ Ipsum Dolor ]</span>
+            </footer>
+          </article>
+
+          <article class="evo-panel panel-03">
+            <header class="evo-pr-head">
+              <h3 class="evo-pr-title">03 / Consectetur Adipiscing Elit</h3>
+              <span class="evo-merged-pill">[ MERGED ]</span>
+            </header>
+            <div class="evo-pr-body">
+              <div class="evo-chain-block">
+                <span class="evo-subhead">Migration Flow</span>
+                <div class="evo-chain">
+                  <div class="evo-node evo-node-replaced">
+                    <span class="evo-bubble">
+                      <span class="evo-x-badge" aria-hidden="true">&times;</span>
+                      <span class="evo-glyph" aria-hidden="true">A</span>
+                    </span>
+                    <span class="evo-node-name">Exercitation</span>
+                    <span class="evo-branch-pill">DEPRECATED</span>
+                  </div>
+                  <span class="evo-arrow" aria-hidden="true">&rarr;</span>
+                  <div class="evo-node evo-node-replaced">
+                    <span class="evo-bubble">
+                      <span class="evo-x-badge" aria-hidden="true">&times;</span>
+                      <span class="evo-glyph" aria-hidden="true">B</span>
+                    </span>
+                    <span class="evo-node-name">Nostrud</span>
+                    <span class="evo-branch-pill">DEPRECATED</span>
+                  </div>
+                  <span class="evo-arrow" aria-hidden="true">&rarr;</span>
+                  <div class="evo-node evo-node-main">
+                    <span class="evo-bubble">
+                      <span class="evo-glyph" aria-hidden="true">C</span>
+                    </span>
+                    <span class="evo-node-name">Eiusmod Tempor</span>
+                    <span class="evo-branch-pill">MAIN</span>
+                  </div>
+                </div>
+                <div class="evo-chain-alt">
+                  <span class="evo-alt-label">Ipsum Standby</span>
+                  <div class="evo-node evo-node-standby">
+                    <span class="evo-bubble">
+                      <span class="evo-glyph" aria-hidden="true">D</span>
+                    </span>
+                    <span class="evo-node-name">Veniam</span>
+                    <span class="evo-branch-pill">STANDBY</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="evo-rationale">
+                <span class="evo-subhead">Lorem Ipsum</span>
+                <p>
+                  Velit tempor ullamcorper nam elementum dolor volutpat vel velit venenatis cras metus a cras. A rhoncus nullam suspendisse blandit risus duis senectus suspendisse nascetur diam mi accumsan ac, vivamus vestibulum dolor tortor euismod.
+                </p>
+              </div>
+            </div>
+            <footer class="evo-pr-foot">
+              <span class="term-link">[ Lorem 03 ]</span>
+              <span class="term-link">[ Ipsum Dolor ]</span>
+            </footer>
+          </article>
+
+          <article class="evo-panel panel-04">
+            <header class="evo-pr-head">
+              <h3 class="evo-pr-title">04 / Ullamco Laboris Nisi</h3>
+              <span class="evo-merged-pill">[ MERGED ]</span>
+            </header>
+            <div class="evo-pr-body">
+              <div class="evo-chain-block">
+                <span class="evo-subhead">Migration Flow</span>
+                <div class="evo-chain">
+                  <div class="evo-node evo-node-removed">
+                    <span class="evo-bubble">
+                      <span class="evo-glyph" aria-hidden="true">A</span>
+                    </span>
+                    <span class="evo-node-name">Irure Dolor</span>
+                    <span class="evo-branch-pill">DEPRECATED</span>
+                  </div>
+                  <span class="evo-arrow" aria-hidden="true">&rarr;</span>
+                  <div class="evo-node evo-node-replaced">
+                    <span class="evo-bubble">
+                      <span class="evo-x-badge" aria-hidden="true">&times;</span>
+                      <span class="evo-glyph" aria-hidden="true">B</span>
+                    </span>
+                    <span class="evo-node-name">Duis Aute</span>
+                    <span class="evo-branch-pill">DEPRECATED</span>
+                  </div>
+                  <span class="evo-arrow" aria-hidden="true">&rarr;</span>
+                  <div class="evo-node evo-node-main">
+                    <span class="evo-bubble">
+                      <span class="evo-glyph" aria-hidden="true">C</span>
+                    </span>
+                    <span class="evo-node-name">Aliquip Commodo</span>
+                    <span class="evo-branch-pill">MAIN</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="evo-rationale">
+                <span class="evo-subhead">Lorem Ipsum</span>
+                <p>
+                  Ipsum magna aptent conubia himenaeos litora vel magnis bibendum amet senectus aenean vitae fringilla. Consectetur orci mattis vel sollicitudin placerat neque elementum duis vivamus vestibulum dolor tortor euismod.
+                </p>
+              </div>
+            </div>
+            <footer class="evo-pr-foot">
+              <span class="term-link">[ Lorem 04 ]</span>
+              <span class="term-link">[ Ipsum Dolor ]</span>
+            </footer>
+          </article>
+
+          <article class="evo-panel panel-05">
+            <header class="evo-pr-head">
+              <h3 class="evo-pr-title">05 / Reprehenderit In Voluptate</h3>
+              <span class="evo-merged-pill">[ MERGED ]</span>
+            </header>
+            <div class="evo-pr-body">
+              <div class="evo-chain-block">
+                <span class="evo-subhead">Migration Flow</span>
+                <div class="evo-chain">
+                  <div class="evo-node evo-node-removed">
+                    <span class="evo-bubble">
+                      <span class="evo-glyph" aria-hidden="true">A</span>
+                    </span>
+                    <span class="evo-node-name">Occaecat</span>
+                    <span class="evo-branch-pill">DEPRECATED</span>
+                  </div>
+                  <span class="evo-arrow" aria-hidden="true">&rarr;</span>
+                  <div class="evo-node evo-node-replaced">
+                    <span class="evo-bubble">
+                      <span class="evo-x-badge" aria-hidden="true">&times;</span>
+                      <span class="evo-glyph" aria-hidden="true">B</span>
+                    </span>
+                    <span class="evo-node-name">Excepteur</span>
+                    <span class="evo-branch-pill">DEPRECATED</span>
+                  </div>
+                  <span class="evo-arrow" aria-hidden="true">&rarr;</span>
+                  <div class="evo-node evo-node-main">
+                    <span class="evo-bubble">
+                      <span class="evo-glyph" aria-hidden="true">C</span>
+                    </span>
+                    <span class="evo-node-name">Fugiat Nulla</span>
+                    <span class="evo-branch-pill">MAIN</span>
+                  </div>
+                </div>
+                <div class="evo-chain-alt">
+                  <span class="evo-alt-label">Ipsum Standby</span>
+                  <div class="evo-node evo-node-standby">
+                    <span class="evo-bubble">
+                      <span class="evo-glyph" aria-hidden="true">D</span>
+                    </span>
+                    <span class="evo-node-name">Pariatur</span>
+                    <span class="evo-branch-pill">STANDBY</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="evo-rationale">
+                <span class="evo-subhead">Lorem Ipsum</span>
+                <p>
+                  Sollicitudin placerat neque elementum duis vivamus vestibulum dolor tortor euismod. Lorem ipsum dolor sit amet, consectetur adipiscing elit, a rhoncus nullam suspendisse blandit risus duis senectus suspendisse nascetur diam mi accumsan ac.
+                </p>
+              </div>
+            </div>
+            <footer class="evo-pr-foot">
+              <span class="term-link">[ Lorem 05 ]</span>
+              <span class="term-link">[ Ipsum Dolor ]</span>
+            </footer>
+          </article>
+        </aside>
+      </div>
     </div>
   </section>
 </main>
