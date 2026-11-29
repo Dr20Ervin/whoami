@@ -296,6 +296,9 @@
                 <li><strong>Traefik &amp; Authentik:</strong> Validates TLS and checks native OIDC or ForwardAuth policy per <a href="https://github.com/Dr20Ervin/205hlab/blob/main/docs/adr/ADR-002-authentik-unified-iam.md" target="_blank" rel="noopener noreferrer" class="term-link">ADR-002</a>.</li>
                 <li><strong>Application &amp; PostgreSQL 18:</strong> Serves the isolated container application backed by the centralized database and ZFS mirror.</li>
               </ol>
+              <div class="term-actions">
+                <label for="mode-inspect" class="term-link btn-tactile">[ Return to Inspect Nodes ]</label>
+              </div>
             </div>
 
             <div class="inspector-view view-failover">
@@ -309,6 +312,9 @@
                 <li><strong>Home Assistant &amp; Zigbee:</strong> Local lighting, sensors, and automations keep running on the dedicated ASUS X540SA appliance (<a href="https://github.com/Dr20Ervin/205hlab/blob/main/docs/adr/ADR-005-decouple-smart-home-haos-appliance.md" target="_blank" rel="noopener noreferrer" class="term-link">ADR-005</a>).</li>
                 <li><strong>Out-of-Band Watchdog:</strong> Node 2 Uptime Kuma monitors Node 1 recovery independently so there are no monitoring gaps during an outage (<a href="https://github.com/Dr20Ervin/205hlab/blob/main/docs/adr/ADR-006-dual-instance-uptime-kuma-monitoring.md" target="_blank" rel="noopener noreferrer" class="term-link">ADR-006</a>).</li>
               </ol>
+              <div class="term-actions">
+                <label for="mode-inspect" class="term-link btn-tactile">[ Return to Inspect Nodes ]</label>
+              </div>
             </div>
           </aside>
         </div>
@@ -316,7 +322,7 @@
 
       <details class="selfhost-drawer">
         <summary class="selfhost-toggle">
-          <span>What I self-host ?</span>
+          <span>What I self-host?</span>
           <svg class="selfhost-chevron" viewBox="0 0 16 16" aria-hidden="true">
             <path d="M4 6 L8 10 L12 6"></path>
           </svg>
@@ -1041,6 +1047,10 @@
                 </a>
               </li>
             </ul>
+            <nav class="doc-pager-bar doc-pager-bar-single" aria-label="Operational Runbooks pagination">
+              <span class="pager-status">1 / 1</span>
+              <button type="button" popovertarget="runbook-all-popover" class="pager-btn">[ All ]</button>
+            </nav>
           </div>
           <div class="docs-panel-foot">
             <a href="https://github.com/Dr20Ervin/205hlab/blob/main/docs/runbooks/README.md" target="_blank" rel="noopener noreferrer" class="term-link">[ View Runbooks Index in GitHub &#8599; ]</a>

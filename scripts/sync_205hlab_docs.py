@@ -16,7 +16,7 @@ ADR_README_REL = "docs/adr/README.md"
 RUNBOOKS_README_REL = "docs/runbooks/README.md"
 
 ITEMS_PER_PAGE = 5
-MAX_PAGES = 12
+MAX_PAGES = 6
 
 ADR_ROW_RE = re.compile(
     r"^\|\s*\*\*\[(?P<id>[^\]]+)\]\((?P<href>[^)]+)\)\*\*\s*"
@@ -179,12 +179,17 @@ def _render_paginated_body(
 ) -> str:
     pages = _chunk_entries(entries)
     total_pages = len(pages)
+    escaped_label = html.escape(aria_label, quote=True)
     if total_pages == 1:
         return "\n".join(
             [
                 '            <ul class="doc-list">',
                 _render_list_items(pages[0], indent=14),
                 "            </ul>",
+                f'            <nav class="doc-pager-bar doc-pager-bar-single" aria-label="{escaped_label}">',
+                '              <span class="pager-status">1 / 1</span>',
+                f'              <button type="button" popovertarget="{popover_id}" class="pager-btn">[ All ]</button>',
+                "            </nav>",
             ]
         )
 
@@ -204,7 +209,6 @@ def _render_paginated_body(
             ]
         )
 
-    escaped_label = html.escape(aria_label, quote=True)
     for page_num in range(1, total_pages + 1):
         prev_ctrl = (
             '                <span class="pager-btn pager-btn-disabled" aria-disabled="true">&lt;</span>'
@@ -306,7 +310,7 @@ def sync_projects_html(
 
     changed = updated != original
     if changed and not check_only:
-        target_path.write_text(updated, encoding="utf-8")
+        target_path.write_text(updated, encoding="utf-8", newline="\n")
     return changed
 
 
@@ -334,7 +338,7 @@ def sync_journey_html(
 
     changed = updated != original
     if changed and not check_only:
-        target_path.write_text(updated, encoding="utf-8")
+        target_path.write_text(updated, encoding="utf-8", newline="\n")
     return changed
 
 
