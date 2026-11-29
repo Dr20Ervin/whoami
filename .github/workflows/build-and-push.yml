@@ -38,6 +38,13 @@ jobs:
         with:
           ref: ${{ inputs.ref }}
 
+      - name: Verify RFC 9116 security.txt expiry (>30 days remaining)
+        run: |
+          EXP=$(grep -i '^Expires:' site/.well-known/security.txt | head -n1 | cut -d' ' -f2- | tr -d '\r')
+          EXP_EPOCH=$(date -u -d "$EXP" +%s)
+          MIN_EPOCH=$(date -u -d "+30 days" +%s)
+          test "$EXP_EPOCH" -gt "$MIN_EPOCH" || { echo "security.txt expires within 30 days: $EXP"; exit 1; }
+
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
 
@@ -55,29 +62,81 @@ jobs:
             type=sha,prefix=sha-,format=short
             type=raw,value=latest,enable={{is_default_branch}}
 
-      - name: Build Docker image for scanning
+      - name: Build single image archive for scan and push
         uses: docker/build-push-action@v6
         with:
           context: .
+          platforms: linux/amd64
           pull: true
-          load: true
-          push: false
-          tags: |
-            ${{ steps.meta.outputs.tags }}
-            local-scan:${{ github.sha }}
+          tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
+          outputs: type=docker,dest=/tmp/whoami.tar
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
-      - name: Scan image with Trivy
+      - name: Scan image archive with Trivy
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
-          image-ref: local-scan:${{ github.sha }}
+          input: /tmp/whoami.tar
           format: table
           exit-code: "1"
           ignore-unfixed: true
           vuln-type: os,library
           severity: CRITICAL,HIGH
+
+      - name: Load image and run hardened read-only smoke tests
+        run: |
+          docker load -i /tmp/whoami.tar
+          TEST_TAG=$(printf '%s\n' "${{ steps.meta.outputs.tags }}" | head -n1)
+
+          docker run --rm --read-only \
+            --tmpfs /tmp:rw,noexec,nosuid,nodev,size=16m,uid=101,gid=101,mode=0700 \
+            "$TEST_TAG" nginx -t
+
+          docker run -d --name smoke \
+            --read-only --cap-drop=ALL --security-opt no-new-privileges:true \
+            --pids-limit 64 --user 101:101 \
+            --tmpfs /tmp:rw,noexec,nosuid,nodev,size=16m,uid=101,gid=101,mode=0700 \
+            -p 127.0.0.1:18080:8080 \
+            "$TEST_TAG"
+          trap 'docker logs smoke; docker rm -f smoke' EXIT
+          sleep 2
+
+          HEALTH_HDRS=$(curl -sSI http://127.0.0.1:18080/healthz)
+          echo "$HEALTH_HDRS" | head -n1 | grep -q '200'
+          echo "$HEALTH_HDRS" | grep -qi '^cache-control: no-store'
+
+          if curl -sf -H 'Host: evil.example' http://127.0.0.1:18080/; then
+            echo "Host catch-all failed"
+            exit 1
+          fi
+
+          HDRS=$(curl -sSI -H 'Host: me.205hlab.com' -H 'Accept-Encoding: gzip' http://127.0.0.1:18080/)
+          echo "$HDRS" | head -n1 | grep -q '200'
+          echo "$HDRS" | grep -qi '^content-encoding: gzip'
+          echo "$HDRS" | grep -qi '^cache-control: public, max-age=0, must-revalidate'
+          echo "$HDRS" | grep -qi "^content-security-policy:.*default-src 'none'"
+          if echo "$HDRS" | grep -qi '^content-security-policy:.*data:'; then
+            echo "Unexpected data: in CSP"
+            exit 1
+          fi
+
+          CSS_PATH=$(curl -sS -H 'Host: me.205hlab.com' http://127.0.0.1:18080/ | grep -oE 'styles\.css\?v=[a-f0-9]{8}' | head -n1)
+          test -n "$CSS_PATH"
+          curl -sSI -H 'Host: me.205hlab.com' "http://127.0.0.1:18080/$CSS_PATH" | grep -qi '^cache-control: public, max-age=31536000, immutable'
+
+          IDX_REDIR=$(curl -sSI -H 'Host: me.205hlab.com' http://127.0.0.1:18080/index.html)
+          echo "$IDX_REDIR" | head -n1 | grep -q '301'
+          echo "$IDX_REDIR" | grep -qi '^location: /$'
+
+          POST_HDRS=$(curl -sS -D - -o /dev/null -X POST -H 'Host: me.205hlab.com' http://127.0.0.1:18080/)
+          echo "$POST_HDRS" | head -n1 | grep -q '405'
+          echo "$POST_HDRS" | grep -qi '^allow: GET, HEAD'
+          echo "$POST_HDRS" | grep -qi '^cache-control: no-store'
+          echo "$POST_HDRS" | grep -qi "^content-security-policy:.*default-src 'none'"
+
+          test "$(curl -s -o /dev/null -w '%{http_code}' -H 'Host: me.205hlab.com' http://127.0.0.1:18080/.well-known/security.txt)" = "200"
+          test "$(curl -s -o /dev/null -w '%{http_code}' -H 'Host: me.205hlab.com' http://127.0.0.1:18080/.env)" = "404"
 
       - name: Log in to GitHub Container Registry
         if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/dev' || startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_call')
@@ -87,12 +146,9 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Push Docker image to GHCR
+      - name: Push verified Docker image tags to GHCR
         if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/dev' || startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_call')
-        uses: docker/build-push-action@v6
-        with:
-          context: .
-          push: true
-          tags: ${{ steps.meta.outputs.tags }}
-          labels: ${{ steps.meta.outputs.labels }}
-          cache-from: type=gha
+        run: |
+          while IFS= read -r TAG; do
+            [ -n "$TAG" ] && docker push "$TAG"
+          done <<< "${{ steps.meta.outputs.tags }}"

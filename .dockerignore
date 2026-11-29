@@ -1,12 +1,8 @@
-.git
-.github
-.idea
-.vscode
-node_modules
-dist
-.env*
-.gitignore
-.gitattributes
-.dockerignore
-*.md
-*.log
+# Strict allowlist: exclude local reference repos, PDFs, scripts, .git, and secrets
+*
+!nginx/
+!nginx/**
+!site/
+!site/**
+!site/.well-known/
+!site/.well-known/**
