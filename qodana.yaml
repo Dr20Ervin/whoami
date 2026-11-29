@@ -12,3 +12,6 @@ exclude:
   - name: XmlHighlighting
     paths:
       - site/sitemap.xml
+  - name: HtmlDeprecatedAttribute
+    paths:
+      - README.md

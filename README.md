@@ -1,3 +1,4 @@
+<!--suppress HtmlDeprecatedAttribute -->
 <div align="center">
 
 # whoami
@@ -158,6 +159,7 @@ In production, [`Dr20Ervin/205hlab`](https://github.com/Dr20Ervin/205hlab) deplo
 
 ## Author and License
 
+<!--suppress HtmlDeprecatedAttribute -->
 <div align="center">
 
 **Vajda Ervin-Olivér**  
