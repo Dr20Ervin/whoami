@@ -86,6 +86,7 @@ jobs:
 
       - name: Load image and run hardened read-only smoke tests
         run: |
+          set -x
           docker load -i /tmp/whoami.tar
           TEST_TAG=$(printf '%s\n' "${{ steps.meta.outputs.tags }}" | head -n1)
 
@@ -102,7 +103,7 @@ jobs:
           trap 'docker logs smoke; docker rm -f smoke' EXIT
           sleep 2
 
-          HEALTH_HDRS=$(curl -sSI http://127.0.0.1:18080/healthz)
+          HEALTH_HDRS=$(curl -sSI http://127.0.0.1:18080/healthz | tr -d '\r')
           echo "$HEALTH_HDRS" | head -n1 | grep -q '200'
           echo "$HEALTH_HDRS" | grep -qi '^cache-control: no-store'
 
@@ -111,7 +112,7 @@ jobs:
             exit 1
           fi
 
-          HDRS=$(curl -sSI -H 'Host: me.205hlab.com' -H 'Accept-Encoding: gzip' http://127.0.0.1:18080/)
+          HDRS=$(curl -sSI -H 'Host: me.205hlab.com' -H 'Accept-Encoding: gzip' http://127.0.0.1:18080/ | tr -d '\r')
           echo "$HDRS" | head -n1 | grep -q '200'
           echo "$HDRS" | grep -qi '^content-encoding: gzip'
           echo "$HDRS" | grep -qi '^cache-control: public, max-age=0, must-revalidate'
@@ -123,13 +124,14 @@ jobs:
 
           CSS_PATH=$(curl -sS -H 'Host: me.205hlab.com' http://127.0.0.1:18080/ | grep -oE 'styles\.css\?v=[a-f0-9]{8}' | head -n1)
           test -n "$CSS_PATH"
-          curl -sSI -H 'Host: me.205hlab.com' "http://127.0.0.1:18080/$CSS_PATH" | grep -qi '^cache-control: public, max-age=31536000, immutable'
+          CSS_HDRS=$(curl -sSI -H 'Host: me.205hlab.com' "http://127.0.0.1:18080/$CSS_PATH" | tr -d '\r')
+          echo "$CSS_HDRS" | grep -qi '^cache-control: public, max-age=31536000, immutable'
 
-          IDX_REDIR=$(curl -sSI -H 'Host: me.205hlab.com' http://127.0.0.1:18080/index.html)
+          IDX_REDIR=$(curl -sSI -H 'Host: me.205hlab.com' http://127.0.0.1:18080/index.html | tr -d '\r')
           echo "$IDX_REDIR" | head -n1 | grep -q '301'
           echo "$IDX_REDIR" | grep -qi '^location: /$'
 
-          POST_HDRS=$(curl -sS -D - -o /dev/null -X POST -H 'Host: me.205hlab.com' http://127.0.0.1:18080/)
+          POST_HDRS=$(curl -sS -D - -o /dev/null -X POST -H 'Host: me.205hlab.com' http://127.0.0.1:18080/ | tr -d '\r')
           echo "$POST_HDRS" | head -n1 | grep -q '405'
           echo "$POST_HDRS" | grep -qi '^allow: GET, HEAD'
           echo "$POST_HDRS" | grep -qi '^cache-control: no-store'
