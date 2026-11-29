@@ -47,7 +47,7 @@
 
     <nav class="wb-jump" aria-label="Journey sections">
       <a href="#timeline" class="btn-tactile">[ 01 &middot; Timeline ]</a>
-      <a href="#stack-evolution" class="btn-tactile">[ 02 &middot; Lorem Ipsum ]</a>
+      <a href="#stack-evolution" class="btn-tactile">[ 02 &middot; Stack Evolution ]</a>
     </nav>
   </section>
 
@@ -146,7 +146,7 @@
               <h4 class="journey-moments-title">Early Experiments</h4>
               <ul class="journey-moments-list">
                 <li>Installed Cloudflare Tunnels alongside Nginx Proxy Manager on LAN. Managing IP addresses in both cases became confusing rather quickly.</li>
-                <li>Installed Grafana, Prometheus, and Uptime Kuma so I finally had my own graphs and uptime statistics.</li>
+                <li>Installed Grafana, Prometheus, and Uptime Kuma, so I finally had my own graphs and uptime statistics.</li>
                 <li>Continued testing directly on the live laptop instead of VirtualBox, which led to problems from missed backups and hasty changes.</li>
               </ul>
             </div>
@@ -287,11 +287,11 @@
   <section id="stack-evolution" class="wb-band container" aria-labelledby="stack-evolution-title">
     <div class="wb-band-head">
       <div>
-        <span class="rail-index">02 / LOREM IPSUM</span>
-        <h2 id="stack-evolution-title">Lorem Ipsum</h2>
+        <span class="rail-index">02 / STACK EVOLUTION</span>
+        <h2 id="stack-evolution-title">Stack Evolution</h2>
       </div>
       <div class="wb-band-meta">
-        <span class="cell-tag">LOREM &rarr; IPSUM</span>
+        <span class="cell-tag">WHAT I USED &rarr; WHAT I RUN</span>
       </div>
     </div>
 
@@ -301,22 +301,31 @@
       <input type="radio" name="evo-track" id="evo-03" class="sr-only">
       <input type="radio" name="evo-track" id="evo-04" class="sr-only">
       <input type="radio" name="evo-track" id="evo-05" class="sr-only">
+      <input type="radio" name="evo-track" id="evo-06" class="sr-only">
+      <input type="radio" name="evo-track" id="evo-07" class="sr-only">
+      <input type="radio" name="evo-track" id="evo-08" class="sr-only">
+      <input type="radio" name="evo-track" id="evo-09" class="sr-only">
+      <input type="radio" name="evo-track" id="evo-10" class="sr-only">
 
       <div class="evo-bar">
         <div class="blueprint-bar-title">
           <span class="prompt" aria-hidden="true">$</span>
-          <span>git log --graph --all &middot; lorem-ipsum</span>
+          <span>git log --graph --all &middot; 205hlab</span>
         </div>
-        <div class="evo-legend" aria-label="Bubble status legend">
+        <div class="evo-legend" aria-label="Node status legend">
           <span class="evo-legend-item">
-            <span class="evo-legend-dot evo-legend-replaced" aria-hidden="true">&times;</span>
+            <span class="evo-legend-swatch evo-legend-main" aria-hidden="true"></span>
+            <span>MAIN</span>
+          </span>
+          <span class="evo-legend-item">
+            <span class="evo-legend-swatch evo-legend-replaced" aria-hidden="true"></span>
             <span>Replaced</span>
           </span>
           <span class="evo-legend-item">
-            <span class="evo-legend-dot evo-legend-removed" aria-hidden="true">&times;</span>
+            <span class="evo-legend-swatch evo-legend-removed" aria-hidden="true"></span>
             <span>Removed</span>
           </span>
-          <span class="cell-tag">5 TRACKS</span>
+          <span class="cell-tag">10 TRACKS</span>
         </div>
       </div>
 
@@ -327,7 +336,7 @@
             <span class="evo-branch-ref">history</span>
           </div>
 
-          <div class="evo-tree" role="group" aria-label="Select track">
+          <div class="evo-tree" role="group" aria-label="Select stack domain">
             <label for="evo-01" class="evo-row">
               <span class="evo-merge-head">
                 <span class="evo-merge-rail" aria-hidden="true">
@@ -339,24 +348,36 @@
                 <span class="evo-row-info">
                   <span class="evo-row-top">
                     <span class="evo-index">01</span>
-                    <span class="evo-domain">Lorem Ipsum</span>
+                    <span class="evo-domain">Host OS &amp; Storage</span>
                   </span>
-                  <span class="evo-winner">&rarr; Dolor Sit Amet</span>
+                  <span class="evo-winner">&rarr; Ubuntu Server LTS + OpenZFS</span>
                 </span>
               </span>
               <span class="evo-branch-list">
                 <span class="evo-branch-commit evo-sub-dev">
                   <span class="evo-sub-dot" aria-hidden="true"></span>
-                  <span class="evo-sub-label">Consectetur</span>
+                  <span class="evo-sub-label">Proxmox VE</span>
                   <span class="evo-sub-tag">DEV / LAB</span>
                 </span>
                 <span class="evo-branch-commit evo-sub-muted">
                   <span class="evo-sub-dot" aria-hidden="true"></span>
-                  <span class="evo-sub-label">Adipiscing</span>
+                  <span class="evo-sub-label">Unraid &middot; 2026</span>
                 </span>
                 <span class="evo-branch-commit evo-sub-muted">
                   <span class="evo-sub-dot" aria-hidden="true"></span>
-                  <span class="evo-sub-label">Elit Sed</span>
+                  <span class="evo-sub-label">TrueNAS Only &middot; 2025</span>
+                </span>
+                <span class="evo-branch-commit evo-sub-muted">
+                  <span class="evo-sub-dot" aria-hidden="true"></span>
+                  <span class="evo-sub-label">Proxmox + TrueNAS &middot; 2023&ndash;24</span>
+                </span>
+                <span class="evo-branch-commit evo-sub-muted">
+                  <span class="evo-sub-dot" aria-hidden="true"></span>
+                  <span class="evo-sub-label">CasaOS / WinSrv &middot; 2021&ndash;22</span>
+                </span>
+                <span class="evo-branch-commit evo-sub-muted">
+                  <span class="evo-sub-dot" aria-hidden="true"></span>
+                  <span class="evo-sub-label">OpenMediaVault &middot; 2021</span>
                 </span>
               </span>
               <svg class="evo-fork-svg" viewBox="0 0 46 16" aria-hidden="true">
@@ -375,28 +396,32 @@
                 <span class="evo-row-info">
                   <span class="evo-row-top">
                     <span class="evo-index">02</span>
-                    <span class="evo-domain">Dolor Sit Amet</span>
+                    <span class="evo-domain">Containers, CD &amp; Secrets</span>
                   </span>
-                  <span class="evo-winner">&rarr; Consectetur Elit</span>
+                  <span class="evo-winner">&rarr; Dockhand GitOps</span>
                 </span>
               </span>
               <span class="evo-branch-list">
                 <span class="evo-branch-commit evo-sub-dev">
                   <span class="evo-sub-dot" aria-hidden="true"></span>
-                  <span class="evo-sub-label">Tempor</span>
+                  <span class="evo-sub-label">K3s</span>
                   <span class="evo-sub-tag">DEV / LAB</span>
                 </span>
                 <span class="evo-branch-commit evo-sub-muted">
                   <span class="evo-sub-dot" aria-hidden="true"></span>
-                  <span class="evo-sub-label">Incididunt</span>
+                  <span class="evo-sub-label">Dockge &middot; 2025&ndash;26</span>
                 </span>
                 <span class="evo-branch-commit evo-sub-muted">
                   <span class="evo-sub-dot" aria-hidden="true"></span>
-                  <span class="evo-sub-label">Labore</span>
+                  <span class="evo-sub-label">Docker CLI &middot; 2024</span>
                 </span>
                 <span class="evo-branch-commit evo-sub-muted">
                   <span class="evo-sub-dot" aria-hidden="true"></span>
-                  <span class="evo-sub-label">Magna</span>
+                  <span class="evo-sub-label">Portainer &middot; 2023</span>
+                </span>
+                <span class="evo-branch-commit evo-sub-muted">
+                  <span class="evo-sub-dot" aria-hidden="true"></span>
+                  <span class="evo-sub-label">CasaOS App Store &middot; 2021&ndash;22</span>
                 </span>
               </span>
               <svg class="evo-fork-svg" viewBox="0 0 46 16" aria-hidden="true">
@@ -415,24 +440,23 @@
                 <span class="evo-row-info">
                   <span class="evo-row-top">
                     <span class="evo-index">03</span>
-                    <span class="evo-domain">Consectetur Elit</span>
+                    <span class="evo-domain">DNS Architecture</span>
                   </span>
-                  <span class="evo-winner">&rarr; Eiusmod Tempor</span>
+                  <span class="evo-winner">&rarr; Dual Technitium DNS</span>
                 </span>
               </span>
               <span class="evo-branch-list">
-                <span class="evo-branch-commit evo-sub-standby">
+                <span class="evo-branch-commit evo-sub-muted">
                   <span class="evo-sub-dot" aria-hidden="true"></span>
-                  <span class="evo-sub-label">Veniam</span>
-                  <span class="evo-sub-tag">STANDBY</span>
+                  <span class="evo-sub-label">ISC BIND9 &middot; lab</span>
                 </span>
                 <span class="evo-branch-commit evo-sub-muted">
                   <span class="evo-sub-dot" aria-hidden="true"></span>
-                  <span class="evo-sub-label">Nostrud</span>
+                  <span class="evo-sub-label">AdGuard Home &middot; 2025</span>
                 </span>
                 <span class="evo-branch-commit evo-sub-muted">
                   <span class="evo-sub-dot" aria-hidden="true"></span>
-                  <span class="evo-sub-label">Exercitation</span>
+                  <span class="evo-sub-label">Pi-hole &middot; 2021&ndash;24</span>
                 </span>
               </span>
               <svg class="evo-fork-svg" viewBox="0 0 46 16" aria-hidden="true">
@@ -451,19 +475,24 @@
                 <span class="evo-row-info">
                   <span class="evo-row-top">
                     <span class="evo-index">04</span>
-                    <span class="evo-domain">Ullamco Laboris</span>
+                    <span class="evo-domain">Ingress &amp; Perimeter</span>
                   </span>
-                  <span class="evo-winner">&rarr; Aliquip Commodo</span>
+                  <span class="evo-winner">&rarr; Traefik v3 + CF Proxy + OpenWrt</span>
                 </span>
               </span>
               <span class="evo-branch-list">
-                <span class="evo-branch-commit evo-sub-muted">
+                <span class="evo-branch-commit evo-sub-dev">
                   <span class="evo-sub-dot" aria-hidden="true"></span>
-                  <span class="evo-sub-label">Duis Aute</span>
+                  <span class="evo-sub-label">HAOS Tunnel</span>
+                  <span class="evo-sub-tag">MAIN EXC.</span>
                 </span>
                 <span class="evo-branch-commit evo-sub-muted">
                   <span class="evo-sub-dot" aria-hidden="true"></span>
-                  <span class="evo-sub-label">Irure Dolor</span>
+                  <span class="evo-sub-label">NPM + CF Tunnels &middot; 2022&ndash;24</span>
+                </span>
+                <span class="evo-branch-commit evo-sub-muted">
+                  <span class="evo-sub-dot" aria-hidden="true"></span>
+                  <span class="evo-sub-label">Cloudflare Tunnels</span>
                 </span>
               </span>
               <svg class="evo-fork-svg" viewBox="0 0 46 16" aria-hidden="true">
@@ -482,24 +511,206 @@
                 <span class="evo-row-info">
                   <span class="evo-row-top">
                     <span class="evo-index">05</span>
-                    <span class="evo-domain">Reprehenderit</span>
+                    <span class="evo-domain">Identity &amp; Access (IAM)</span>
                   </span>
-                  <span class="evo-winner">&rarr; Fugiat Nulla</span>
+                  <span class="evo-winner">&rarr; 100% Authentik SSO</span>
                 </span>
               </span>
               <span class="evo-branch-list">
                 <span class="evo-branch-commit evo-sub-standby">
                   <span class="evo-sub-dot" aria-hidden="true"></span>
-                  <span class="evo-sub-label">Pariatur</span>
+                  <span class="evo-sub-label">FreeIPA &middot; 2025</span>
                   <span class="evo-sub-tag">STANDBY</span>
                 </span>
                 <span class="evo-branch-commit evo-sub-muted">
                   <span class="evo-sub-dot" aria-hidden="true"></span>
-                  <span class="evo-sub-label">Excepteur</span>
+                  <span class="evo-sub-label">OpenLDAP &middot; 2023</span>
                 </span>
                 <span class="evo-branch-commit evo-sub-muted">
                   <span class="evo-sub-dot" aria-hidden="true"></span>
-                  <span class="evo-sub-label">Occaecat</span>
+                  <span class="evo-sub-label">Windows AD DS &middot; 2021/23</span>
+                </span>
+              </span>
+              <svg class="evo-fork-svg" viewBox="0 0 46 16" aria-hidden="true">
+                <path class="evo-fork-path" d="M14 16 C14 6, 34 10, 34 0"></path>
+              </svg>
+            </label>
+
+            <label for="evo-06" class="evo-row">
+              <span class="evo-merge-head">
+                <span class="evo-merge-rail" aria-hidden="true">
+                  <svg class="evo-merge-svg" viewBox="0 0 46 28">
+                    <path class="evo-merge-path" d="M34 28 C34 16, 22 11, 14 11"></path>
+                  </svg>
+                  <span class="evo-commit-dot"></span>
+                </span>
+                <span class="evo-row-info">
+                  <span class="evo-row-top">
+                    <span class="evo-index">06</span>
+                    <span class="evo-domain">Databases &amp; Backups</span>
+                  </span>
+                  <span class="evo-winner">&rarr; PostgreSQL 18 + Adminer + Databasus</span>
+                </span>
+              </span>
+              <span class="evo-branch-list">
+                <span class="evo-branch-commit evo-sub-muted">
+                  <span class="evo-sub-dot" aria-hidden="true"></span>
+                  <span class="evo-sub-label">pgAdmin</span>
+                </span>
+                <span class="evo-branch-commit evo-sub-muted">
+                  <span class="evo-sub-dot" aria-hidden="true"></span>
+                  <span class="evo-sub-label">MySQL + phpMyAdmin</span>
+                </span>
+                <span class="evo-branch-commit evo-sub-muted">
+                  <span class="evo-sub-dot" aria-hidden="true"></span>
+                  <span class="evo-sub-label">Scattered SQLite &middot; 2022</span>
+                </span>
+              </span>
+              <svg class="evo-fork-svg" viewBox="0 0 46 16" aria-hidden="true">
+                <path class="evo-fork-path" d="M14 16 C14 6, 34 10, 34 0"></path>
+              </svg>
+            </label>
+
+            <label for="evo-07" class="evo-row">
+              <span class="evo-merge-head">
+                <span class="evo-merge-rail" aria-hidden="true">
+                  <svg class="evo-merge-svg" viewBox="0 0 46 28">
+                    <path class="evo-merge-path" d="M34 28 C34 16, 22 11, 14 11"></path>
+                  </svg>
+                  <span class="evo-commit-dot"></span>
+                </span>
+                <span class="evo-row-info">
+                  <span class="evo-row-top">
+                    <span class="evo-index">07</span>
+                    <span class="evo-domain">Observability &amp; Telemetry</span>
+                  </span>
+                  <span class="evo-winner">&rarr; Prometheus + Grafana + Dual Kuma</span>
+                </span>
+              </span>
+              <span class="evo-branch-list">
+                <span class="evo-branch-commit evo-sub-standby">
+                  <span class="evo-sub-dot" aria-hidden="true"></span>
+                  <span class="evo-sub-label">Loki &amp; Alloy</span>
+                  <span class="evo-sub-tag">STANDBY</span>
+                </span>
+                <span class="evo-branch-commit evo-sub-muted">
+                  <span class="evo-sub-dot" aria-hidden="true"></span>
+                  <span class="evo-sub-label">Beszel &middot; Unraid 2026</span>
+                </span>
+                <span class="evo-branch-commit evo-sub-muted">
+                  <span class="evo-sub-dot" aria-hidden="true"></span>
+                  <span class="evo-sub-label">InfluxDB</span>
+                </span>
+              </span>
+              <svg class="evo-fork-svg" viewBox="0 0 46 16" aria-hidden="true">
+                <path class="evo-fork-path" d="M14 16 C14 6, 34 10, 34 0"></path>
+              </svg>
+            </label>
+
+            <label for="evo-08" class="evo-row">
+              <span class="evo-merge-head">
+                <span class="evo-merge-rail" aria-hidden="true">
+                  <svg class="evo-merge-svg" viewBox="0 0 46 28">
+                    <path class="evo-merge-path" d="M34 28 C34 16, 22 11, 14 11"></path>
+                  </svg>
+                  <span class="evo-commit-dot"></span>
+                </span>
+                <span class="evo-row-info">
+                  <span class="evo-row-top">
+                    <span class="evo-index">08</span>
+                    <span class="evo-domain">Media Stack &amp; Analytics</span>
+                  </span>
+                  <span class="evo-winner">&rarr; Prowlarr + Byparr + Tracearr</span>
+                </span>
+              </span>
+              <span class="evo-branch-list">
+                <span class="evo-branch-commit evo-sub-muted">
+                  <span class="evo-sub-dot" aria-hidden="true"></span>
+                  <span class="evo-sub-label">Jellystat &middot; 2026</span>
+                </span>
+                <span class="evo-branch-commit evo-sub-muted">
+                  <span class="evo-sub-dot" aria-hidden="true"></span>
+                  <span class="evo-sub-label">FlareSolverr</span>
+                </span>
+                <span class="evo-branch-commit evo-sub-muted">
+                  <span class="evo-sub-dot" aria-hidden="true"></span>
+                  <span class="evo-sub-label">Jackett &middot; CasaOS</span>
+                </span>
+              </span>
+              <svg class="evo-fork-svg" viewBox="0 0 46 16" aria-hidden="true">
+                <path class="evo-fork-path" d="M14 16 C14 6, 34 10, 34 0"></path>
+              </svg>
+            </label>
+
+            <label for="evo-09" class="evo-row">
+              <span class="evo-merge-head">
+                <span class="evo-merge-rail" aria-hidden="true">
+                  <svg class="evo-merge-svg" viewBox="0 0 46 28">
+                    <path class="evo-merge-path" d="M34 28 C34 16, 22 11, 14 11"></path>
+                  </svg>
+                  <span class="evo-commit-dot"></span>
+                </span>
+                <span class="evo-row-info">
+                  <span class="evo-row-top">
+                    <span class="evo-index">09</span>
+                    <span class="evo-domain">Cloud Stacks</span>
+                  </span>
+                  <span class="evo-winner">&rarr; OpenCloud + Immich (Standby)</span>
+                </span>
+              </span>
+              <span class="evo-branch-list">
+                <span class="evo-branch-commit evo-sub-standby">
+                  <span class="evo-sub-dot" aria-hidden="true"></span>
+                  <span class="evo-sub-label">OpenCloud</span>
+                  <span class="evo-sub-tag">STANDBY</span>
+                </span>
+                <span class="evo-branch-commit evo-sub-standby">
+                  <span class="evo-sub-dot" aria-hidden="true"></span>
+                  <span class="evo-sub-label">Immich &middot; 2024&ndash;25</span>
+                  <span class="evo-sub-tag">STANDBY</span>
+                </span>
+                <span class="evo-branch-commit evo-sub-muted">
+                  <span class="evo-sub-dot" aria-hidden="true"></span>
+                  <span class="evo-sub-label">Nextcloud</span>
+                </span>
+                <span class="evo-branch-commit evo-sub-muted">
+                  <span class="evo-sub-dot" aria-hidden="true"></span>
+                  <span class="evo-sub-label">FileBrowser &middot; 2023&ndash;24</span>
+                </span>
+                <span class="evo-branch-commit evo-sub-muted">
+                  <span class="evo-sub-dot" aria-hidden="true"></span>
+                  <span class="evo-sub-label">PhotoPrism &middot; OMV</span>
+                </span>
+              </span>
+              <svg class="evo-fork-svg" viewBox="0 0 46 16" aria-hidden="true">
+                <path class="evo-fork-path" d="M14 16 C14 6, 34 10, 34 0"></path>
+              </svg>
+            </label>
+
+            <label for="evo-10" class="evo-row">
+              <span class="evo-merge-head">
+                <span class="evo-merge-rail" aria-hidden="true">
+                  <svg class="evo-merge-svg" viewBox="0 0 46 28">
+                    <path class="evo-merge-path" d="M34 28 C34 16, 22 11, 14 11"></path>
+                  </svg>
+                  <span class="evo-commit-dot"></span>
+                </span>
+                <span class="evo-row-info">
+                  <span class="evo-row-top">
+                    <span class="evo-index">10</span>
+                    <span class="evo-domain">Fault-Isolated Edge Node</span>
+                  </span>
+                  <span class="evo-winner">&rarr; Dedicated ASUS X540SA Appliance</span>
+                </span>
+              </span>
+              <span class="evo-branch-list">
+                <span class="evo-branch-commit evo-sub-muted">
+                  <span class="evo-sub-dot" aria-hidden="true"></span>
+                  <span class="evo-sub-label">Standalone HAOS &middot; 2023&ndash;24</span>
+                </span>
+                <span class="evo-branch-commit evo-sub-muted">
+                  <span class="evo-sub-dot" aria-hidden="true"></span>
+                  <span class="evo-sub-label">Single-Host Server &middot; 2021&ndash;22</span>
                 </span>
               </span>
               <svg class="evo-fork-svg" viewBox="0 0 46 16" aria-hidden="true">
@@ -509,299 +720,735 @@
           </div>
         </div>
 
-        <aside class="evo-inspector" aria-label="Selected track placeholder details">
+        <aside class="evo-inspector" aria-label="Selected stack domain details">
           <article class="evo-panel panel-01">
             <header class="evo-pr-head">
-              <h3 class="evo-pr-title">01 / Lorem Ipsum Dolor</h3>
+              <h3 class="evo-pr-title">01 / Host OS &amp; Storage</h3>
               <span class="evo-merged-pill">[ MERGED ]</span>
             </header>
             <div class="evo-pr-body">
               <div class="evo-chain-block">
                 <span class="evo-subhead">Migration Flow</span>
-                <div class="evo-chain">
-                  <div class="evo-node evo-node-replaced">
-                    <span class="evo-bubble">
-                      <span class="evo-x-badge" aria-hidden="true">&times;</span>
-                      <span class="evo-glyph" aria-hidden="true">A</span>
-                    </span>
-                    <span class="evo-node-name">Elit Sed</span>
-                    <span class="evo-branch-pill">DEPRECATED</span>
+                <div class="evo-flow">
+                  <div class="evo-step">
+                    <div class="evo-chip evo-chip-replaced">
+                      <img src="assets/icons/evolution/openmediavault.svg" width="20" height="20" alt="" decoding="async" loading="lazy" class="evo-chip-icon">
+                      <span class="evo-chip-name">OpenMediaVault</span>
+                      <span class="evo-chip-tag">2021</span>
+                    </div>
                   </div>
-                  <span class="evo-arrow" aria-hidden="true">&rarr;</span>
-                  <div class="evo-node evo-node-removed">
-                    <span class="evo-bubble">
-                      <span class="evo-glyph" aria-hidden="true">B</span>
-                    </span>
-                    <span class="evo-node-name">Adipiscing</span>
-                    <span class="evo-branch-pill">DEPRECATED</span>
+                  <span class="evo-down" aria-hidden="true"></span>
+                  <div class="evo-step-forked">
+                    <div class="evo-chip evo-chip-replaced">
+                      <img src="assets/icons/evolution/casaos.svg" width="20" height="20" alt="" decoding="async" loading="lazy" class="evo-chip-icon">
+                      <span class="evo-chip-name">CasaOS</span>
+                      <span class="evo-chip-tag">2021&ndash;22</span>
+                    </div>
+                    <div class="evo-fork-branch">
+                      <span class="evo-fork-wire" aria-hidden="true"></span>
+                      <div class="evo-chip evo-chip-removed">
+                        <img src="assets/icons/evolution/windows-ad.svg" width="20" height="20" alt="" decoding="async" loading="lazy" class="evo-chip-icon">
+                        <span class="evo-chip-name">Windows Server</span>
+                        <span class="evo-chip-tag">2021 BRIEF</span>
+                      </div>
+                    </div>
                   </div>
-                  <span class="evo-arrow" aria-hidden="true">&rarr;</span>
-                  <div class="evo-node evo-node-main">
-                    <span class="evo-bubble">
-                      <span class="evo-glyph" aria-hidden="true">C</span>
-                    </span>
-                    <span class="evo-node-name">Dolor Sit Amet</span>
-                    <span class="evo-branch-pill">MAIN</span>
+                  <span class="evo-down" aria-hidden="true"></span>
+                  <div class="evo-step-forked">
+                    <div class="evo-chip evo-chip-replaced">
+                      <img src="assets/icons/evolution/proxmox.svg" width="20" height="20" alt="" decoding="async" loading="lazy" class="evo-chip-icon">
+                      <span class="evo-chip-name">Proxmox + TrueNAS</span>
+                      <span class="evo-chip-tag">2023&ndash;24</span>
+                    </div>
+                    <div class="evo-fork-branch evo-fork-branch-dev">
+                      <span class="evo-fork-wire" aria-hidden="true"></span>
+                      <div class="evo-chip evo-chip-dev">
+                        <img src="assets/icons/evolution/proxmox.svg" width="20" height="20" alt="" decoding="async" loading="lazy" class="evo-chip-icon">
+                        <span class="evo-chip-name">Proxmox VE</span>
+                        <span class="evo-chip-tag">DEV / LAB</span>
+                      </div>
+                    </div>
                   </div>
-                </div>
-                <div class="evo-chain-alt">
-                  <span class="evo-alt-label">Lorem Sandbox</span>
-                  <div class="evo-node evo-node-dev">
-                    <span class="evo-bubble">
-                      <span class="evo-glyph" aria-hidden="true">D</span>
-                    </span>
-                    <span class="evo-node-name">Consectetur</span>
-                    <span class="evo-branch-pill">DEV / LAB</span>
+                  <span class="evo-down" aria-hidden="true"></span>
+                  <div class="evo-step">
+                    <div class="evo-chip evo-chip-replaced">
+                      <img src="assets/icons/evolution/truenas.svg" width="20" height="20" alt="" decoding="async" loading="lazy" class="evo-chip-icon">
+                      <span class="evo-chip-name">TrueNAS Only</span>
+                      <span class="evo-chip-tag">2025</span>
+                    </div>
+                  </div>
+                  <span class="evo-down" aria-hidden="true"></span>
+                  <div class="evo-step">
+                    <div class="evo-chip evo-chip-replaced">
+                      <img src="assets/icons/evolution/unraid.svg" width="20" height="20" alt="" decoding="async" loading="lazy" class="evo-chip-icon">
+                      <span class="evo-chip-name">Unraid</span>
+                      <span class="evo-chip-tag">2026</span>
+                    </div>
+                  </div>
+                  <span class="evo-down-stem" aria-hidden="true"></span>
+                  <div class="evo-main-branches">
+                    <div class="evo-main-branch">
+                      <span class="evo-main-arm" aria-hidden="true"></span>
+                      <div class="evo-chip evo-chip-main">
+                        <img src="assets/icons/evolution/ubuntu.svg" width="20" height="20" alt="" decoding="async" loading="lazy" class="evo-chip-icon">
+                        <span class="evo-chip-name">Ubuntu Server</span>
+                        <span class="evo-chip-tag">MAIN</span>
+                      </div>
+                    </div>
+                    <div class="evo-main-branch">
+                      <span class="evo-main-arm" aria-hidden="true"></span>
+                      <div class="evo-chip evo-chip-main">
+                        <img src="assets/icons/evolution/openzfs.svg" width="20" height="20" alt="" decoding="async" loading="lazy" class="evo-chip-icon">
+                        <span class="evo-chip-name">OpenZFS</span>
+                        <span class="evo-chip-tag">MAIN</span>
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>
 
               <div class="evo-rationale">
-                <span class="evo-subhead">Lorem Ipsum</span>
+                <span class="evo-subhead">Why I Switched</span>
                 <p>
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit. Massa sociosqu sagittis leo ultrices egestas class bibendum adipiscing laoreet. Magnis diam sagittis nunc ornare class platea vivamus rutrum fusce, suscipit quisque adipiscing molestie aptent mauris placerat pulvinar congue et.
+                  Started on OpenMediaVault before moving to CasaOS (with a brief 2021 Windows Server detour before returning to CasaOS), grew into Proxmox VE paired with bare-metal TrueNAS, simplified to TrueNAS alone in 2025, and tested Unraid in 2026. Appliance layers kept hiding raw <code>systemd</code> units, <code>iptables</code>, and OpenZFS CLI control. Bare-metal Ubuntu Server LTS with a native OpenZFS mirror (<code>BinPool</code>) keeps the host transparent while Proxmox stays isolated on lab VMs.
                 </p>
               </div>
             </div>
             <footer class="evo-pr-foot">
-              <span class="term-link">[ Lorem 01 ]</span>
-              <span class="term-link">[ Ipsum Dolor ]</span>
+              <a href="https://github.com/Dr20Ervin/205hlab#-physical-infrastructure" target="_blank" rel="noopener noreferrer" class="term-link btn-tactile">[ Hardware &amp; Storage &#8599; ]</a>
+              <a href="https://github.com/Dr20Ervin/205hlab/blob/main/docs/runbooks/power-outage-and-storage-health.md" target="_blank" rel="noopener noreferrer" class="term-link btn-tactile">[ Power &amp; Storage Runbook &#8599; ]</a>
             </footer>
           </article>
 
           <article class="evo-panel panel-02">
             <header class="evo-pr-head">
-              <h3 class="evo-pr-title">02 / Dolor Sit Amet</h3>
+              <h3 class="evo-pr-title">02 / Containers, CD &amp; Secrets</h3>
               <span class="evo-merged-pill">[ MERGED ]</span>
             </header>
             <div class="evo-pr-body">
               <div class="evo-chain-block">
                 <span class="evo-subhead">Migration Flow</span>
-                <div class="evo-chain">
-                  <div class="evo-node evo-node-replaced">
-                    <span class="evo-bubble">
-                      <span class="evo-x-badge" aria-hidden="true">&times;</span>
-                      <span class="evo-glyph" aria-hidden="true">A</span>
-                    </span>
-                    <span class="evo-node-name">Magna</span>
-                    <span class="evo-branch-pill">DEPRECATED</span>
+                <div class="evo-flow">
+                  <div class="evo-step">
+                    <div class="evo-chip evo-chip-replaced">
+                      <img src="assets/icons/evolution/casaos.svg" width="20" height="20" alt="" decoding="async" loading="lazy" class="evo-chip-icon">
+                      <span class="evo-chip-name">CasaOS App Store</span>
+                      <span class="evo-chip-tag">2021&ndash;22</span>
+                    </div>
                   </div>
-                  <span class="evo-arrow" aria-hidden="true">&rarr;</span>
-                  <div class="evo-node evo-node-replaced">
-                    <span class="evo-bubble">
-                      <span class="evo-x-badge" aria-hidden="true">&times;</span>
-                      <span class="evo-glyph" aria-hidden="true">B</span>
-                    </span>
-                    <span class="evo-node-name">Labore</span>
-                    <span class="evo-branch-pill">DEPRECATED</span>
+                  <span class="evo-down" aria-hidden="true"></span>
+                  <div class="evo-step">
+                    <div class="evo-chip evo-chip-replaced">
+                      <img src="assets/icons/evolution/portainer.svg" width="20" height="20" alt="" decoding="async" loading="lazy" class="evo-chip-icon">
+                      <span class="evo-chip-name">Portainer</span>
+                      <span class="evo-chip-tag">2023</span>
+                    </div>
                   </div>
-                  <span class="evo-arrow" aria-hidden="true">&rarr;</span>
-                  <div class="evo-node evo-node-removed">
-                    <span class="evo-bubble">
-                      <span class="evo-glyph" aria-hidden="true">C</span>
-                    </span>
-                    <span class="evo-node-name">Incididunt</span>
-                    <span class="evo-branch-pill">DEPRECATED</span>
+                  <span class="evo-down" aria-hidden="true"></span>
+                  <div class="evo-step">
+                    <div class="evo-chip evo-chip-replaced">
+                      <img src="assets/icons/evolution/docker.svg" width="20" height="20" alt="" decoding="async" loading="lazy" class="evo-chip-icon">
+                      <span class="evo-chip-name">Docker CLI</span>
+                      <span class="evo-chip-tag">2022/24</span>
+                    </div>
                   </div>
-                  <span class="evo-arrow" aria-hidden="true">&rarr;</span>
-                  <div class="evo-node evo-node-main">
-                    <span class="evo-bubble">
-                      <span class="evo-glyph" aria-hidden="true">D</span>
-                    </span>
-                    <span class="evo-node-name">Consectetur Elit</span>
-                    <span class="evo-branch-pill">MAIN</span>
+                  <span class="evo-down" aria-hidden="true"></span>
+                  <div class="evo-step-forked">
+                    <div class="evo-chip evo-chip-replaced">
+                      <img src="assets/icons/evolution/dockage.webp" width="180" height="180" alt="" decoding="async" loading="lazy" class="evo-chip-icon">
+                      <span class="evo-chip-name">Dockge</span>
+                      <span class="evo-chip-tag">2025&ndash;26</span>
+                    </div>
+                    <div class="evo-fork-branch evo-fork-branch-dev">
+                      <span class="evo-fork-wire" aria-hidden="true"></span>
+                      <div class="evo-chip evo-chip-dev">
+                        <img src="assets/icons/evolution/k3s.svg" width="20" height="20" alt="" decoding="async" loading="lazy" class="evo-chip-icon">
+                        <span class="evo-chip-name">K3s &middot; ArgoCD &middot; Vault</span>
+                        <span class="evo-chip-tag">DEV / LAB</span>
+                      </div>
+                    </div>
                   </div>
-                </div>
-                <div class="evo-chain-alt">
-                  <span class="evo-alt-label">Lorem Sandbox</span>
-                  <div class="evo-node evo-node-dev">
-                    <span class="evo-bubble">
-                      <span class="evo-glyph" aria-hidden="true">E</span>
-                    </span>
-                    <span class="evo-node-name">Tempor</span>
-                    <span class="evo-branch-pill">DEV / LAB</span>
+                  <span class="evo-down evo-down-main" aria-hidden="true"></span>
+                  <div class="evo-step">
+                    <div class="evo-chip evo-chip-main">
+                      <img src="assets/icons/205hlab/dockhand.svg" width="20" height="20" alt="" decoding="async" loading="lazy" class="evo-chip-icon">
+                      <span class="evo-chip-name">Dockhand GitOps</span>
+                      <span class="evo-chip-tag">MAIN</span>
+                    </div>
                   </div>
                 </div>
               </div>
 
               <div class="evo-rationale">
-                <span class="evo-subhead">Lorem Ipsum</span>
+                <span class="evo-subhead">Why I Switched</span>
                 <p>
-                  Nascetur cubilia tincidunt mi sodales erat himenaeos aenean eu montes nisi eros elit eu. Fermentum iaculis sed posuere metus dictum dapibus blandit ligula aptent penatibus donec eleifend ante, hendrerit a dictum laoreet erat pharetra natoque.
+                  Started with the built-in CasaOS App Store, moved through raw Docker CLI and Portainer, returned to handwritten Docker Compose CLI files, and ran Dockge across both TrueNAS and Unraid. Every step still left plaintext <code>.env</code> secrets on disk without Git sync. Dockhand polls <code>205hlab</code> after GitHub Actions lints stacks and injects encrypted secrets at startup, while K3s stays in test VMs.
                 </p>
               </div>
             </div>
             <footer class="evo-pr-foot">
-              <span class="term-link">[ Lorem 02 ]</span>
-              <span class="term-link">[ Ipsum Dolor ]</span>
+              <a href="https://github.com/Dr20Ervin/205hlab/blob/main/docs/adr/ADR-004-dockhand-gitops-continuous-deployment.md" target="_blank" rel="noopener noreferrer" class="term-link btn-tactile">[ ADR-004 &#8599; ]</a>
+              <a href="https://github.com/Dr20Ervin/205hlab/blob/main/docs/runbooks/stack-upgrade-and-rollback.md" target="_blank" rel="noopener noreferrer" class="term-link btn-tactile">[ Upgrade &amp; Rollback Runbook &#8599; ]</a>
             </footer>
           </article>
 
           <article class="evo-panel panel-03">
             <header class="evo-pr-head">
-              <h3 class="evo-pr-title">03 / Consectetur Adipiscing Elit</h3>
+              <h3 class="evo-pr-title">03 / DNS Architecture</h3>
               <span class="evo-merged-pill">[ MERGED ]</span>
             </header>
             <div class="evo-pr-body">
               <div class="evo-chain-block">
                 <span class="evo-subhead">Migration Flow</span>
-                <div class="evo-chain">
-                  <div class="evo-node evo-node-replaced">
-                    <span class="evo-bubble">
-                      <span class="evo-x-badge" aria-hidden="true">&times;</span>
-                      <span class="evo-glyph" aria-hidden="true">A</span>
-                    </span>
-                    <span class="evo-node-name">Exercitation</span>
-                    <span class="evo-branch-pill">DEPRECATED</span>
+                <div class="evo-flow">
+                  <div class="evo-step">
+                    <div class="evo-chip evo-chip-replaced">
+                      <img src="assets/icons/evolution/pi-hole.svg" width="20" height="20" alt="" decoding="async" loading="lazy" class="evo-chip-icon">
+                      <span class="evo-chip-name">Pi-hole</span>
+                      <span class="evo-chip-tag">2021&ndash;24</span>
+                    </div>
                   </div>
-                  <span class="evo-arrow" aria-hidden="true">&rarr;</span>
-                  <div class="evo-node evo-node-replaced">
-                    <span class="evo-bubble">
-                      <span class="evo-x-badge" aria-hidden="true">&times;</span>
-                      <span class="evo-glyph" aria-hidden="true">B</span>
-                    </span>
-                    <span class="evo-node-name">Nostrud</span>
-                    <span class="evo-branch-pill">DEPRECATED</span>
+                  <span class="evo-down" aria-hidden="true"></span>
+                  <div class="evo-step">
+                    <div class="evo-chip evo-chip-replaced">
+                      <img src="assets/icons/evolution/adguard.svg" width="20" height="20" alt="" decoding="async" loading="lazy" class="evo-chip-icon">
+                      <span class="evo-chip-name">AdGuard Home</span>
+                      <span class="evo-chip-tag">2025</span>
+                    </div>
                   </div>
-                  <span class="evo-arrow" aria-hidden="true">&rarr;</span>
-                  <div class="evo-node evo-node-main">
-                    <span class="evo-bubble">
-                      <span class="evo-glyph" aria-hidden="true">C</span>
-                    </span>
-                    <span class="evo-node-name">Eiusmod Tempor</span>
-                    <span class="evo-branch-pill">MAIN</span>
+                  <span class="evo-down" aria-hidden="true"></span>
+                  <div class="evo-step">
+                    <div class="evo-chip evo-chip-replaced">
+                      <img src="assets/icons/evolution/bind9.png" width="864" height="865" alt="" decoding="async" loading="lazy" class="evo-chip-icon">
+                      <span class="evo-chip-name">ISC BIND9</span>
+                      <span class="evo-chip-tag">LAB</span>
+                    </div>
                   </div>
-                </div>
-                <div class="evo-chain-alt">
-                  <span class="evo-alt-label">Ipsum Standby</span>
-                  <div class="evo-node evo-node-standby">
-                    <span class="evo-bubble">
-                      <span class="evo-glyph" aria-hidden="true">D</span>
-                    </span>
-                    <span class="evo-node-name">Veniam</span>
-                    <span class="evo-branch-pill">STANDBY</span>
+                  <span class="evo-down evo-down-main" aria-hidden="true"></span>
+                  <div class="evo-step">
+                    <div class="evo-chip evo-chip-main">
+                      <img src="assets/icons/205hlab/technitium.svg" width="20" height="20" alt="" decoding="async" loading="lazy" class="evo-chip-icon">
+                      <span class="evo-chip-name">Technitium DNS</span>
+                      <span class="evo-chip-tag">MAIN</span>
+                    </div>
                   </div>
                 </div>
               </div>
 
               <div class="evo-rationale">
-                <span class="evo-subhead">Lorem Ipsum</span>
+                <span class="evo-subhead">Why I Switched</span>
                 <p>
-                  Velit tempor ullamcorper nam elementum dolor volutpat vel velit venenatis cras metus a cras. A rhoncus nullam suspendisse blandit risus duis senectus suspendisse nascetur diam mi accumsan ac, vivamus vestibulum dolor tortor euismod.
+                  Pi-hole and AdGuard Home handled blocklists well, yet lacked clean multi-zone authoritative DNS, reverse PTR management, and native replication without fragile third-party sync scripts. Raw BIND9 solved authoritative control, but hand-editing text zonefiles for every new service created constant friction. Dual-node Technitium combines 8 authoritative zones, DNSSEC, automatic RFC Catalog replication to HAOS, and ad-blocking in one stack.
                 </p>
               </div>
             </div>
             <footer class="evo-pr-foot">
-              <span class="term-link">[ Lorem 03 ]</span>
-              <span class="term-link">[ Ipsum Dolor ]</span>
+              <a href="https://github.com/Dr20Ervin/205hlab/blob/main/docs/adr/ADR-003-split-horizon-technitium-dns.md" target="_blank" rel="noopener noreferrer" class="term-link btn-tactile">[ ADR-003 &#8599; ]</a>
+              <a href="https://github.com/Dr20Ervin/205hlab/blob/main/docs/runbooks/dns-failover-and-sync.md" target="_blank" rel="noopener noreferrer" class="term-link btn-tactile">[ DNS Failover Runbook &#8599; ]</a>
             </footer>
           </article>
 
           <article class="evo-panel panel-04">
             <header class="evo-pr-head">
-              <h3 class="evo-pr-title">04 / Ullamco Laboris Nisi</h3>
+              <h3 class="evo-pr-title">04 / Ingress &amp; Perimeter</h3>
               <span class="evo-merged-pill">[ MERGED ]</span>
             </header>
             <div class="evo-pr-body">
               <div class="evo-chain-block">
                 <span class="evo-subhead">Migration Flow</span>
-                <div class="evo-chain">
-                  <div class="evo-node evo-node-removed">
-                    <span class="evo-bubble">
-                      <span class="evo-glyph" aria-hidden="true">A</span>
-                    </span>
-                    <span class="evo-node-name">Irure Dolor</span>
-                    <span class="evo-branch-pill">DEPRECATED</span>
+                <div class="evo-flow">
+                  <div class="evo-step-forked">
+                    <div class="evo-chip evo-chip-replaced">
+                      <img src="assets/icons/evolution/cloudflare.svg" width="20" height="20" alt="" decoding="async" loading="lazy" class="evo-chip-icon">
+                      <span class="evo-chip-name">Cloudflare Tunnels</span>
+                      <span class="evo-chip-tag">2022&ndash;24</span>
+                    </div>
+                    <div class="evo-fork-branch evo-fork-branch-main">
+                      <span class="evo-fork-wire" aria-hidden="true"></span>
+                      <div class="evo-chip evo-chip-main">
+                        <img src="assets/icons/evolution/cloudflare.svg" width="20" height="20" alt="" decoding="async" loading="lazy" class="evo-chip-icon">
+                        <span class="evo-chip-name">HAOS Tunnel</span>
+                        <span class="evo-chip-tag">MAIN EXC.</span>
+                      </div>
+                    </div>
                   </div>
-                  <span class="evo-arrow" aria-hidden="true">&rarr;</span>
-                  <div class="evo-node evo-node-replaced">
-                    <span class="evo-bubble">
-                      <span class="evo-x-badge" aria-hidden="true">&times;</span>
-                      <span class="evo-glyph" aria-hidden="true">B</span>
-                    </span>
-                    <span class="evo-node-name">Duis Aute</span>
-                    <span class="evo-branch-pill">DEPRECATED</span>
+                  <span class="evo-down" aria-hidden="true"></span>
+                  <div class="evo-step">
+                    <div class="evo-chip evo-chip-replaced">
+                      <img src="assets/icons/evolution/nginx-proxy-manager.svg" width="20" height="20" alt="" decoding="async" loading="lazy" class="evo-chip-icon">
+                      <span class="evo-chip-name">Nginx Proxy Manager</span>
+                      <span class="evo-chip-tag">2021&ndash;24</span>
+                    </div>
                   </div>
-                  <span class="evo-arrow" aria-hidden="true">&rarr;</span>
-                  <div class="evo-node evo-node-main">
-                    <span class="evo-bubble">
-                      <span class="evo-glyph" aria-hidden="true">C</span>
-                    </span>
-                    <span class="evo-node-name">Aliquip Commodo</span>
-                    <span class="evo-branch-pill">MAIN</span>
+                  <span class="evo-down-stem" aria-hidden="true"></span>
+                  <div class="evo-main-branches">
+                    <div class="evo-main-branch">
+                      <span class="evo-main-arm" aria-hidden="true"></span>
+                      <div class="evo-chip evo-chip-main">
+                        <img src="assets/icons/evolution/cloudflare.svg" width="20" height="20" alt="" decoding="async" loading="lazy" class="evo-chip-icon">
+                        <span class="evo-chip-name">Cloudflare Proxy</span>
+                        <span class="evo-chip-tag">MAIN</span>
+                      </div>
+                    </div>
+                    <div class="evo-main-branch">
+                      <span class="evo-main-arm" aria-hidden="true"></span>
+                      <div class="evo-chip evo-chip-main">
+                        <img src="assets/icons/evolution/openwrt.svg" width="20" height="20" alt="" decoding="async" loading="lazy" class="evo-chip-icon">
+                        <span class="evo-chip-name">OpenWrt</span>
+                        <span class="evo-chip-tag">MAIN</span>
+                      </div>
+                    </div>
+                    <div class="evo-main-branch">
+                      <span class="evo-main-arm" aria-hidden="true"></span>
+                      <div class="evo-chip evo-chip-main">
+                        <img src="assets/icons/205hlab/traefik.svg" width="20" height="20" alt="" decoding="async" loading="lazy" class="evo-chip-icon">
+                        <span class="evo-chip-name">Traefik v3</span>
+                        <span class="evo-chip-tag">MAIN</span>
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>
 
               <div class="evo-rationale">
-                <span class="evo-subhead">Lorem Ipsum</span>
+                <span class="evo-subhead">Why I Switched</span>
                 <p>
-                  Ipsum magna aptent conubia himenaeos litora vel magnis bibendum amet senectus aenean vitae fringilla. Consectetur orci mattis vel sollicitudin placerat neque elementum duis vivamus vestibulum dolor tortor euismod.
+                  Relying on Cloudflare Tunnels alone and pairing them with click-ops Nginx Proxy Manager split LAN and WAN routing while hiding the perimeter stack. On the primary server, OpenWrt VLANs and <code>iptables</code> now allow port 80/443 strictly from Cloudflare Proxy CIDR ranges into Traefik v3 with DNS-01 ACME wildcard TLS. Only the decoupled HAOS laptop keeps an isolated tunnel for out-of-band access.
                 </p>
               </div>
             </div>
             <footer class="evo-pr-foot">
-              <span class="term-link">[ Lorem 04 ]</span>
-              <span class="term-link">[ Ipsum Dolor ]</span>
+              <a href="https://github.com/Dr20Ervin/205hlab/blob/main/docs/adr/ADR-002-authentik-unified-iam.md" target="_blank" rel="noopener noreferrer" class="term-link btn-tactile">[ ADR-002 &#8599; ]</a>
+              <a href="https://github.com/Dr20Ervin/205hlab/blob/main/docs/runbooks/iam-and-ingress-recovery.md" target="_blank" rel="noopener noreferrer" class="term-link btn-tactile">[ IAM &amp; Ingress Runbook &#8599; ]</a>
             </footer>
           </article>
 
           <article class="evo-panel panel-05">
             <header class="evo-pr-head">
-              <h3 class="evo-pr-title">05 / Reprehenderit In Voluptate</h3>
+              <h3 class="evo-pr-title">05 / Identity &amp; Access (IAM)</h3>
               <span class="evo-merged-pill">[ MERGED ]</span>
             </header>
             <div class="evo-pr-body">
               <div class="evo-chain-block">
                 <span class="evo-subhead">Migration Flow</span>
-                <div class="evo-chain">
-                  <div class="evo-node evo-node-removed">
-                    <span class="evo-bubble">
-                      <span class="evo-glyph" aria-hidden="true">A</span>
-                    </span>
-                    <span class="evo-node-name">Occaecat</span>
-                    <span class="evo-branch-pill">DEPRECATED</span>
+                <div class="evo-flow">
+                  <div class="evo-step">
+                    <div class="evo-chip evo-chip-replaced">
+                      <img src="assets/icons/evolution/windows-ad.svg" width="20" height="20" alt="" decoding="async" loading="lazy" class="evo-chip-icon">
+                      <span class="evo-chip-name">Windows AD DS</span>
+                      <span class="evo-chip-tag">2021/23</span>
+                    </div>
                   </div>
-                  <span class="evo-arrow" aria-hidden="true">&rarr;</span>
-                  <div class="evo-node evo-node-replaced">
-                    <span class="evo-bubble">
-                      <span class="evo-x-badge" aria-hidden="true">&times;</span>
-                      <span class="evo-glyph" aria-hidden="true">B</span>
-                    </span>
-                    <span class="evo-node-name">Excepteur</span>
-                    <span class="evo-branch-pill">DEPRECATED</span>
+                  <span class="evo-down" aria-hidden="true"></span>
+                  <div class="evo-step-forked">
+                    <div class="evo-chip evo-chip-removed">
+                      <img src="assets/icons/evolution/openldap.svg" width="20" height="20" alt="" decoding="async" loading="lazy" class="evo-chip-icon">
+                      <span class="evo-chip-name">OpenLDAP</span>
+                      <span class="evo-chip-tag">2023</span>
+                    </div>
+                    <div class="evo-fork-branch evo-fork-branch-standby">
+                      <span class="evo-fork-wire" aria-hidden="true"></span>
+                      <div class="evo-chip evo-chip-standby">
+                        <img src="assets/icons/evolution/freeipa.svg" width="20" height="20" alt="" decoding="async" loading="lazy" class="evo-chip-icon">
+                        <span class="evo-chip-name">FreeIPA</span>
+                        <span class="evo-chip-tag">STANDBY</span>
+                      </div>
+                    </div>
                   </div>
-                  <span class="evo-arrow" aria-hidden="true">&rarr;</span>
-                  <div class="evo-node evo-node-main">
-                    <span class="evo-bubble">
-                      <span class="evo-glyph" aria-hidden="true">C</span>
-                    </span>
-                    <span class="evo-node-name">Fugiat Nulla</span>
-                    <span class="evo-branch-pill">MAIN</span>
-                  </div>
-                </div>
-                <div class="evo-chain-alt">
-                  <span class="evo-alt-label">Ipsum Standby</span>
-                  <div class="evo-node evo-node-standby">
-                    <span class="evo-bubble">
-                      <span class="evo-glyph" aria-hidden="true">D</span>
-                    </span>
-                    <span class="evo-node-name">Pariatur</span>
-                    <span class="evo-branch-pill">STANDBY</span>
+                  <span class="evo-down evo-down-main" aria-hidden="true"></span>
+                  <div class="evo-step">
+                    <div class="evo-chip evo-chip-main">
+                      <img src="assets/icons/205hlab/authentik.svg" width="20" height="20" alt="" decoding="async" loading="lazy" class="evo-chip-icon">
+                      <span class="evo-chip-name">Authentik SSO</span>
+                      <span class="evo-chip-tag">MAIN</span>
+                    </div>
                   </div>
                 </div>
               </div>
 
               <div class="evo-rationale">
-                <span class="evo-subhead">Lorem Ipsum</span>
+                <span class="evo-subhead">Why I Switched</span>
                 <p>
-                  Sollicitudin placerat neque elementum duis vivamus vestibulum dolor tortor euismod. Lorem ipsum dolor sit amet, consectetur adipiscing elit, a rhoncus nullam suspendisse blandit risus duis senectus suspendisse nascetur diam mi accumsan ac.
+                  Windows AD DS initially handled SMB share access and permissions before I moved to OpenLDAP for TrueNAS permissions. On a single bare-metal Ubuntu host, I scrapped both directory servers and standardized web access on mandatory Authentik SSO (native OIDC and Traefik ForwardAuth, ~30 RBAC groups). FreeIPA stays on standby for multi-node SMB/NFS ACLs synced directly with Authentik.
                 </p>
               </div>
             </div>
             <footer class="evo-pr-foot">
-              <span class="term-link">[ Lorem 05 ]</span>
-              <span class="term-link">[ Ipsum Dolor ]</span>
+              <a href="https://github.com/Dr20Ervin/205hlab/blob/main/docs/adr/ADR-002-authentik-unified-iam.md" target="_blank" rel="noopener noreferrer" class="term-link btn-tactile">[ ADR-002 &#8599; ]</a>
+              <a href="https://github.com/Dr20Ervin/205hlab/blob/main/docs/runbooks/iam-and-ingress-recovery.md" target="_blank" rel="noopener noreferrer" class="term-link btn-tactile">[ IAM &amp; Ingress Runbook &#8599; ]</a>
+            </footer>
+          </article>
+
+          <article class="evo-panel panel-06">
+            <header class="evo-pr-head">
+              <h3 class="evo-pr-title">06 / Databases &amp; Backups</h3>
+              <span class="evo-merged-pill">[ MERGED ]</span>
+            </header>
+            <div class="evo-pr-body">
+              <div class="evo-chain-block">
+                <span class="evo-subhead">Migration Flow</span>
+                <div class="evo-flow">
+                  <div class="evo-step">
+                    <div class="evo-chip evo-chip-replaced">
+                      <img src="assets/icons/evolution/sqlite.svg" width="20" height="20" alt="" decoding="async" loading="lazy" class="evo-chip-icon">
+                      <span class="evo-chip-name">SQLite</span>
+                      <span class="evo-chip-tag">2022</span>
+                    </div>
+                  </div>
+                  <span class="evo-down" aria-hidden="true"></span>
+                  <div class="evo-step-forked">
+                    <div class="evo-chip evo-chip-replaced">
+                      <img src="assets/icons/evolution/mysql.svg" width="20" height="20" alt="" decoding="async" loading="lazy" class="evo-chip-icon">
+                      <span class="evo-chip-name">MySQL</span>
+                      <span class="evo-chip-tag">DEPRECATED</span>
+                    </div>
+                    <div class="evo-fork-branch">
+                      <span class="evo-fork-wire" aria-hidden="true"></span>
+                      <div class="evo-chip evo-chip-replaced">
+                        <img src="assets/icons/evolution/phpmyadmin.svg" width="20" height="20" alt="" decoding="async" loading="lazy" class="evo-chip-icon">
+                        <span class="evo-chip-name">phpMyAdmin</span>
+                        <span class="evo-chip-tag">DEPRECATED</span>
+                      </div>
+                    </div>
+                  </div>
+                  <span class="evo-down" aria-hidden="true"></span>
+                  <div class="evo-step">
+                    <div class="evo-chip evo-chip-removed">
+                      <img src="assets/icons/evolution/pgadmin.svg" width="20" height="20" alt="" decoding="async" loading="lazy" class="evo-chip-icon">
+                      <span class="evo-chip-name">pgAdmin</span>
+                      <span class="evo-chip-tag">REMOVED</span>
+                    </div>
+                  </div>
+                  <span class="evo-down-stem" aria-hidden="true"></span>
+                  <div class="evo-main-branches">
+                    <div class="evo-main-branch">
+                      <span class="evo-main-arm" aria-hidden="true"></span>
+                      <div class="evo-chip evo-chip-main">
+                        <img src="assets/icons/205hlab/postgres.svg" width="20" height="20" alt="" decoding="async" loading="lazy" class="evo-chip-icon">
+                        <span class="evo-chip-name">PostgreSQL 18</span>
+                        <span class="evo-chip-tag">MAIN</span>
+                      </div>
+                    </div>
+                    <div class="evo-main-branch">
+                      <span class="evo-main-arm" aria-hidden="true"></span>
+                      <div class="evo-chip evo-chip-main">
+                        <img src="assets/icons/205hlab/adminer.svg" width="20" height="20" alt="" decoding="async" loading="lazy" class="evo-chip-icon">
+                        <span class="evo-chip-name">Adminer</span>
+                        <span class="evo-chip-tag">MAIN</span>
+                      </div>
+                    </div>
+                    <div class="evo-main-branch">
+                      <span class="evo-main-arm" aria-hidden="true"></span>
+                      <div class="evo-chip evo-chip-main">
+                        <img src="assets/icons/205hlab/databasus.svg" width="20" height="20" alt="" decoding="async" loading="lazy" class="evo-chip-icon">
+                        <span class="evo-chip-name">Databasus</span>
+                        <span class="evo-chip-tag">MAIN</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="evo-rationale">
+                <span class="evo-subhead">Why I Switched</span>
+                <p>
+                  Per-app SQLite files locked under concurrent writes, and mixing SQLite with standalone MySQL instances managed via phpMyAdmin (plus desktop pgAdmin) fragmented backups and wasted DDR3 RAM. Centralizing every compatible app onto one PostgreSQL 18 instance (<code>--data-checksums</code>, per-app <code>db-init.sql</code>) with Adminer cut overhead and enabled Databasus nightly dumps with automated test-restores into ephemeral PG18 containers (24h RPO).
+                </p>
+              </div>
+            </div>
+            <footer class="evo-pr-foot">
+              <a href="https://github.com/Dr20Ervin/205hlab/blob/main/docs/adr/ADR-001-centralized-postgresql-18.md" target="_blank" rel="noopener noreferrer" class="term-link btn-tactile">[ ADR-001 &#8599; ]</a>
+              <a href="https://github.com/Dr20Ervin/205hlab/blob/main/docs/runbooks/disaster-recovery.md" target="_blank" rel="noopener noreferrer" class="term-link btn-tactile">[ Disaster Recovery Runbook &#8599; ]</a>
+            </footer>
+          </article>
+
+          <article class="evo-panel panel-07">
+            <header class="evo-pr-head">
+              <h3 class="evo-pr-title">07 / Observability &amp; Telemetry</h3>
+              <span class="evo-merged-pill">[ MERGED ]</span>
+            </header>
+            <div class="evo-pr-body">
+              <div class="evo-chain-block">
+                <span class="evo-subhead">Migration Flow</span>
+                <div class="evo-flow">
+                  <div class="evo-step">
+                    <div class="evo-chip evo-chip-removed">
+                      <img src="assets/icons/evolution/influxdb.svg" width="20" height="20" alt="" decoding="async" loading="lazy" class="evo-chip-icon">
+                      <span class="evo-chip-name">InfluxDB</span>
+                      <span class="evo-chip-tag">REMOVED</span>
+                    </div>
+                  </div>
+                  <span class="evo-down" aria-hidden="true"></span>
+                  <div class="evo-step-forked">
+                    <div class="evo-chip evo-chip-replaced">
+                      <img src="assets/icons/evolution/beszel.svg" width="20" height="20" alt="" decoding="async" loading="lazy" class="evo-chip-icon">
+                      <span class="evo-chip-name">Beszel</span>
+                      <span class="evo-chip-tag">UNRAID 2026</span>
+                    </div>
+                    <div class="evo-fork-branch evo-fork-branch-standby">
+                      <span class="evo-fork-wire" aria-hidden="true"></span>
+                      <div class="evo-chip evo-chip-standby">
+                        <img src="assets/icons/evolution/loki.svg" width="20" height="20" alt="" decoding="async" loading="lazy" class="evo-chip-icon">
+                        <span class="evo-chip-name">Loki &amp; Alloy</span>
+                        <span class="evo-chip-tag">STANDBY</span>
+                      </div>
+                    </div>
+                  </div>
+                  <span class="evo-down-stem" aria-hidden="true"></span>
+                  <div class="evo-main-branches">
+                    <div class="evo-main-branch">
+                      <span class="evo-main-arm" aria-hidden="true"></span>
+                      <div class="evo-chip evo-chip-main">
+                        <img src="assets/icons/205hlab/prometheus.svg" width="20" height="20" alt="" decoding="async" loading="lazy" class="evo-chip-icon">
+                        <span class="evo-chip-name">Prometheus</span>
+                        <span class="evo-chip-tag">MAIN</span>
+                      </div>
+                    </div>
+                    <div class="evo-main-branch">
+                      <span class="evo-main-arm" aria-hidden="true"></span>
+                      <div class="evo-chip evo-chip-main">
+                        <img src="assets/icons/205hlab/grafana.svg" width="20" height="20" alt="" decoding="async" loading="lazy" class="evo-chip-icon">
+                        <span class="evo-chip-name">Grafana</span>
+                        <span class="evo-chip-tag">MAIN</span>
+                      </div>
+                    </div>
+                    <div class="evo-main-branch">
+                      <span class="evo-main-arm" aria-hidden="true"></span>
+                      <div class="evo-chip evo-chip-main">
+                        <img src="assets/icons/205hlab/uptime-kuma.svg" width="20" height="20" alt="" decoding="async" loading="lazy" class="evo-chip-icon">
+                        <span class="evo-chip-name">Uptime Kuma</span>
+                        <span class="evo-chip-tag">MAIN</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="evo-rationale">
+                <span class="evo-subhead">Why I Switched</span>
+                <p>
+                  After early Prometheus and Grafana setups (plus a brief InfluxDB test), I tried lightweight Beszel during the 2026 Unraid phase before returning to full Prometheus v3 (6 exporters plus OpenWrt and NUT scrapes) and Grafana 13 across 11 versioned dashboards. Dual Uptime Kuma v2 adds out-of-band alerting, while Loki &amp; Alloy stay on standby for multi-node scale.
+                </p>
+              </div>
+            </div>
+            <footer class="evo-pr-foot">
+              <a href="https://github.com/Dr20Ervin/205hlab/blob/main/docs/adr/ADR-006-dual-instance-uptime-kuma-monitoring.md" target="_blank" rel="noopener noreferrer" class="term-link btn-tactile">[ ADR-006 &#8599; ]</a>
+              <a href="https://github.com/Dr20Ervin/205hlab/tree/main/grafana-dashboards" target="_blank" rel="noopener noreferrer" class="term-link btn-tactile">[ Grafana Dashboards &#8599; ]</a>
+            </footer>
+          </article>
+
+          <article class="evo-panel panel-08">
+            <header class="evo-pr-head">
+              <h3 class="evo-pr-title">08 / Media Stack &amp; Analytics</h3>
+              <span class="evo-merged-pill">[ MERGED ]</span>
+            </header>
+            <div class="evo-pr-body">
+              <div class="evo-chain-block">
+                <span class="evo-subhead">Migration Flow</span>
+                <div class="evo-flow">
+                  <div class="evo-lanes">
+                    <div class="evo-lane">
+                      <span class="evo-lane-label">Indexer Manager</span>
+                      <div class="evo-step">
+                        <div class="evo-chip evo-chip-replaced">
+                          <img src="assets/icons/evolution/jackett.svg" width="20" height="20" alt="" decoding="async" loading="lazy" class="evo-chip-icon">
+                          <span class="evo-chip-name">Jackett</span>
+                          <span class="evo-chip-tag">CASAOS</span>
+                        </div>
+                      </div>
+                      <span class="evo-down evo-down-main" aria-hidden="true"></span>
+                      <div class="evo-step">
+                        <div class="evo-chip evo-chip-main">
+                          <img src="assets/icons/205hlab/prowlarr.svg" width="20" height="20" alt="" decoding="async" loading="lazy" class="evo-chip-icon">
+                          <span class="evo-chip-name">Prowlarr</span>
+                          <span class="evo-chip-tag">MAIN</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="evo-lane">
+                      <span class="evo-lane-label">Indexer Solver</span>
+                      <div class="evo-step">
+                        <div class="evo-chip evo-chip-replaced">
+                          <img src="assets/icons/evolution/flaresolverr.svg" width="20" height="20" alt="" decoding="async" loading="lazy" class="evo-chip-icon">
+                          <span class="evo-chip-name">FlareSolverr</span>
+                          <span class="evo-chip-tag">DEPRECATED</span>
+                        </div>
+                      </div>
+                      <span class="evo-down evo-down-main" aria-hidden="true"></span>
+                      <div class="evo-step">
+                        <div class="evo-chip evo-chip-main">
+                          <img src="assets/icons/205hlab/byparr.svg" width="20" height="20" alt="" decoding="async" loading="lazy" class="evo-chip-icon">
+                          <span class="evo-chip-name">Byparr</span>
+                          <span class="evo-chip-tag">MAIN</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="evo-lane">
+                      <span class="evo-lane-label">Playback Analytics</span>
+                      <div class="evo-step">
+                        <div class="evo-chip evo-chip-replaced">
+                          <img src="assets/icons/evolution/jellystat.svg" width="20" height="20" alt="" decoding="async" loading="lazy" class="evo-chip-icon">
+                          <span class="evo-chip-name">Jellystat</span>
+                          <span class="evo-chip-tag">2026</span>
+                        </div>
+                      </div>
+                      <span class="evo-down evo-down-main" aria-hidden="true"></span>
+                      <div class="evo-step">
+                        <div class="evo-chip evo-chip-main">
+                          <img src="assets/icons/205hlab/tracearr.svg" width="20" height="20" alt="" decoding="async" loading="lazy" class="evo-chip-icon">
+                          <span class="evo-chip-name">Tracearr</span>
+                          <span class="evo-chip-tag">MAIN</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="evo-rationale">
+                <span class="evo-subhead">Why I Switched</span>
+                <p>
+                  Early CasaOS media setups relied on Jackett before moving to Prowlarr for unified indexer sync across the Servarr stack. Chromium/Selenium-based FlareSolverr stopped clearing Cloudflare Turnstile reliably, so I replaced it with stateless Camoufox-based Byparr. For playback telemetry, Tracearr backed by TimescaleDB (PG18) replaced Jellystat for cleaner streaming analytics.
+                </p>
+              </div>
+            </div>
+            <footer class="evo-pr-foot">
+              <a href="https://github.com/Dr20Ervin/205hlab/blob/main/docs/adr/ADR-007-replace-flaresolverr-with-byparr.md" target="_blank" rel="noopener noreferrer" class="term-link btn-tactile">[ ADR-007 &#8599; ]</a>
+              <a href="https://github.com/Dr20Ervin/205hlab/tree/main/compose/servarr" target="_blank" rel="noopener noreferrer" class="term-link btn-tactile">[ Servarr Stack &#8599; ]</a>
+              <a href="https://github.com/Dr20Ervin/205hlab/tree/main/compose/tracearr" target="_blank" rel="noopener noreferrer" class="term-link btn-tactile">[ Tracearr Stack &#8599; ]</a>
+            </footer>
+          </article>
+
+          <article class="evo-panel panel-09">
+            <header class="evo-pr-head">
+              <h3 class="evo-pr-title">09 / Cloud Stacks</h3>
+              <span class="evo-merged-pill evo-standby-pill">[ STANDBY ]</span>
+            </header>
+            <div class="evo-pr-body">
+              <div class="evo-chain-block">
+                <span class="evo-subhead">Migration Flow</span>
+                <div class="evo-flow">
+                  <div class="evo-lanes">
+                    <div class="evo-lane">
+                      <span class="evo-lane-label">File Cloud</span>
+                      <div class="evo-step">
+                        <div class="evo-chip evo-chip-replaced">
+                          <img src="assets/icons/evolution/file-browser.svg" width="20" height="20" alt="" decoding="async" loading="lazy" class="evo-chip-icon">
+                          <span class="evo-chip-name">FileBrowser</span>
+                          <span class="evo-chip-tag">2023&ndash;24</span>
+                        </div>
+                      </div>
+                      <span class="evo-down" aria-hidden="true"></span>
+                      <div class="evo-step">
+                        <div class="evo-chip evo-chip-removed">
+                          <img src="assets/icons/evolution/nextcloud.svg" width="20" height="20" alt="" decoding="async" loading="lazy" class="evo-chip-icon">
+                          <span class="evo-chip-name">Nextcloud</span>
+                          <span class="evo-chip-tag">DEPRECATED</span>
+                        </div>
+                      </div>
+                      <span class="evo-down" aria-hidden="true"></span>
+                      <div class="evo-step">
+                        <div class="evo-chip evo-chip-standby">
+                          <img src="assets/icons/evolution/opencloud.svg" width="20" height="20" alt="" decoding="async" loading="lazy" class="evo-chip-icon">
+                          <span class="evo-chip-name">OpenCloud</span>
+                          <span class="evo-chip-tag">STANDBY</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="evo-lane">
+                      <span class="evo-lane-label">Photo &amp; Video Backup</span>
+                      <div class="evo-step">
+                        <div class="evo-chip evo-chip-replaced">
+                          <img src="assets/icons/evolution/photoprism.svg" width="20" height="20" alt="" decoding="async" loading="lazy" class="evo-chip-icon">
+                          <span class="evo-chip-name">PhotoPrism</span>
+                          <span class="evo-chip-tag">OMV ERA</span>
+                        </div>
+                      </div>
+                      <span class="evo-down" aria-hidden="true"></span>
+                      <div class="evo-step">
+                        <div class="evo-chip evo-chip-standby">
+                          <img src="assets/icons/evolution/immich.svg" width="20" height="20" alt="" decoding="async" loading="lazy" class="evo-chip-icon">
+                          <span class="evo-chip-name">Immich</span>
+                          <span class="evo-chip-tag">STANDBY</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="evo-rationale">
+                <span class="evo-subhead">Why I Switched</span>
+                <p>
+                  Started file sharing with FileBrowser inside a TrueNAS VM (2023&ndash;24) before moving to Nextcloud, then deprecated both once SMB/ZFS shares covered daily transfers without heavy PHP maintenance. OpenCloud is being evaluated if a web drive returns. On the photo side, PhotoPrism from the OpenMediaVault era gave way to Immich across 2024&ndash;25; both stacks stay paused on standby until storage expansion.
+                </p>
+              </div>
+            </div>
+            <footer class="evo-pr-foot">
+              <a href="https://github.com/Dr20Ervin/205hlab#-physical-infrastructure" target="_blank" rel="noopener noreferrer" class="term-link btn-tactile">[ Hardware &amp; Storage &#8599; ]</a>
+              <a href="https://github.com/Dr20Ervin/205hlab#readme" target="_blank" rel="noopener noreferrer" class="term-link btn-tactile">[ 205hlab Architecture &#8599; ]</a>
+            </footer>
+          </article>
+
+          <article class="evo-panel panel-10">
+            <header class="evo-pr-head">
+              <h3 class="evo-pr-title">10 / Fault-Isolated Edge Node</h3>
+              <span class="evo-merged-pill">[ MERGED ]</span>
+            </header>
+            <div class="evo-pr-body">
+              <div class="evo-chain-block">
+                <span class="evo-subhead">Migration Flow</span>
+                <div class="evo-flow">
+                  <div class="evo-step">
+                    <div class="evo-chip evo-chip-replaced">
+                      <img src="assets/icons/evolution/home-assistant.svg" width="20" height="20" alt="" decoding="async" loading="lazy" class="evo-chip-icon">
+                      <span class="evo-chip-name">Standalone HAOS</span>
+                      <span class="evo-chip-tag">2023&ndash;24</span>
+                    </div>
+                  </div>
+                  <span class="evo-down-stem" aria-hidden="true"></span>
+                  <div class="evo-main-branches">
+                    <div class="evo-main-branch">
+                      <span class="evo-main-arm" aria-hidden="true"></span>
+                      <div class="evo-chip evo-chip-main">
+                        <img src="assets/icons/evolution/home-assistant.svg" width="20" height="20" alt="" decoding="async" loading="lazy" class="evo-chip-icon">
+                        <span class="evo-chip-name">HAOS + Zigbee</span>
+                        <span class="evo-chip-tag">MAIN</span>
+                      </div>
+                    </div>
+                    <div class="evo-main-branch">
+                      <span class="evo-main-arm" aria-hidden="true"></span>
+                      <div class="evo-chip evo-chip-main">
+                        <img src="assets/icons/205hlab/technitium.svg" width="20" height="20" alt="" decoding="async" loading="lazy" class="evo-chip-icon">
+                        <span class="evo-chip-name">Aux Technitium</span>
+                        <span class="evo-chip-tag">MAIN</span>
+                      </div>
+                    </div>
+                    <div class="evo-main-branch">
+                      <span class="evo-main-arm" aria-hidden="true"></span>
+                      <div class="evo-chip evo-chip-main">
+                        <img src="assets/icons/205hlab/uptime-kuma.svg" width="20" height="20" alt="" decoding="async" loading="lazy" class="evo-chip-icon">
+                        <span class="evo-chip-name">Aux Uptime Kuma</span>
+                        <span class="evo-chip-tag">MAIN</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="evo-rationale">
+                <span class="evo-subhead">Why I Switched</span>
+                <p>
+                  Keeping smart home, UPS telemetry, and secondary DNS off the primary compute tower separates maintenance risk from household uptime. The salvaged ASUS X540SA laptop (2C Celeron, 4 GB RAM, built-in battery) runs bare-metal HAOS, the SONOFF Zigbee coordinator, the APC Back-UPS XS 950U NUT server, auxiliary Technitium DNS, and the out-of-band Uptime Kuma watchdog completely independently.
+                </p>
+              </div>
+            </div>
+            <footer class="evo-pr-foot">
+              <a href="https://github.com/Dr20Ervin/205hlab/blob/main/docs/adr/ADR-005-decouple-smart-home-haos-appliance.md" target="_blank" rel="noopener noreferrer" class="term-link btn-tactile">[ ADR-005 &#8599; ]</a>
+              <a href="https://github.com/Dr20Ervin/205hlab/blob/main/docs/runbooks/power-outage-and-storage-health.md" target="_blank" rel="noopener noreferrer" class="term-link btn-tactile">[ Power &amp; Storage Runbook &#8599; ]</a>
             </footer>
           </article>
         </aside>
