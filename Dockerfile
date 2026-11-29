@@ -1,3 +1,21 @@
+# syntax=docker/dockerfile:1.7
+
+FROM alpine:3.21 AS assets
+WORKDIR /work
+
+COPY site/ ./site/
+
+# Inject styles.css content hash into HTML and pre-compress text/SVG assets for gzip_static
+RUN set -eux; \
+    CSS_HASH="$(sha256sum site/styles.css | cut -c1-8)"; \
+    for f in site/*.html; do \
+        sed -i -E "s|(href=[\"']/?styles\\.css)(\\?v=[a-f0-9]+)?([\"'])|\\1?v=${CSS_HASH}\\3|g" "$f"; \
+    done; \
+    find site -type f \( \
+        -name '*.html' -o -name '*.css' -o -name '*.svg' \
+        -o -name '*.xml' -o -name '*.txt' \
+    \) -size +256c -exec gzip -k -9 {} +
+
 FROM nginx/nginx-unprivileged:stable-alpine-slim
 
 LABEL org.opencontainers.image.source="https://github.com/Dr20Ervin/whoami" \
@@ -10,17 +28,24 @@ LABEL org.opencontainers.image.source="https://github.com/Dr20Ervin/whoami" \
 USER root
 
 RUN apk upgrade --no-cache && \
-    rm -rf /usr/share/nginx/html/*
+    rm -rf /usr/share/nginx/html/* /etc/nginx/conf.d/*
 
-COPY --chown=root:root --chmod=0644 nginx/default.conf /etc/nginx/conf.d/default.conf
-COPY --chown=root:root site/ /usr/share/nginx/html/
+COPY --chown=root:root --chmod=0444 nginx/nginx.conf /etc/nginx/nginx.conf
+COPY --chown=root:root --chmod=0444 nginx/snippets/security-headers.conf /etc/nginx/snippets/security-headers.conf
+COPY --chown=root:root --chmod=0444 nginx/default.conf /etc/nginx/conf.d/default.conf
+COPY --from=assets --chown=root:root /work/site/ /usr/share/nginx/html/
 
-RUN find /usr/share/nginx/html -type d -exec chmod 0755 {} + && \
-    find /usr/share/nginx/html -type f -exec chmod 0644 {} +
+RUN chmod 0555 /etc/nginx/snippets && \
+    find /usr/share/nginx/html -type d -exec chmod 0555 {} + && \
+    find /usr/share/nginx/html -type f -exec chmod 0444 {} +
 
 USER 101:101
 
 EXPOSE 8080
 
+STOPSIGNAL SIGQUIT
+
 HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
     CMD wget -q -O /dev/null http://127.0.0.1:8080/healthz || exit 1
+
+CMD ["nginx", "-g", "daemon off;"]
