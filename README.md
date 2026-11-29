@@ -1,105 +1,176 @@
-# whoami (`me.205hlab.com`)
+<div align="center">
 
-Self-hosted static personal portfolio website for **Vajda Ervin-Olivér**, served at [`https://me.205hlab.com`](https://me.205hlab.com) behind **Traefik v3** and **Cloudflare** on the **`205hlab`** homelab.
+# whoami
+
+**Personal Engineering Portfolio (`me.205hlab.com`)**
+
+[![Build and Push](https://github.com/Dr20Ervin/whoami/actions/workflows/build-and-push.yml/badge.svg)](https://github.com/Dr20Ervin/whoami/actions/workflows/build-and-push.yml)
+[![Secret Scan (Gitleaks)](https://github.com/Dr20Ervin/whoami/actions/workflows/security-gitleaks.yml/badge.svg)](https://github.com/Dr20Ervin/whoami/actions/workflows/security-gitleaks.yml)
+[![Qodana](https://github.com/Dr20Ervin/whoami/actions/workflows/qodana_code_quality.yml/badge.svg)](https://github.com/Dr20Ervin/whoami/actions/workflows/qodana_code_quality.yml)
+[![Sync 205hlab Docs](https://github.com/Dr20Ervin/whoami/actions/workflows/sync-205hlab-docs.yml/badge.svg)](https://github.com/Dr20Ervin/whoami/actions/workflows/sync-205hlab-docs.yml)
+
+<br/>
+
+[![License: All Rights Reserved](https://img.shields.io/badge/License-All%20Rights%20Reserved-0d1117?style=for-the-badge&labelColor=1f6feb&color=1f6feb)](LICENSE)
+[![Nginx Unprivileged](https://img.shields.io/badge/Nginx%20Unprivileged-009639?style=for-the-badge&logo=nginx&logoColor=white)](nginx/default.conf)
+[![HTML5 & CSS3](https://img.shields.io/badge/HTML5%20%26%20CSS3-0%20B%20App%20JS-E34F26?style=for-the-badge&logo=html5&logoColor=white)](site/styles.css)
+[![Docker](https://img.shields.io/badge/Docker-Read--Only%20101%3A101-2496ED?style=for-the-badge&logo=docker&logoColor=white)](Dockerfile)
+[![GHCR](https://img.shields.io/badge/GHCR-ghcr.io%2Fdr20ervin%2Fwhoami-24292F?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Dr20Ervin/whoami/pkgs/container/whoami)
+[![Traefik v3](https://img.shields.io/badge/Traefik%20v3-Edge%20Ingress-24A1C1?style=for-the-badge&logo=traefikproxy&logoColor=white)](https://github.com/Dr20Ervin/205hlab)
+
+<br/>
+
+**[Overview](#overview) · [Architecture](#architecture-and-hardening) · [Repository](#repository-layout) · [Local Run](#local-build-and-verification) · [CI/CD & Sync](#cicd-and-205hlab-sync) · [Author & License](#author-and-license)**
+
+</div>
+
+---
 
 > [!NOTE]
-> **On AI-Assisted Engineering & Documentation**
-> My primary focus is **systems, networking, and infrastructure engineering** rather than full-time frontend design. All container hardening, unprivileged Nginx configuration, security headers/CSP policies, CI/CD pipelines, and personal content in this repository are **engineered and maintained by me**. I use AI tooling as a practical engineering assistant for **HTML/CSS template scaffolding and stylesheet iteration** (working from my own layout ideas, color/typography specifications, and accessibility constraints rather than unreviewed generic output), as well as for **drafting documentation and routine Git maintenance tasks**. Every architectural choice, configuration rule, and final line of content reflects my own review and ownership.
+> **On AI Assistance**
+> My primary focus is systems, networking, and infrastructure rather than frontend development. The site layout, visual concept, and content are my own (not an existing template), and I learned HTML and CSS while building this project to make the interactive views work without application JavaScript. I used AI tools to help write and refine the CSS, assist with parts of the HTML structure, and help maintain documentation. All Nginx and container hardening, CI/CD workflows, sync scripts, and final code decisions are reviewed and maintained by me.
 
-## Architecture & Hardening
+## Overview
 
-- **Base Image:** `nginx/nginx-unprivileged:stable-alpine-slim` running strictly as non-root UID/GID `101:101` on port `8080`.
-- **Read-Only Container Compatible:** Built to run with `--read-only`, `--cap-drop=ALL`, `--security-opt=no-new-privileges:true`, and ephemeral `tmpfs` mounts for `/tmp`, `/var/cache/nginx`, and `/var/run`.
-- **Zero-JavaScript Static Frontend (`site/`):**
-  - Pure semantic HTML5 and CSS Grid / Subgrid with **0 KB of client-side JavaScript** and zero external CDN dependencies.
-  - Self-hosted subsetted `.woff2` fonts (**IBM Plex Sans** and **JetBrains Mono**) under `site/fonts/` with calibrated fallback metrics (`size-adjust`, `ascent-override`, `descent-override`, `font-size-adjust: from-font`) to eliminate Cumulative Layout Shift (CLS).
-- **Hardened Nginx Configuration (`nginx/default.conf`):**
-  - Disables `server_tokens` and directory listings (`autoindex off`).
-  - Restricts HTTP methods to `GET` and `HEAD` (returns `405` otherwise).
-  - Enforces strict security headers (`Content-Security-Policy: default-src 'none'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'`, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, `Cross-Origin-Opener-Policy`, `Cross-Origin-Resource-Policy`).
-  - Serves `/healthz` (`200 OK`, `access_log off`) for container and orchestrator health checks.
-  - Supports extensionless clean URLs (`try_files $uri $uri.html $uri/ =404;`), `no-cache, no-store, must-revalidate` for HTML, `public, no-cache` revalidation for CSS/JS, immutable 1-year caching for images and fonts, and custom `404.html` error handling.
+`whoami` is the self-hosted static personal portfolio for **Vajda Ervin-Olivér**, deployed at [`https://me.205hlab.com`](https://me.205hlab.com) behind Cloudflare and Traefik v3 on the [`205hlab`](https://github.com/Dr20Ervin/205hlab) homelab.
+
+The frontend ships with **0 B of application JavaScript** and zero external CDN requests. Interactive components (including the six-year engineering timeline, the 10-track Git-style stack evolution schematic, the interactive topology workbench, and the capability filter grid) run purely on semantic HTML5 and CSS `:has()`. Typography uses self-hosted, subsetted `.woff2` files (`IBM Plex Sans` and `JetBrains Mono`) under [`site/fonts/`](site/fonts/) with calibrated fallback metrics to prevent layout shift.
+
+For visitor metrics (`v0.9.0`), privacy-first cookieless **Umami** analytics is planned via a **first-party proxied JS tracker**, keeping analytics strictly same-origin with no third-party domains or cookies.
+
+### Pages
+
+| Page | Route | Purpose |
+| :--- | :--- | :--- |
+| [`site/index.html`](site/index.html) | `/` | Terminal introduction hero, WebP portrait, live telemetry profile links |
+| [`site/about.html`](site/about.html) | `/about.html` | Engineering ledger, UTCN / Eliade education cards, 6-pillar filter grid |
+| [`site/projects.html`](site/projects.html) | `/projects.html` | Interactive `205hlab` topology workbench, 45-service marquee, synced ADRs & runbooks |
+| [`site/journey.html`](site/journey.html) | `/journey.html` | Interactive 2021-2026 timeline diary and 10-track stack evolution schematic |
+| [`site/404.html`](site/404.html) | `/404.html` | Hardened custom 404 handler (`no-store`, `noindex, nofollow`) |
+
+## Architecture and Hardening
+
+```mermaid
+flowchart LR
+    Browser["Browser"] --> CF["Cloudflare Edge<br/>Proxy / WAF / Cache"]
+    CF --> OpenWrt["OpenWrt Firewall<br/>Cloudflare CIDR Allowlist"]
+    OpenWrt --> Traefik["Traefik v3<br/>TLS / HSTS"]
+    Traefik --> Nginx["whoami Container<br/>nginx-unprivileged :8080<br/>read-only, UID 101:101"]
+```
+
+| Layer | Implementation |
+| :--- | :--- |
+| **Multi-Stage Build (`Dockerfile`)** | `alpine:3.21` asset stage injects an 8-char SHA-256 hash (`styles.css?v=<sha8>`) into all HTML pages and pre-compresses text/SVG/XML files with `gzip -9` for `gzip_static on`. Final runtime image is `nginx/nginx-unprivileged:stable-alpine-slim` with `apk upgrade --no-cache`, `0444`/`0555` static permissions, and `USER 101:101`. |
+| **Container Runtime (`compose.yaml`)** | `read_only: true`, `cap_drop: [ALL]`, `no-new-privileges:true`, single `/tmp` `tmpfs` (`noexec,nosuid,nodev,size=16m,uid=101,gid=101,mode=0700`), resource limits (`0.50` CPU, `64M` RAM, `64` PIDs), `SIGQUIT` graceful shutdown, and `/healthz` healthcheck. |
+| **Nginx Hardening (`nginx/nginx.conf`, `nginx/default.conf`)** | `server_tokens off`, `autoindex off`, `default_server` Host catch-all returning `444`, method restriction (`GET`/`HEAD` only, custom `405` with `Allow: GET, HEAD`), strict body/header/timeout caps (`client_max_body_size 1k`, `max_ranges 1`), JSON access logs to `stdout`, `/index.html` 301 redirect to `/`, hidden dotfiles blocked (`404`) except `/.well-known/` (`security.txt`), and public `/healthz` (`no-store`). |
+| **Security Headers (`nginx/snippets/security-headers.conf`)** | Included at both server and location levels to avoid NGINX `add_header` inheritance drops. Current CSP enforces `default-src 'none'; script-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'` (to be scoped with `script-src 'self'; connect-src 'self'` when the first-party Umami proxy is added in `v0.9.0`), alongside `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`, `COOP`, `CORP`, and `X-Permitted-Cross-Domain-Policies: none`. HSTS is owned by Traefik. |
+| **Caching Strategy** | `public, max-age=0, must-revalidate` for HTML (`bfcache` + ETag `304`), `public, max-age=31536000, immutable` for `.woff2` fonts and `?v=<sha8>` hashed CSS, `public, max-age=86400, stale-while-revalidate=604800` for images/icons, and `no-store` with `X-Robots-Tag: noindex, nofollow` on `/healthz`, `404`, and `405`. |
 
 ## Repository Layout
 
 ```text
-.
+whoami/
 ├── .github/workflows/
-│   ├── build-and-push.yml      # Docker build, Trivy scan, and GHCR push on main/dev/tags
-│   └── security-gitleaks.yml   # Gitleaks secret scanning on push/PR
+│   ├── build-and-push.yml              # Single-build OCI tar, Trivy scan, read-only smoke tests, GHCR push
+│   ├── qodana_code_quality.yml         # JetBrains Qodana static inspection
+│   ├── security-gitleaks.yml           # Full-history secret scanning
+│   └── sync-205hlab-docs.yml           # Daily/dispatch sync from Dr20Ervin/205hlab
 ├── nginx/
-│   └── default.conf            # Hardened unprivileged Nginx server configuration
+│   ├── snippets/
+│   │   └── security-headers.conf       # Shared CSP and HTTP security headers
+│   ├── default.conf                    # Host validation, caching maps, routing, error handlers
+│   └── nginx.conf                      # Worker tuning, /tmp PID/temp paths, JSON stdout logs
+├── scripts/
+│   ├── sync_205hlab_docs.py            # Syncs ADRs and runbooks into projects.html and journey.html
+│   └── sync_205hlab_services.py        # Syncs compose counts, services, and icons from 205hlab
 ├── site/
-│   ├── assets/                 # Static media & icons
-│   │   ├── icons/              # Self-hosted monochrome SVG social & UI icons
-│   │   └── images/             # Optimized WebP profile & site imagery (me.webp)
-│   ├── fonts/                  # Self-hosted subsetted WOFF2 fonts (IBM Plex Sans & JetBrains Mono)
-│   ├── 404.html                # Custom 404 error page
-│   ├── about.html              # About Me & technical overview page
-│   ├── index.html              # Homepage (terminal introduction, profile & social links)
-│   ├── journey.html            # Chronological engineering journey timeline
-│   ├── projects.html           # Projects, architecture & ADR index page
-│   ├── robots.txt              # Crawler policy
-│   └── styles.css              # Design system & layout stylesheet (zero JS)
+│   ├── .well-known/security.txt        # RFC 9116 security contact metadata
+│   ├── assets/
+│   │   ├── icons/                      # Self-hosted UI, social, 205hlab, and evolution icons
+│   │   └── images/                     # WebP portraits/crests and OpenGraph preview image
+│   ├── fonts/                          # Subsetted IBM Plex Sans and JetBrains Mono WOFF2 files
+│   ├── 404.html
+│   ├── about.html
+│   ├── index.html
+│   ├── journey.html
+│   ├── projects.html
+│   ├── robots.txt
+│   ├── sitemap.xml
+│   └── styles.css                      # Design tokens and zero-JS interactive CSS
 ├── .dockerignore
 ├── .gitattributes
 ├── .gitignore
-├── Dockerfile
-└── README.md
+├── compose.yaml                        # Hardened local production-parity Compose stack
+├── Dockerfile                          # Multi-stage asset hash + gzip build -> unprivileged Nginx
+├── LICENSE                             # All Rights Reserved notice
+├── qodana.yaml
+├── README.md
+└── SECURITY.md
 ```
 
-## Local Build & Hardened Container Verification
+## Local Build and Verification
 
-Build the container image locally:
+Build and start the hardened container bound to `127.0.0.1:8080`:
 
 ```bash
-docker build -t whoami:local .
+docker compose up --build -d
 ```
 
-Run the container with the same hardened security flags used in production (`--read-only`, `--cap-drop=ALL`, no privilege escalation, and `tmpfs` mounts):
+Verify endpoints, security headers, caching rules, and edge cases:
 
 ```bash
-docker run --rm -d \
-  --name whoami-test \
-  -p 127.0.0.1:8080:8080 \
-  --read-only \
-  --cap-drop=ALL \
-  --security-opt=no-new-privileges:true \
-  --tmpfs /tmp:rw,noexec,nosuid,size=16m \
-  --tmpfs /var/cache/nginx:rw,noexec,nosuid,size=16m \
-  --tmpfs /var/run:rw,noexec,nosuid,size=16m \
-  whoami:local
-```
-
-Verify endpoints and headers:
-
-```bash
+# Health endpoint (200 OK, Cache-Control: no-store)
 curl -i http://127.0.0.1:8080/healthz
-curl -I http://127.0.0.1:8080/
-curl -I http://127.0.0.1:8080/about.html
-curl -I http://127.0.0.1:8080/projects.html
-curl -I http://127.0.0.1:8080/journey.html
-curl -I http://127.0.0.1:8080/styles.css
-curl -i http://127.0.0.1:8080/nonexistent
+
+# Homepage with pre-compressed gzip and strict CSP headers
+curl -I -H 'Accept-Encoding: gzip' http://127.0.0.1:8080/
+
+# Canonical root redirect from /index.html (301 -> /)
+curl -I http://127.0.0.1:8080/index.html
+
+# Disallowed HTTP method (405 Method Not Allowed, Allow: GET, HEAD)
 curl -i -X POST http://127.0.0.1:8080/
+
+# Unknown Host catch-all (drops connection with Nginx 444)
+curl -I -H 'Host: evil.example' http://127.0.0.1:8080/
+
+# RFC 9116 security metadata and custom 404 handler
+curl -i http://127.0.0.1:8080/.well-known/security.txt
+curl -i http://127.0.0.1:8080/nonexistent
 ```
 
-Stop the test container when finished:
+Stop and clean up the local test stack:
 
 ```bash
-docker stop whoami-test
+docker compose down
 ```
 
-## CI/CD & `Dr20Ervin/205hlab` Integration
+## CI/CD and 205hlab Sync
 
-- **Pull Requests (`main`, `dev`):** `.github/workflows/build-and-push.yml` builds the image and scans it with Trivy (`CRITICAL` / `HIGH` severities fail the build) without pushing.
-- **Pushes to `main`:** Builds, scans with Trivy, and pushes to `ghcr.io/dr20ervin/whoami` tagged with `latest` and `sha-<short>`.
-- **Pushes to `dev`:** Builds, scans with Trivy, and pushes to `ghcr.io/dr20ervin/whoami` tagged with `dev` and `sha-<short>`.
-- **Version Tags (`v*.*.*`):** Builds, scans with Trivy, and pushes to `ghcr.io/dr20ervin/whoami` tagged with `vX.Y.Z`, `vX.Y`, `latest` (for stable releases), and `sha-<short>`.
-- **Homelab Deployment (`Dr20Ervin/205hlab`):** The `205hlab` infrastructure repository deploys `ghcr.io/dr20ervin/whoami` behind **Traefik v3** and **Cloudflare**, routing `https://me.205hlab.com` to container port `8080` and monitoring `/healthz` with hardened container constraints (`read_only: true`, `cap_drop: [ALL]`).
+| Workflow | Trigger | Purpose |
+| :--- | :--- | :--- |
+| [`build-and-push.yml`](.github/workflows/build-and-push.yml) | Push (`main`, `dev`, `v*.*.*`), PR, dispatch, `workflow_call` | Builds OCI tar once, scans with Trivy (`CRITICAL`/`HIGH` fail), runs `nginx -t` and hardened `--read-only` smoke tests, pushes to `ghcr.io/dr20ervin/whoami` (`latest`/`sha-<short>` on `main`, `dev` on `dev`, `vX.Y.Z`/`vX.Y` on semver tags). |
+| [`sync-205hlab-docs.yml`](.github/workflows/sync-205hlab-docs.yml) | Daily `04:00 UTC`, `repository_dispatch`, manual | Pulls ADRs, runbooks, stack counts, and service icons from `Dr20Ervin/205hlab` via [`scripts/sync_205hlab_docs.py`](scripts/sync_205hlab_docs.py) and [`scripts/sync_205hlab_services.py`](scripts/sync_205hlab_services.py), commits changes to `main`, and calls `build-and-push.yml`. |
+| [`security-gitleaks.yml`](.github/workflows/security-gitleaks.yml) | Push, PR, manual | Full-history Gitleaks secret scan (`fetch-depth: 0`). |
+| [`qodana_code_quality.yml`](.github/workflows/qodana_code_quality.yml) | Push (`main`, `releases/*`), PR, manual | JetBrains Qodana static analysis configured via [`qodana.yaml`](qodana.yaml). |
 
-## Copyright & License — All Rights Reserved
+In production, [`Dr20Ervin/205hlab`](https://github.com/Dr20Ervin/205hlab) deploys pinned `ghcr.io/dr20ervin/whoami` releases via Dockhand GitOps behind Traefik v3 and Cloudflare, monitoring `/healthz` and routing `https://me.205hlab.com` to port `8080`.
 
-&copy; 2026 Vajda Ervin-Olivér. **All Rights Reserved.**
+## Author and License
 
-This repository is made publicly visible for reference and inspection purposes only. No open-source license is granted. Without prior written permission from the copyright holder, you may **not** copy, modify, redistribute, sublicense, sell, or re-host any part of this repository's source code, configuration, or content.
+<div align="center">
+
+**Vajda Ervin-Olivér**  
+*Infrastructure, Networking & Self-Hosted Systems · UTCN ETTI*
+
+[![Portfolio](https://img.shields.io/badge/Portfolio-me.205hlab.com-0d1117?style=for-the-badge&labelColor=238636&color=238636)](https://me.205hlab.com)
+[![205hlab](https://img.shields.io/badge/Homelab-Dr20Ervin%2F205hlab-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Dr20Ervin/205hlab)
+[![GitHub](https://img.shields.io/badge/GitHub-Dr20Ervin-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Dr20Ervin)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-ervin--vajda-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/ervin-vajda-970436152)
+[![Email](https://img.shields.io/badge/Email-dr20ervin%40outlook.com-0078D4?style=for-the-badge&logo=microsoftoutlook&logoColor=white)](mailto:dr20ervin@outlook.com)
+
+<br/>
+
+Copyright (c) 2026 Vajda Ervin-Olivér · **[All Rights Reserved](LICENSE)** · **[Security Policy](SECURITY.md)**
+
+</div>
