@@ -4,10 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="dark">
-  <meta name="description" content="Lorem ipsum dolor sit amet, consectetur adipiscing elit — Journey timeline placeholder.">
+  <meta name="description" content="Six-year engineering diary of Vajda Ervin-Olivér (2021–2026): from a displayless ASUS laptop in Sighișoara to running 205hlab in Cluj-Napoca.">
   <link rel="canonical" href="https://me.205hlab.com/journey.html">
   <meta property="og:title" content="My Journey | Vajda Ervin-Olivér">
-  <meta property="og:description" content="Lorem ipsum dolor sit amet, consectetur adipiscing elit — Journey timeline placeholder.">
+  <meta property="og:description" content="Six-year engineering diary of Vajda Ervin-Olivér (2021–2026): from a displayless ASUS laptop in Sighișoara to running 205hlab in Cluj-Napoca.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://me.205hlab.com/journey.html">
   <meta property="og:site_name" content="whoami">
@@ -41,7 +41,7 @@
       <p class="eyebrow">$ git log --oneline --graph</p>
       <h1>My Journey</h1>
       <p class="wb-intro">
-        <strong>Lorem ipsum</strong> dolor sit amet, consectetur adipiscing elit. Massa sociosqu sagittis leo ultrices egestas class bibendum adipiscing laoreet. Magnis diam sagittis nunc ornare class platea vivamus rutrum fusce.
+        Six years of moving from a displayless high-school laptop in Sighișoara to a two-node apartment homelab in Cluj-Napoca. The log below tracks what broke and why my habits changed; scroll down for the domain-by-domain stack graph.
       </p>
     </div>
 
@@ -58,20 +58,25 @@
         <h2 id="timeline-title">Timeline</h2>
       </div>
       <div class="wb-band-meta">
-        <span class="cell-tag">2022 &ndash; 2026</span>
+        <span class="cell-tag">2021 &ndash; 2026</span>
       </div>
     </div>
 
     <div class="journey-stage">
-      <input type="radio" name="journey-year" id="year-2022" class="sr-only" checked>
+      <input type="radio" name="journey-year" id="year-2021" class="sr-only">
+      <input type="radio" name="journey-year" id="year-2022" class="sr-only">
       <input type="radio" name="journey-year" id="year-2023" class="sr-only">
       <input type="radio" name="journey-year" id="year-2024" class="sr-only">
       <input type="radio" name="journey-year" id="year-2025" class="sr-only">
-      <input type="radio" name="journey-year" id="year-2026" class="sr-only">
+      <input type="radio" name="journey-year" id="year-2026" class="sr-only" checked>
 
       <div class="journey-rail" role="group" aria-label="Select year">
-        <label for="year-2022" class="journey-node">
+        <label for="year-2021" class="journey-node">
           <span class="journey-ref">START</span>
+          <span class="journey-dot" aria-hidden="true"></span>
+          <span class="journey-year">2021</span>
+        </label>
+        <label for="year-2022" class="journey-node">
           <span class="journey-dot" aria-hidden="true"></span>
           <span class="journey-year">2022</span>
         </label>
@@ -95,67 +100,88 @@
       </div>
 
       <div class="journey-entries">
-        <article class="journey-entry entry-2022">
+        <article class="journey-entry entry-2021">
           <header class="journey-card-head">
-            <h3 class="journey-card-title">2022 &mdash; Placeholder Chapter Title</h3>
+            <h3 class="journey-card-title">2021 &mdash; First Server on a Displayless Laptop</h3>
             <div class="journey-card-meta">
               <span class="journey-card-location">Sighișoara &middot; High School</span>
-              <span class="journey-status">LOG 01/05</span>
+              <span class="journey-status">LOG 01/06</span>
             </div>
           </header>
           <div class="journey-card-body">
             <p>
-              <strong>Lorem ipsum dolor sit amet,</strong> consectetur adipiscing elit. Massa sociosqu sagittis leo ultrices egestas class bibendum adipiscing laoreet. Magnis diam sagittis nunc ornare class platea vivamus rutrum fusce, suscipit quisque adipiscing molestie aptent mauris placerat pulvinar congue et.
-            </p>
-            <p>
-              Hendrerit a dictum laoreet erat pharetra natoque condimentum volutpat tempus. Laoreet neque dictumst in ad sollicitudin vestibulum quisque dignissim penatibus, varius eget ultrices molestie nunc ultricies justo euismod donec malesuada massa rhoncus nullam id.
+              Back during the summer of 2021, I bought a desktop PC and converted my <strong>ASUS X540SA</strong> (from 2016; had no display anymore, only the case) into my first server. My fascination with owning my own data, graphing, and statistics came from binge-watching various IT-related videos on YouTube. My server journey began with OpenMediaVault for easy SMB shares, then I went on to <strong>CasaOS</strong> because of its application store based on Docker. Then it was a brief stint with Windows Server 2019 that included Active Directory and eventually back to CasaOS. We got ourselves a TP-Link AX10, put the ISP 300 Mbps router in bridge mode, and installed Pi-hole, Nginx Proxy Manager, DuckDNS, and Plex (temporarily).
             </p>
             <div class="journey-moments">
-              <h4 class="journey-moments-title">Key Moments</h4>
+              <h4 class="journey-moments-title">Where It All Began</h4>
               <ul class="journey-moments-list">
-                <li><strong>Placeholder milestone:</strong> Lorem ipsum dolor sit amet, consectetur adipiscing elit dictum vitae semper.</li>
-                <li><strong>Placeholder milestone:</strong> Nascetur cubilia tincidunt mi sodales erat himenaeos aenean eu montes nisi.</li>
-                <li><strong>Placeholder milestone:</strong> Varius eget ultrices molestie nunc ultricies justo euismod donec malesuada.</li>
+                <li>At first, CasaOS helped me understand how to deal with containers easily enough, but as soon as networking/DNS issues occurred, hiding Docker behind an application store felt overly constrained.</li>
+                <li>I had VirtualBox on my PC, but I still ran tests on my laptop directly and frequently messed up my live configuration.</li>
               </ul>
             </div>
           </div>
           <footer class="journey-card-foot" aria-label="Topics">
-            <span class="journey-topic">Hardware</span>
-            <span class="journey-topic">Linux</span>
-            <span class="journey-topic">PC Building</span>
+            <span class="journey-topic">ASUS X540SA</span>
+            <span class="journey-topic">CasaOS</span>
             <span class="journey-topic">Networking</span>
+          </footer>
+        </article>
+
+        <article class="journey-entry entry-2022">
+          <header class="journey-card-head">
+            <h3 class="journey-card-title">2022 &mdash; Breaking Volumes and Learning the CLI</h3>
+            <div class="journey-card-meta">
+              <span class="journey-card-location">Sighișoara &middot; High School</span>
+              <span class="journey-status">LOG 02/06</span>
+            </div>
+          </header>
+          <div class="journey-card-body">
+            <p>
+              The year 2022 was not the best year for me regarding Docker volumes. It was the same old stupid hardware &ndash; laptop without a display, and I downloaded services from YouTube all the time, including Sonarr and Radarr. One incorrect volume edit broke their <strong>SQLite</strong> databases and, unfortunately, there were almost no backups at that point. It took me about two or three weeks to even find out about the built-in backup function of these services.
+            </p>
+            <p>
+              This situation discouraged me from using SQLite forever. At the same time, I decided to install <strong>Linux OS</strong> on my desktop computer and used the command-line interface until I got the hang of basic shell commands.
+            </p>
+            <div class="journey-moments">
+              <h4 class="journey-moments-title">Early Experiments</h4>
+              <ul class="journey-moments-list">
+                <li>Installed Cloudflare Tunnels alongside Nginx Proxy Manager on LAN. Managing IP addresses in both cases became confusing rather quickly.</li>
+                <li>Installed Grafana, Prometheus, and Uptime Kuma so I finally had my own graphs and uptime statistics.</li>
+                <li>Continued testing directly on the live laptop instead of VirtualBox, which led to problems from missed backups and hasty changes.</li>
+              </ul>
+            </div>
+          </div>
+          <footer class="journey-card-foot" aria-label="Topics">
+            <span class="journey-topic">Linux CLI</span>
+            <span class="journey-topic">Cloudflared</span>
+            <span class="journey-topic">SQLite</span>
+            <span class="journey-topic">Prometheus</span>
           </footer>
         </article>
 
         <article class="journey-entry entry-2023">
           <header class="journey-card-head">
-            <h3 class="journey-card-title">2023 &mdash; Placeholder Chapter Title</h3>
+            <h3 class="journey-card-title">2023 &mdash; The Fujitsu Tower and the Proxmox Era</h3>
             <div class="journey-card-meta">
               <span class="journey-card-location">Sighișoara &middot; High School</span>
-              <span class="journey-status">LOG 02/05</span>
+              <span class="journey-status">LOG 03/06</span>
             </div>
           </header>
           <div class="journey-card-body">
             <p>
-              <strong>Nascetur cubilia tincidunt mi</strong> sodales erat himenaeos aenean eu montes nisi eros elit eu. Fermentum iaculis sed posuere metus dictum dapibus blandit ligula aptent penatibus donec eleifend ante, mauris placerat pulvinar congue.
+              January 2023 saw me move past relying on just one laptop and purchase a <strong>Fujitsu ESPRIMO P710</strong> with i5-3470 and 8 GB RAM; I added another RAM stick from my own collection at home. Putting <strong>Proxmox VE</strong> on this PC was what finally allowed me to test out some real VMs. Docker was installed in the Debian VM, controlled by Portainer, while Pi-hole handled DNS.
             </p>
             <p>
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Massa sociosqu sagittis leo ultrices egestas class bibendum adipiscing laoreet. Magnis diam sagittis nunc ornare class platea vivamus rutrum fusce, hendrerit a dictum laoreet erat pharetra natoque.
+              That summer I bought two 4TB enterprise HDDs and put TrueNAS inside a Proxmox VM. Without using IOMMU passthrough, I simply mounted the raw drives directly into the VM using commands. I also tried Windows Active Directory in a VM, but soon stopped using it, as well as running OpenLDAP for some time. I followed YouTube tutorials about Proxmox until a bad configuration messed up everything, and I still kept wanting to add more to this server.
             </p>
-            <div class="journey-moments">
-              <h4 class="journey-moments-title">Key Moments</h4>
-              <ul class="journey-moments-list">
-                <li><strong>Placeholder milestone:</strong> Fermentum iaculis sed posuere metus dictum dapibus blandit ligula aptent.</li>
-                <li><strong>Placeholder milestone:</strong> Massa sociosqu sagittis leo ultrices egestas class bibendum adipiscing laoreet.</li>
-                <li><strong>Placeholder milestone:</strong> Suscipit quisque adipiscing molestie aptent mauris placerat pulvinar congue et.</li>
-              </ul>
-            </div>
+            <p>
+              Having the server PC P710 running all server tasks, the old ASUS X540SA became a Home Assistant OS computer. I moved my 2019 IoT devices off Amazon Alexa and began to draw my home electrical schematics.
+            </p>
           </div>
           <footer class="journey-card-foot" aria-label="Topics">
-            <span class="journey-topic">Linux</span>
-            <span class="journey-topic">Virtualization</span>
-            <span class="journey-topic">Home Network</span>
-            <span class="journey-topic">Storage</span>
+            <span class="journey-topic">Proxmox VE</span>
+            <span class="journey-topic">TrueNAS</span>
+            <span class="journey-topic">Home Assistant</span>
           </footer>
         </article>
 

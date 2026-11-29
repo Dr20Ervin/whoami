@@ -3104,7 +3104,7 @@ input[type="radio"].sr-only {
 
 .journey-rail {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   width: 100%;
   max-width: 920px;
   margin-inline: auto;
@@ -3195,6 +3195,8 @@ input[type="radio"].sr-only {
 }
 
 /* Progressive active track segments */
+.journey-stage:has(#year-2022:checked, #year-2023:checked, #year-2024:checked, #year-2025:checked, #year-2026:checked) label[for="year-2021"]::after,
+.journey-stage:has(#year-2022:checked, #year-2023:checked, #year-2024:checked, #year-2025:checked, #year-2026:checked) label[for="year-2022"]::before,
 .journey-stage:has(#year-2023:checked, #year-2024:checked, #year-2025:checked, #year-2026:checked) label[for="year-2022"]::after,
 .journey-stage:has(#year-2023:checked, #year-2024:checked, #year-2025:checked, #year-2026:checked) label[for="year-2023"]::before,
 .journey-stage:has(#year-2024:checked, #year-2025:checked, #year-2026:checked) label[for="year-2023"]::after,
@@ -3207,6 +3209,7 @@ input[type="radio"].sr-only {
 }
 
 /* Completed nodes before active year */
+.journey-stage:has(#year-2022:checked, #year-2023:checked, #year-2024:checked, #year-2025:checked, #year-2026:checked) label[for="year-2021"] .journey-dot,
 .journey-stage:has(#year-2023:checked, #year-2024:checked, #year-2025:checked, #year-2026:checked) label[for="year-2022"] .journey-dot,
 .journey-stage:has(#year-2024:checked, #year-2025:checked, #year-2026:checked) label[for="year-2023"] .journey-dot,
 .journey-stage:has(#year-2025:checked, #year-2026:checked) label[for="year-2024"] .journey-dot,
@@ -3215,6 +3218,7 @@ input[type="radio"].sr-only {
   border-color: var(--primary);
 }
 
+.journey-stage:has(#year-2022:checked, #year-2023:checked, #year-2024:checked, #year-2025:checked, #year-2026:checked) label[for="year-2021"] .journey-year,
 .journey-stage:has(#year-2023:checked, #year-2024:checked, #year-2025:checked, #year-2026:checked) label[for="year-2022"] .journey-year,
 .journey-stage:has(#year-2024:checked, #year-2025:checked, #year-2026:checked) label[for="year-2023"] .journey-year,
 .journey-stage:has(#year-2025:checked, #year-2026:checked) label[for="year-2024"] .journey-year,
@@ -3223,6 +3227,7 @@ input[type="radio"].sr-only {
 }
 
 /* Active node */
+.journey-stage:has(#year-2021:checked) label[for="year-2021"] .journey-dot,
 .journey-stage:has(#year-2022:checked) label[for="year-2022"] .journey-dot,
 .journey-stage:has(#year-2023:checked) label[for="year-2023"] .journey-dot,
 .journey-stage:has(#year-2024:checked) label[for="year-2024"] .journey-dot,
@@ -3234,6 +3239,7 @@ input[type="radio"].sr-only {
   box-shadow: 0 0 0 5px rgba(34, 211, 166, 0.22);
 }
 
+.journey-stage:has(#year-2021:checked) label[for="year-2021"] .journey-year,
 .journey-stage:has(#year-2022:checked) label[for="year-2022"] .journey-year,
 .journey-stage:has(#year-2023:checked) label[for="year-2023"] .journey-year,
 .journey-stage:has(#year-2024:checked) label[for="year-2024"] .journey-year,
@@ -3243,12 +3249,13 @@ input[type="radio"].sr-only {
   font-weight: 700;
 }
 
-.journey-stage:has(#year-2022:checked) label[for="year-2022"] .journey-ref,
+.journey-stage:has(#year-2021:checked) label[for="year-2021"] .journey-ref,
 .journey-stage:has(#year-2026:checked) label[for="year-2026"] .journey-ref {
   color: var(--primary);
   border-color: var(--primary);
 }
 
+.journey-stage:has(#year-2021:focus-visible) label[for="year-2021"],
 .journey-stage:has(#year-2022:focus-visible) label[for="year-2022"],
 .journey-stage:has(#year-2023:focus-visible) label[for="year-2023"],
 .journey-stage:has(#year-2024:focus-visible) label[for="year-2024"],
@@ -3420,6 +3427,7 @@ input[type="radio"].sr-only {
   white-space: nowrap;
 }
 
+.journey-stage:has(#year-2021:checked) .entry-2021,
 .journey-stage:has(#year-2022:checked) .entry-2022,
 .journey-stage:has(#year-2023:checked) .entry-2023,
 .journey-stage:has(#year-2024:checked) .entry-2024,
