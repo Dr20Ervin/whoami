@@ -23,6 +23,7 @@
   <link rel="preload" href="fonts/ibm-plex-sans-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/jetbrains-mono-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
+  <!--UMAMI_TRACKER-->
 </head>
 <body class="surface-grain">
   <div class="reading-progress" aria-hidden="true"></div>
@@ -196,8 +197,8 @@
             <div class="topo-canvas-foot">
               <span class="topo-hint">Click a node to inspect specs; click again to return to overview.</span>
               <div class="term-actions">
-                <a href="https://github.com/Dr20Ervin/205hlab" target="_blank" rel="noopener noreferrer" class="btn-tactile">[ GitHub Repo &#8599; ]</a>
-                <a href="https://uptime.205hlab.com/status/public" target="_blank" rel="noopener noreferrer" class="btn-tactile">[ Live Status &#8599; ]</a>
+                <a href="https://github.com/Dr20Ervin/205hlab" target="_blank" rel="noopener noreferrer" class="btn-tactile" data-umami-event="outbound-project" data-umami-event-repo="205hlab">[ GitHub Repo &#8599; ]</a>
+                <a href="https://uptime.205hlab.com/status/public" target="_blank" rel="noopener noreferrer" class="btn-tactile" data-umami-event="outbound-social" data-umami-event-target="status">[ Live Status &#8599; ]</a>
               </div>
             </div>
           </div>
@@ -330,7 +331,7 @@
 
         <div class="selfhost-panel">
           <div class="selfhost-head">
-            <a href="https://uptime.205hlab.com/status/public" target="_blank" rel="noopener noreferrer" class="selfhost-status">
+            <a href="https://uptime.205hlab.com/status/public" target="_blank" rel="noopener noreferrer" class="selfhost-status" data-umami-event="outbound-social" data-umami-event-target="status">
               <span class="status-pip" aria-hidden="true"></span>
               <span>Online</span>
             </a>
@@ -741,12 +742,12 @@
               my own server using Traefik and Cloudflare. I&rsquo;ve designed it to keep everything minimal and inspectable.
             </p>
             <ul class="detail-list">
-              <li><strong>No client-side JavaScript:</strong> Semantic HTML5, CSS Grid and CSS <code>:has()</code> selectors, and subsetted WOFF2 fonts with no CDN calls at all.</li>
+              <li><strong>Zero application JavaScript:</strong> Semantic HTML5, CSS Grid and CSS <code>:has()</code> selectors, subsetted WOFF2 fonts, and cookieless self-hosted Umami analytics with no external CDN calls.</li>
               <li><strong>Secured Nginx container:</strong> Rootless Alpine base (<code>UID 101</code>), read-only mode (<code>--read-only</code>), <code>cap_drop: ALL</code>, <code>default-src 'none'</code> CSP, and a <code>/healthz</code> endpoint.</li>
               <li><strong>Continuous Integration / Continuous Delivery:</strong> Semver tagging and publishing via GitHub Actions, with automated Trivy, Gitleaks, and Qodana scanning.</li>
             </ul>
             <div class="term-actions">
-              <a href="https://github.com/Dr20Ervin/whoami" target="_blank" rel="noopener noreferrer" class="btn-tactile">[ GitHub Repo (All Rights Reserved) &#8599; ]</a>
+              <a href="https://github.com/Dr20Ervin/whoami" target="_blank" rel="noopener noreferrer" class="btn-tactile" data-umami-event="outbound-project" data-umami-event-repo="whoami">[ GitHub Repo (All Rights Reserved) &#8599; ]</a>
               <a href="about.html" class="btn-tactile">[ Engineering Principles ]</a>
             </div>
           </div>
@@ -758,8 +759,8 @@
                 <span class="cell-tag">ALL RIGHTS RESERVED</span>
               </div>
               <div class="mini-console-body">
-                <div class="mini-kv"><span>content-security-policy</span><strong>default-src 'none'</strong></div>
-                <div class="mini-kv"><span>client-javascript</span><strong>0 B</strong></div>
+                <div class="mini-kv"><span>content-security-policy</span><strong>default-src 'none' &middot; 205hlab only</strong></div>
+                <div class="mini-kv"><span>javascript</span><strong>0 B app &middot; self-hosted Umami</strong></div>
                 <div class="mini-kv"><span>container-user</span><strong>101:101 (non-root nginx)</strong></div>
                 <div class="mini-kv"><span>filesystem-mode</span><strong>--read-only &middot; cap-drop=ALL</strong></div>
                 <div class="mini-kv"><span>vulnerability-gate</span><strong>Trivy &middot; Gitleaks &middot; Qodana</strong></div>
@@ -787,8 +788,8 @@
               <li><strong>Bonus gameplay and tools:</strong> 3-tier adaptive AI, 1-on-1 game lobby, windowed/resolution/FPS/color theme settings, and a real-time debug console with the <code>F7</code> key.</li>
             </ul>
             <div class="term-actions">
-              <a href="https://github.com/Dr20Ervin/Pong-Reloaded" target="_blank" rel="noopener noreferrer" class="btn-tactile">[ GitHub Repo &#8599; ]</a>
-              <a href="https://github.com/Dr20Ervin/Pong-Reloaded/releases" target="_blank" rel="noopener noreferrer" class="btn-tactile">[ Releases &#8599; ]</a>
+              <a href="https://github.com/Dr20Ervin/Pong-Reloaded" target="_blank" rel="noopener noreferrer" class="btn-tactile" data-umami-event="outbound-project" data-umami-event-repo="pong-reloaded">[ GitHub Repo &#8599; ]</a>
+              <a href="https://github.com/Dr20Ervin/Pong-Reloaded/releases" target="_blank" rel="noopener noreferrer" class="btn-tactile" data-umami-event="outbound-project" data-umami-event-repo="pong-reloaded-releases">[ Releases &#8599; ]</a>
             </div>
           </div>
 
@@ -903,7 +904,7 @@
 
           <div class="uml-controls">
             <span>Controls: <code>W/S</code> P1 &middot; <code>Up/Down</code> P2 &middot; <code>Space</code> Serve &middot; <code>P</code> Pause &middot; <code>F7</code> Dev Console</span>
-            <a href="https://github.com/Dr20Ervin/Pong-Reloaded/blob/master/UML.svg" target="_blank" rel="noopener noreferrer" class="term-link">[ Open Full draw.io UML.svg &#8599; ]</a>
+            <a href="https://github.com/Dr20Ervin/Pong-Reloaded/blob/master/UML.svg" target="_blank" rel="noopener noreferrer" class="term-link" data-umami-event="outbound-project" data-umami-event-repo="pong-reloaded-uml">[ Open Full draw.io UML.svg &#8599; ]</a>
           </div>
         </div>
       </div>
@@ -1182,10 +1183,10 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p class="footer-copy">&copy; 2026 Vajda Ervin-Olivér. All Rights Reserved.</p>
+      <p class="footer-copy">&copy; 2026 Vajda Ervin-Olivér. All Rights Reserved. &middot; Cookieless self-hosted analytics.</p>
       <div class="footer-links">
-        <a href="https://github.com/Dr20Ervin" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://www.linkedin.com/in/ervin-vajda-970436152" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://github.com/Dr20Ervin" target="_blank" rel="noopener noreferrer" data-umami-event="outbound-footer" data-umami-event-target="github">GitHub</a>
+        <a href="https://www.linkedin.com/in/ervin-vajda-970436152" target="_blank" rel="noopener noreferrer" data-umami-event="outbound-footer" data-umami-event-target="linkedin">LinkedIn</a>
         <a href="/healthz">/healthz</a>
       </div>
     </div>

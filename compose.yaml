@@ -14,6 +14,10 @@ services:
       - ALL
     security_opt:
       - no-new-privileges:true
+    environment:
+      - UMAMI_WEBSITE_ID=${UMAMI_WEBSITE_ID:-}
+      - UMAMI_DOMAINS=${UMAMI_DOMAINS:-me.205hlab.com}
+      - UMAMI_SCRIPT_SRC=${UMAMI_SCRIPT_SRC:-https://analytics.205hlab.com/pulse.js}
     tmpfs:
       - /tmp:rw,noexec,nosuid,nodev,size=16m,uid=101,gid=101,mode=0700
     ports:

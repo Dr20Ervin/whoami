@@ -37,7 +37,7 @@
 
 The frontend ships with **0 B of application JavaScript** and zero external CDN requests. Interactive components (including the six-year engineering timeline, the 10-track Git-style stack evolution schematic, the interactive topology workbench, and the capability filter grid) run purely on semantic HTML5 and CSS `:has()`. Typography uses self-hosted, subsetted `.woff2` files (`IBM Plex Sans` and `JetBrains Mono`) under [`site/fonts/`](site/fonts/) with calibrated fallback metrics to prevent layout shift.
 
-For visitor metrics (`v0.9.0`), privacy-first cookieless **Umami** analytics is planned via a **first-party proxied JS tracker**, keeping analytics strictly same-origin with no third-party domains or cookies.
+For visitor telemetry, cookieless **Umami** analytics runs via the self-hosted `205hlab` stealth collector (`https://analytics.205hlab.com/pulse.js` and `/api/collect`), with `UMAMI_WEBSITE_ID` injected at container startup and `data-umami-event` attributes tracking key outbound links without cookies or third-party trackers.
 
 ### Pages
 
@@ -61,10 +61,10 @@ flowchart LR
 
 | Layer | Implementation |
 | :--- | :--- |
-| **Multi-Stage Build (`Dockerfile`)** | `alpine:3.21` asset stage injects an 8-char SHA-256 hash (`styles.css?v=<sha8>`) into all HTML pages and pre-compresses text/SVG/XML files with `gzip -9` for `gzip_static on`. Final runtime image is `nginx/nginx-unprivileged:stable-alpine-slim` with `apk upgrade --no-cache`, `0444`/`0555` static permissions, and `USER 101:101`. |
+| **Multi-Stage Build (`Dockerfile`)** | `alpine:3.21` asset stage injects an 8-char SHA-256 hash (`styles.css?v=<sha8>`) into all HTML pages and pre-compresses CSS, SVG, XML, and TXT assets with `gzip -9` for `gzip_static on`. Final runtime image is `nginx/nginx-unprivileged:stable-alpine-slim` with `apk upgrade --no-cache`, `0444`/`0555` static permissions, `USER 101:101`, and `nginx/docker-entrypoint.sh` injecting optional `UMAMI_WEBSITE_ID` via `sub_filter`. |
 | **Container Runtime (`compose.yaml`)** | `read_only: true`, `cap_drop: [ALL]`, `no-new-privileges:true`, single `/tmp` `tmpfs` (`noexec,nosuid,nodev,size=16m,uid=101,gid=101,mode=0700`), resource limits (`0.50` CPU, `64M` RAM, `64` PIDs), `SIGQUIT` graceful shutdown, and `/healthz` healthcheck. |
 | **Nginx Hardening (`nginx/nginx.conf`, `nginx/default.conf`)** | `server_tokens off`, `autoindex off`, `default_server` Host catch-all returning `444`, method restriction (`GET`/`HEAD` only, custom `405` with `Allow: GET, HEAD`), strict body/header/timeout caps (`client_max_body_size 1k`, `max_ranges 1`), JSON access logs to `stdout`, `/index.html` 301 redirect to `/`, hidden dotfiles blocked (`404`) except `/.well-known/` (`security.txt`), and public `/healthz` (`no-store`). |
-| **Security Headers (`nginx/snippets/security-headers.conf`)** | Included at both server and location levels to avoid NGINX `add_header` inheritance drops. Current CSP enforces `default-src 'none'; script-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'` (to be scoped with `script-src 'self'; connect-src 'self'` when the first-party Umami proxy is added in `v0.9.0`), alongside `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`, `COOP`, `CORP`, and `X-Permitted-Cross-Domain-Policies: none`. HSTS is owned by Traefik. |
+| **Security Headers (`nginx/snippets/security-headers.conf`)** | Included at both server and location levels to avoid NGINX `add_header` inheritance drops. Enforces `default-src 'none'; script-src https://analytics.205hlab.com; connect-src https://analytics.205hlab.com; style-src 'self'; img-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'`, alongside `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`, `COOP`, `CORP`, and `X-Permitted-Cross-Domain-Policies: none`. HSTS is owned by Traefik. |
 | **Caching Strategy** | `public, max-age=0, must-revalidate` for HTML (`bfcache` + ETag `304`), `public, max-age=31536000, immutable` for `.woff2` fonts and `?v=<sha8>` hashed CSS, `public, max-age=86400, stale-while-revalidate=604800` for images/icons, and `no-store` with `X-Robots-Tag: noindex, nofollow` on `/healthz`, `404`, and `405`. |
 
 ## Repository Layout
@@ -80,6 +80,7 @@ whoami/
 │   ├── snippets/
 │   │   └── security-headers.conf       # Shared CSP and HTTP security headers
 │   ├── default.conf                    # Host validation, caching maps, routing, error handlers
+│   ├── docker-entrypoint.sh            # Runtime UMAMI_WEBSITE_ID validation and sub_filter config
 │   └── nginx.conf                      # Worker tuning, /tmp PID/temp paths, JSON stdout logs
 ├── scripts/
 │   ├── sync_205hlab_docs.py            # Syncs ADRs and runbooks into projects.html and journey.html
@@ -111,7 +112,7 @@ whoami/
 
 ## Local Build and Verification
 
-Build and start the hardened container bound to `127.0.0.1:8080`:
+Build and start the hardened container bound to `127.0.0.1:8080` (`UMAMI_WEBSITE_ID` is optional and empty by default):
 
 ```bash
 docker compose up --build -d

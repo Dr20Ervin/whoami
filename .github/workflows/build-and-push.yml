@@ -94,13 +94,21 @@ jobs:
             --tmpfs /tmp:rw,noexec,nosuid,nodev,size=16m,uid=101,gid=101,mode=0700 \
             "$TEST_TAG" nginx -t
 
+          if docker run --rm --read-only \
+            -e UMAMI_WEBSITE_ID=not-a-uuid \
+            --tmpfs /tmp:rw,noexec,nosuid,nodev,size=16m,uid=101,gid=101,mode=0700 \
+            "$TEST_TAG" nginx -t; then
+            echo "Invalid UMAMI_WEBSITE_ID was unexpectedly accepted"
+            exit 1
+          fi
+
           docker run -d --name smoke \
             --read-only --cap-drop=ALL --security-opt no-new-privileges:true \
             --pids-limit 64 --user 101:101 \
             --tmpfs /tmp:rw,noexec,nosuid,nodev,size=16m,uid=101,gid=101,mode=0700 \
             -p 127.0.0.1:18080:8080 \
             "$TEST_TAG"
-          trap 'docker logs smoke; docker rm -f smoke' EXIT
+          trap 'docker logs smoke 2>/dev/null || true; docker rm -f smoke smoke-umami 2>/dev/null || true' EXIT
           sleep 2
 
           HEALTH_HDRS=$(curl -sSI http://127.0.0.1:18080/healthz | tr -d '\r')
@@ -112,19 +120,28 @@ jobs:
             exit 1
           fi
 
-          HDRS=$(curl -sSI -H 'Host: me.205hlab.com' -H 'Accept-Encoding: gzip' http://127.0.0.1:18080/ | tr -d '\r')
+          HDRS=$(curl -sS -D - -o /dev/null -H 'Host: me.205hlab.com' -H 'Accept-Encoding: gzip' http://127.0.0.1:18080/ | tr -d '\r')
           echo "$HDRS" | head -n1 | grep -q '200'
           echo "$HDRS" | grep -qi '^content-encoding: gzip'
           echo "$HDRS" | grep -qi '^cache-control: public, max-age=0, must-revalidate'
           echo "$HDRS" | grep -qi "^content-security-policy:.*default-src 'none'"
+          echo "$HDRS" | grep -qi "^content-security-policy:.*script-src https://analytics\.205hlab\.com"
+          echo "$HDRS" | grep -qi "^content-security-policy:.*connect-src https://analytics\.205hlab\.com"
           if echo "$HDRS" | grep -qi '^content-security-policy:.*data:'; then
             echo "Unexpected data: in CSP"
             exit 1
           fi
 
-          CSS_PATH=$(curl -sS -H 'Host: me.205hlab.com' http://127.0.0.1:18080/ | grep -oE 'styles\.css\?v=[a-f0-9]{8}' | head -n1)
+          INDEX_BODY=$(curl -sS -H 'Host: me.205hlab.com' http://127.0.0.1:18080/)
+          if printf '%s' "$INDEX_BODY" | grep -qE 'UMAMI_TRACKER|data-website-id'; then
+            echo "Unexpected Umami script or placeholder when UMAMI_WEBSITE_ID is unset"
+            exit 1
+          fi
+
+          CSS_PATH=$(printf '%s' "$INDEX_BODY" | grep -oE 'styles\.css\?v=[a-f0-9]{8}' | head -n1)
           test -n "$CSS_PATH"
-          CSS_HDRS=$(curl -sSI -H 'Host: me.205hlab.com' "http://127.0.0.1:18080/$CSS_PATH" | tr -d '\r')
+          CSS_HDRS=$(curl -sS -D - -o /dev/null -H 'Host: me.205hlab.com' -H 'Accept-Encoding: gzip' "http://127.0.0.1:18080/$CSS_PATH" | tr -d '\r')
+          echo "$CSS_HDRS" | grep -qi '^content-encoding: gzip'
           echo "$CSS_HDRS" | grep -qi '^cache-control: public, max-age=31536000, immutable'
 
           IDX_REDIR=$(curl -sSI -H 'Host: me.205hlab.com' http://127.0.0.1:18080/index.html | tr -d '\r')
@@ -139,6 +156,21 @@ jobs:
 
           test "$(curl -s -o /dev/null -w '%{http_code}' -H 'Host: me.205hlab.com' http://127.0.0.1:18080/.well-known/security.txt)" = "200"
           test "$(curl -s -o /dev/null -w '%{http_code}' -H 'Host: me.205hlab.com' http://127.0.0.1:18080/.env)" = "404"
+
+          docker run -d --name smoke-umami \
+            --read-only --cap-drop=ALL --security-opt no-new-privileges:true \
+            --pids-limit 64 --user 101:101 \
+            -e UMAMI_WEBSITE_ID=11111111-2222-3333-4444-555555555555 \
+            --tmpfs /tmp:rw,noexec,nosuid,nodev,size=16m,uid=101,gid=101,mode=0700 \
+            -p 127.0.0.1:18081:8080 \
+            "$TEST_TAG"
+          sleep 2
+
+          curl -sf -H 'Host: me.205hlab.com' http://127.0.0.1:18081/ | grep -qF '<script defer src="https://analytics.205hlab.com/pulse.js" data-website-id="11111111-2222-3333-4444-555555555555" data-domains="me.205hlab.com" data-do-not-track="true"></script>'
+          if curl -sS -H 'Host: me.205hlab.com' http://127.0.0.1:18081/nonexistent | grep -q 'data-website-id'; then
+            echo "Unexpected Umami tracker on 404.html"
+            exit 1
+          fi
 
       - name: Log in to GitHub Container Registry
         if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/dev' || startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_call')
