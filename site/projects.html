@@ -7,11 +7,18 @@
   <title>Projects | Vajda Ervin-Olivér</title>
   <meta name="description" content="Engineering projects by Vajda Ervin-Olivér: the 205hlab two-host homelab infrastructure (MIT), whoami static portfolio container (All Rights Reserved), and Pong Reloaded in C++20 (MIT).">
   <link rel="canonical" href="https://me.205hlab.com/projects.html">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
   <meta property="og:title" content="Projects | Vajda Ervin-Olivér">
   <meta property="og:description" content="Explore the 205hlab interactive topology workbench, side quests, Architecture Decision Records (ADRs), and operational runbooks.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://me.205hlab.com/projects.html">
   <meta property="og:site_name" content="whoami">
+  <meta property="og:image" content="https://me.205hlab.com/assets/images/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="whoami — Vajda Ervin-Olivér, SysAdmin and Infrastructure Engineer">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="fonts/ibm-plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/ibm-plex-sans-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/jetbrains-mono-400.woff2" as="font" type="font/woff2" crossorigin>
@@ -74,7 +81,7 @@
         <input type="radio" name="bp-mode" id="mode-wan" class="sr-only">
         <input type="radio" name="bp-mode" id="mode-failover" class="sr-only">
 
-        <input type="radio" name="bp-node" id="node-overview" class="sr-only" checked>
+        <input type="radio" name="bp-node" id="node-overview" class="sr-only" aria-label="Lab overview" checked>
         <input type="radio" name="bp-node" id="node-edge" class="sr-only">
         <input type="radio" name="bp-node" id="node-router" class="sr-only">
         <input type="radio" name="bp-node" id="node-p710" class="sr-only">
@@ -914,8 +921,8 @@
             <span class="cell-tag" data-sync="adr-count">7 ACCEPTED</span>
           </div>
           <div class="doc-pager" data-sync="adr-body">
-            <input type="radio" name="adr-page" id="adr-page-1" class="sr-only" data-page-radio="1" checked>
-            <input type="radio" name="adr-page" id="adr-page-2" class="sr-only" data-page-radio="2">
+            <input type="radio" name="adr-page" id="adr-page-1" class="sr-only" data-page-radio="1" aria-label="ADR page 1" checked>
+            <input type="radio" name="adr-page" id="adr-page-2" class="sr-only" data-page-radio="2" aria-label="ADR page 2">
             <ul class="doc-list doc-page" data-page="1">
               <li>
                 <a href="https://github.com/Dr20Ervin/205hlab/blob/main/docs/adr/ADR-001-centralized-postgresql-18.md" target="_blank" rel="noopener noreferrer" class="doc-item">
@@ -969,7 +976,7 @@
                 </a>
               </li>
             </ul>
-            <nav class="doc-pager-bar" data-page="1" aria-label="Architecture Decision Records pagination">
+            <nav class="doc-pager-bar" data-page="1" aria-label="Architecture Decision Records pagination, page 1">
               <span class="doc-pager-nav">
                 <span class="pager-btn pager-btn-disabled" aria-disabled="true">&lt;</span>
                 <span class="pager-status">1 / 2</span>
@@ -977,7 +984,7 @@
               </span>
               <button type="button" popovertarget="adr-all-popover" class="pager-btn">[ All ]</button>
             </nav>
-            <nav class="doc-pager-bar" data-page="2" aria-label="Architecture Decision Records pagination">
+            <nav class="doc-pager-bar" data-page="2" aria-label="Architecture Decision Records pagination, page 2">
               <span class="doc-pager-nav">
                 <label for="adr-page-1" class="pager-btn" aria-label="Previous page">&lt;</label>
                 <span class="pager-status">2 / 2</span>

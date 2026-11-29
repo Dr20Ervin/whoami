@@ -192,7 +192,7 @@ def _render_paginated_body(
     for page_num in range(1, total_pages + 1):
         checked_attr = " checked" if page_num == 1 else ""
         parts.append(
-            f'            <input type="radio" name="{prefix}-page" id="{prefix}-page-{page_num}" class="sr-only" data-page-radio="{page_num}"{checked_attr}>'
+            f'            <input type="radio" name="{prefix}-page" id="{prefix}-page-{page_num}" class="sr-only" data-page-radio="{page_num}" aria-label="{prefix.upper()} page {page_num}"{checked_attr}>'
         )
 
     for page_num, page_entries in enumerate(pages, start=1):
@@ -218,7 +218,7 @@ def _render_paginated_body(
         )
         parts.extend(
             [
-                f'            <nav class="doc-pager-bar" data-page="{page_num}" aria-label="{escaped_label}">',
+                f'            <nav class="doc-pager-bar" data-page="{page_num}" aria-label="{escaped_label}, page {page_num}">',
                 '              <span class="doc-pager-nav">',
                 prev_ctrl,
                 f'                <span class="pager-status">{page_num} / {total_pages}</span>',
