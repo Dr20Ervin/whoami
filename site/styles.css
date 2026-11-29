@@ -248,6 +248,7 @@ th {
 }
 
 .header-inner {
+  position: relative;
   height: 100%;
   display: flex;
   align-items: center;
@@ -328,6 +329,26 @@ th {
   bottom: 0;
   height: 2px;
   background-color: var(--primary);
+}
+
+.nav-toggle,
+.nav-toggle-btn,
+.nav-backdrop {
+  display: none;
+}
+
+.nav-icon {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.nav-icon-close {
+  display: none;
 }
 
 .split-hero {
@@ -895,7 +916,8 @@ a.sr-only:focus-visible {
   border-radius: var(--radius);
 }
 
-input[type="radio"].sr-only {
+input[type="radio"].sr-only,
+input[type="checkbox"].sr-only {
   top: 0;
   left: 0;
   scroll-margin-top: calc(var(--header-height) + 1rem);
@@ -1441,6 +1463,12 @@ input[type="radio"].sr-only {
     background-color: var(--surface);
   }
 
+  .nav-toggle-btn:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+    background-color: var(--surface-elevated);
+  }
+
   .term-link:hover,
   .edu-inline-link:hover {
     background-color: var(--surface-elevated);
@@ -1572,7 +1600,10 @@ input[type="radio"].sr-only {
   .edu-cell,
   .edu-popup,
   .pillar-cell,
-  .pillar-cell::before {
+  .pillar-cell::before,
+  .nav-toggle-btn,
+  .site-nav,
+  .nav-backdrop {
     transition: none;
   }
 
@@ -1671,37 +1702,128 @@ input[type="radio"].sr-only {
 
 }
 
-@media (max-width: 600px) {
-  .container {
-    padding-inline: var(--space-4);
+@media (max-width: 720px) {
+  .nav-toggle {
+    display: block;
   }
 
-  .site-header {
-    height: auto;
+  .nav-toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--foreground);
+    cursor: pointer;
+    user-select: none;
   }
 
-  .header-inner {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0;
-    padding-inline: 0;
+  .nav-toggle:focus-visible + .nav-toggle-btn {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
   }
 
-  .header-inner > .brand {
-    padding-inline: var(--space-4);
+  .nav-toggle:checked + .nav-toggle-btn {
+    border-color: var(--primary);
+    color: var(--primary);
+    background-color: var(--surface-elevated);
+  }
+
+  .nav-toggle:checked + .nav-toggle-btn .nav-icon-menu {
+    display: none;
+  }
+
+  .nav-toggle:checked + .nav-toggle-btn .nav-icon-close {
+    display: block;
+  }
+
+  .site-nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 2;
+    background-color: var(--background);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-6px);
+    transition: opacity 160ms var(--ease-out-snappy),
+      transform 160ms var(--ease-out-snappy),
+      visibility 0s linear 160ms;
+  }
+
+  .nav-toggle:checked ~ .site-nav {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+    transition: opacity 160ms var(--ease-out-snappy),
+      transform 160ms var(--ease-out-snappy),
+      visibility 0s linear 0s;
   }
 
   .nav-links {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    border-top: 1px solid var(--border);
+    flex-direction: column;
+    align-items: stretch;
     border-left: none;
     border-right: none;
   }
 
   .nav-links a {
-    height: 44px;
-    justify-content: center;
+    display: flex;
+    width: 100%;
+    height: auto;
+    min-height: 48px;
+    padding: 0.85rem var(--space-6);
+    justify-content: flex-start;
+    gap: 0.75rem;
+    font-size: var(--text-sm);
+  }
+
+  .nav-links a:active {
+    background-color: var(--surface-elevated);
+  }
+
+  .nav-links a[aria-current="page"]::after {
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: auto;
+    width: 2px;
+    height: auto;
+  }
+
+  .nav-backdrop {
+    position: fixed;
+    top: var(--header-height);
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 1;
+    background-color: rgba(11, 13, 14, 0.65);
+    backdrop-filter: blur(2px);
+    cursor: default;
+  }
+
+  .nav-toggle:checked ~ .nav-backdrop {
+    display: block;
+  }
+}
+
+@media (max-width: 600px) {
+  .container {
+    padding-inline: var(--space-4);
+  }
+
+  .nav-links a {
+    padding-inline: var(--space-4);
   }
 
   .hairline-grid-2,

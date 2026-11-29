@@ -32,7 +32,17 @@
 <header class="site-header">
   <div class="container header-inner">
     <a href="index.html" class="brand"><span class="prompt">$</span> whoami</a>
-    <nav aria-label="Primary">
+    <input type="checkbox" id="nav-toggle" class="nav-toggle sr-only">
+    <label for="nav-toggle" class="nav-toggle-btn btn-tactile">
+      <span class="sr-only">Toggle navigation menu</span>
+      <svg class="nav-icon nav-icon-menu" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 7h16M4 12h16M4 17h16"></path>
+      </svg>
+      <svg class="nav-icon nav-icon-close" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M6 6l12 12M18 6L6 18"></path>
+      </svg>
+    </label>
+    <nav aria-label="Primary" class="site-nav">
       <ul class="nav-links">
         <li><a href="index.html" aria-current="page"><span class="nav-index">01</span> Home</a></li>
         <li><a href="about.html"><span class="nav-index">02</span> About Me</a></li>
@@ -40,6 +50,7 @@
         <li><a href="journey.html"><span class="nav-index">04</span> My Journey</a></li>
       </ul>
     </nav>
+    <label for="nav-toggle" class="nav-backdrop" aria-hidden="true"></label>
   </div>
 </header>
 
