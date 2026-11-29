@@ -310,6 +310,34 @@ def sync_projects_html(
     return changed
 
 
+def sync_journey_html(
+    target_path: pathlib.Path,
+    adrs: list[DocEntry],
+    runbooks: list[DocEntry],
+    check_only: bool = False,
+) -> bool:
+    original = target_path.read_text(encoding="utf-8")
+    updated = original
+
+    updated = _replace_once(
+        updated,
+        r'(<span data-sync="adr-number">)[^<]*(</span>)',
+        rf"\g<1>{len(adrs)}\g<2>",
+        "adr-number",
+    )
+    updated = _replace_once(
+        updated,
+        r'(<span data-sync="runbook-number">)[^<]*(</span>)',
+        rf"\g<1>{len(runbooks)}\g<2>",
+        "runbook-number",
+    )
+
+    changed = updated != original
+    if changed and not check_only:
+        target_path.write_text(updated, encoding="utf-8")
+    return changed
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -325,9 +353,15 @@ def main() -> int:
         help="Target HTML file to update (default: site/projects.html)",
     )
     parser.add_argument(
+        "--journey-target",
+        type=pathlib.Path,
+        default=pathlib.Path("site/journey.html"),
+        help="Target journey HTML file to update (default: site/journey.html)",
+    )
+    parser.add_argument(
         "--check",
         action="store_true",
-        help="Exit non-zero if site/projects.html would change without writing",
+        help="Exit non-zero if site/projects.html or site/journey.html would change without writing",
     )
     args = parser.parse_args()
 
@@ -336,17 +370,28 @@ def main() -> int:
 
     adrs = parse_adrs(adr_md)
     runbooks = parse_runbooks(runbook_md)
-    changed = sync_projects_html(args.target, adrs, runbooks, check_only=args.check)
+    projects_changed = sync_projects_html(args.target, adrs, runbooks, check_only=args.check)
+    journey_changed = (
+        sync_journey_html(args.journey_target, adrs, runbooks, check_only=args.check)
+        if args.journey_target.exists()
+        else False
+    )
+    changed = projects_changed or journey_changed
+    targets_label = (
+        f"{args.target} & {args.journey_target}"
+        if args.journey_target.exists()
+        else str(args.target)
+    )
 
     if args.check and changed:
         print(
-            f"DRIFT: {args.target} is out of sync with 205hlab ({len(adrs)} ADRs, {len(runbooks)} runbooks)",
+            f"DRIFT: {targets_label} is out of sync with 205hlab ({len(adrs)} ADRs, {len(runbooks)} runbooks)",
             file=sys.stderr,
         )
         return 1
 
     status = "Updated" if changed else "Already up to date"
-    print(f"{status}: {args.target} ({len(adrs)} ADRs, {len(runbooks)} runbooks)")
+    print(f"{status}: {targets_label} ({len(adrs)} ADRs, {len(runbooks)} runbooks)")
     return 0
 
 

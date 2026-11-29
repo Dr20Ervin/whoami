@@ -367,6 +367,25 @@ def sync_projects_html(
     return changed
 
 
+def sync_journey_html(
+    target_path: pathlib.Path,
+    compose_count: int,
+    check_only: bool = False,
+) -> bool:
+    original = target_path.read_text(encoding="utf-8")
+    updated = _replace_once(
+        original,
+        r'(<span data-sync="compose-count">)[^<]*(</span>)',
+        rf"\g<1>{compose_count}\g<2>",
+        "compose-count",
+    )
+
+    changed = updated != original
+    if changed and not check_only:
+        target_path.write_text(updated, encoding="utf-8")
+    return changed
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -380,6 +399,12 @@ def main() -> int:
         type=pathlib.Path,
         default=pathlib.Path("site/projects.html"),
         help="Target HTML file to update (default: site/projects.html)",
+    )
+    parser.add_argument(
+        "--journey-target",
+        type=pathlib.Path,
+        default=pathlib.Path("site/journey.html"),
+        help="Target journey HTML file to update (default: site/journey.html)",
     )
     parser.add_argument(
         "--icons-dir",
@@ -441,7 +466,12 @@ def main() -> int:
     html_changed = sync_projects_html(
         args.target, len(compose_paths), container_count, icons, check_only=args.check
     )
-    changed = icons_changed or html_changed
+    journey_changed = (
+        sync_journey_html(args.journey_target, len(compose_paths), check_only=args.check)
+        if args.journey_target.exists()
+        else False
+    )
+    changed = icons_changed or html_changed or journey_changed
 
     if args.check and changed:
         print(

@@ -187,71 +187,71 @@
 
         <article class="journey-entry entry-2024">
           <header class="journey-card-head">
-            <h3 class="journey-card-title">2024 &mdash; Placeholder Chapter Title</h3>
+            <h3 class="journey-card-title">2024 &mdash; Plain Compose Files, Bare-Metal TrueNAS, and Soldered Sensors</h3>
             <div class="journey-card-meta">
               <span class="journey-card-location">Sighișoara &middot; High School</span>
-              <span class="journey-status">LOG 03/05</span>
+              <span class="journey-status">LOG 04/06</span>
             </div>
           </header>
           <div class="journey-card-body">
             <p>
-              <strong>Velit tempor ullamcorper nam</strong> elementum dolor volutpat vel velit venenatis cras metus a cras. A rhoncus nullam suspendisse blandit risus duis senectus suspendisse nascetur diam mi accumsan ac.
+              I was still living in a village near Sighișoara with my parents, and 2024 brought me closer to the hardware side of things. I upgraded the P710 to 32 GB of RAM, bought a TP-Link Gigabit switch because I ran out of ports on the router, and salvaged an old <strong>HP computer</strong> so TrueNAS could run on bare metal instead of inside Proxmox.
             </p>
             <p>
-              Vivamus vestibulum dolor tortor euismod orci mattis vel sollicitudin placerat neque elementum duis. Lorem ipsum dolor sit amet, consectetur adipiscing elit, massa sociosqu sagittis leo ultrices egestas class bibendum adipiscing laoreet.
+              Other than server stuff, I got into breadboards, basic PCB design, and <strong>ESP</strong> boards to build my own IoT devices. My favorite build of 2024 was a small LED status board with buttons that lit up from motion sensors or active lights. In the middle of the night, I could see whether somebody was already in the bathroom and turn the light on before even walking over.
             </p>
             <div class="journey-moments">
-              <h4 class="journey-moments-title">Key Moments</h4>
+              <h4 class="journey-moments-title">What Stuck &amp; What Didn't</h4>
               <ul class="journey-moments-list">
-                <li><strong>Placeholder milestone:</strong> Rhoncus nullam suspendisse blandit risus duis senectus suspendisse nascetur.</li>
-                <li><strong>Placeholder milestone:</strong> Vivamus vestibulum dolor tortor euismod orci mattis vel sollicitudin placerat.</li>
-                <li><strong>Placeholder milestone:</strong> Magnis diam sagittis nunc ornare class platea vivamus rutrum fusce.</li>
+                <li><strong>Docker Compose:</strong> I wrote plain Compose files myself and tested Docker volumes instead of bind mounts for almost all of the services I still use today.</li>
+                <li><strong>Smart home:</strong> I kept Home Assistant OS on the X540SA, added a Zigbee radio, and built two ESP boards with relays, DHT sensors, and a tiny PWM LED controller.</li>
+                <li><strong>Scripting &amp; PLC:</strong> I started learning PLC basics along with Bash, Python, and deeper Linux CLI work.</li>
+                <li><strong>Dropped early:</strong> I tried C# and dropped it pretty fast; Pi-hole and Cloudflare Tunnels stayed untouched.</li>
               </ul>
             </div>
           </div>
           <footer class="journey-card-foot" aria-label="Topics">
-            <span class="journey-topic">Self-Hosting</span>
-            <span class="journey-topic">Docker</span>
-            <span class="journey-topic">OpenWrt</span>
-            <span class="journey-topic">Electronics</span>
+            <span class="journey-topic">Docker Compose</span>
+            <span class="journey-topic">TrueNAS</span>
+            <span class="journey-topic">ESP</span>
+            <span class="journey-topic">Zigbee</span>
+            <span class="journey-topic">PLC</span>
           </footer>
         </article>
 
         <article class="journey-entry entry-2025">
           <header class="journey-card-head">
-            <h3 class="journey-card-title">2025 &mdash; Placeholder Chapter Title</h3>
+            <h3 class="journey-card-title">2025 &mdash; Dirty Power, Moving to Cluj, and a Dead SSD</h3>
             <div class="journey-card-meta">
-              <span class="journey-card-location">Cluj-Napoca &middot; UTCN</span>
-              <span class="journey-status">LOG 04/05</span>
+              <span class="journey-card-location">Sighișoara &rarr; Cluj-Napoca &middot; UTCN</span>
+              <span class="journey-status">LOG 05/06</span>
             </div>
           </header>
           <div class="journey-card-body">
             <p>
-              <strong>Ipsum magna aptent conubia</strong> himenaeos litora vel magnis bibendum amet senectus aenean vitae fringilla. Consectetur orci mattis vel sollicitudin placerat neque elementum duis vivamus vestibulum dolor tortor euismod.
+              Early in 2025 I bought a line-interactive <strong>APC UPS</strong>, and it wouldn't stop clicking off and beeping. There were constant power drops on the village grid from 220V to 160V in the blink of an eye, and even an AVR only partly helped. All of those troubles disappeared once I packed up my hardware that summer and moved into an apartment in Cluj-Napoca to start university at <strong>UTCN</strong>.
             </p>
             <p>
-              Suscipit quisque adipiscing molestie aptent mauris placerat pulvinar congue et. Hendrerit a dictum laoreet erat pharetra natoque condimentum volutpat tempus, laoreet neque dictumst in ad sollicitudin vestibulum quisque dignissim penatibus.
+              There, I got a 1000 Mbps internet connection in my own name, bought a Xiaomi AX6S router, and installed OpenWrt on it. That let me stop faking VLANs in VMs and actually build real segmented networks with Traefik, port forwarding, and plain <code>iptables</code>. University didn't go too smoothly at first, though it forced me to stay more focused and manage my time better.
             </p>
             <div class="journey-moments">
-              <h4 class="journey-moments-title">Key Moments</h4>
+              <h4 class="journey-moments-title">Turning Points</h4>
               <ul class="journey-moments-list">
-                <li><strong>Placeholder milestone:</strong> Conubia himenaeos litora vel magnis bibendum amet senectus aenean vitae.</li>
-                <li><strong>Placeholder milestone:</strong> Sollicitudin placerat neque elementum duis vivamus vestibulum dolor tortor.</li>
-                <li><strong>Placeholder milestone:</strong> Laoreet neque dictumst in ad sollicitudin vestibulum quisque dignissim.</li>
+                <li>To keep things simple while starting classes, I ran TrueNAS with Dockge and synced AdGuard Home to the X540SA. About two or three months in, one of my cheap SSDs died and wiped out my data because I still had no proper backups.</li>
+                <li>After the crash I moved back to Proxmox, but without real documentation (even with my own Gitea running) the box turned into a messy tangle, so I scrapped it and stepped back to rethink what I actually needed.</li>
               </ul>
             </div>
           </div>
           <footer class="journey-card-foot" aria-label="Topics">
+            <span class="journey-topic">OpenWrt</span>
+            <span class="journey-topic">Traefik</span>
             <span class="journey-topic">UTCN</span>
-            <span class="journey-topic">C++20</span>
-            <span class="journey-topic">OpenZFS</span>
-            <span class="journey-topic">GitOps</span>
           </footer>
         </article>
 
         <article class="journey-entry entry-2026">
           <header class="journey-card-head">
-            <h3 class="journey-card-title">2026 &mdash; Placeholder Chapter Title</h3>
+            <h3 class="journey-card-title">2026 &mdash; Planning First, 205hlab, and Building for Real</h3>
             <div class="journey-card-meta">
               <span class="journey-card-location">Cluj-Napoca &middot; UTCN</span>
               <span class="journey-status journey-status-active">ACTIVE</span>
@@ -259,25 +259,25 @@
           </header>
           <div class="journey-card-body">
             <p>
-              <strong>Sollicitudin placerat neque elementum</strong> duis vivamus vestibulum dolor tortor euismod. Lorem ipsum dolor sit amet, consectetur adipiscing elit, a rhoncus nullam suspendisse blandit risus duis senectus suspendisse nascetur diam mi accumsan ac.
+              In May 2026, during my second semester at UTCN, I built <strong>Pong Reloaded</strong> in C++20 and Raylib to go past plain OOP assignments, then showed the game to a professor for feedback. During the summer I upgraded the P710 to an i7-3770 and tried Unraid for a month after a brief run on Ubuntu. Unraid hid too much of the underlying OS, so I stopped for two months to plan things properly and rebuilt the tower in October as <strong>205hlab</strong> on bare-metal Ubuntu Server LTS.
             </p>
             <p>
-              Massa sociosqu sagittis leo ultrices egestas class bibendum adipiscing laoreet. Magnis diam sagittis nunc ornare class platea vivamus rutrum fusce, suscipit quisque adipiscing molestie aptent mauris placerat pulvinar congue et.
+              Today <span data-sync="compose-count">25</span> Compose stacks run behind Traefik v3 and Authentik SSO, with dual Technitium DNS, PostgreSQL 18, <span data-sync="adr-number">7</span> ADRs, and <span data-sync="runbook-number">5</span> runbooks. No critical downtime so far, except for one time when I accidentally deleted Databasus's backup set during a database migration; luckily I always kept extra copies.
             </p>
             <div class="journey-moments">
-              <h4 class="journey-moments-title">Key Moments</h4>
+              <h4 class="journey-moments-title">Current Work &amp; Rough Edges</h4>
               <ul class="journey-moments-list">
-                <li><strong>Placeholder milestone:</strong> Lorem ipsum dolor sit amet, consectetur adipiscing elit suspendisse blandit.</li>
-                <li><strong>Placeholder milestone:</strong> Massa sociosqu sagittis leo ultrices egestas class bibendum adipiscing laoreet.</li>
-                <li><strong>Placeholder milestone:</strong> Hendrerit a dictum laoreet erat pharetra natoque condimentum volutpat tempus.</li>
+                <li><strong>Staging/Prod:</strong> The i7-3770 only runs daily household services. Heavier tools like K3s, Talos, Wazuh, Active Directory, and FreeIPA stay in side lab experiments.</li>
+                <li><strong>This website:</strong> While putting together my CV for a Junior DevOps or SysAdmin internship, I learned HTML and CSS and built <code>whoami</code> by hand.</li>
+                <li><strong>Still unfinished:</strong> Automated 3-2-1 encrypted off-site cloud backups (Backblaze B2 or Cloudflare R2) are still next on my list. Scroll down to the stack graph for the full domain-by-domain tool diffs.</li>
               </ul>
             </div>
           </div>
           <footer class="journey-card-foot" aria-label="Topics">
-            <span class="journey-topic">Homelab</span>
-            <span class="journey-topic">Zero-Trust</span>
-            <span class="journey-topic">Observability</span>
-            <span class="journey-topic">Infrastructure</span>
+            <span class="journey-topic">205hlab</span>
+            <span class="journey-topic">C++20</span>
+            <span class="journey-topic">OpenZFS</span>
+            <span class="journey-topic">GitOps</span>
           </footer>
         </article>
       </div>
