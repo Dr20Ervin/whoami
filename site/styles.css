@@ -371,7 +371,7 @@ th {
   position: absolute;
   inset: 0;
   background-color: var(--surface);
-  clip-path: polygon(61% 0, 100% 0, 100% 100%, 47% 100%);
+  clip-path: polygon(61.5% 0, 100% 0, 100% 100%, 53.5% 100%);
   z-index: 0;
 }
 
@@ -380,7 +380,7 @@ th {
   position: absolute;
   inset: 0;
   background-color: var(--border);
-  clip-path: polygon(61% 0, calc(61% + 1px) 0, calc(47% + 1px) 100%, 47% 100%);
+  clip-path: polygon(61.5% 0, calc(61.5% + 1px) 0, calc(53.5% + 1px) 100%, 53.5% 100%);
   z-index: 1;
   pointer-events: none;
 }
