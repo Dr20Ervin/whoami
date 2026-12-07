@@ -287,14 +287,14 @@
               In May 2026, during my second semester at UTCN, I built <strong>Pong Reloaded</strong> in C++20 and Raylib to go past plain OOP assignments, then showed the game to a professor for feedback. During the summer I upgraded the P710 to an i7-3770 and tried Unraid for a month after a brief run on Ubuntu. Unraid hid too much of the underlying OS, so I stopped for two months to plan things properly and rebuilt the tower in October as <strong>205hlab</strong> on bare-metal Ubuntu Server LTS.
             </p>
             <p>
-              Today <span data-sync="compose-count">30</span> Compose stacks run behind Traefik v3 and Authentik SSO, with dual Technitium DNS, PostgreSQL 18, <span data-sync="adr-number">9</span> ADRs, and <span data-sync="runbook-number">5</span> runbooks. No critical downtime so far, except for one time when I accidentally deleted Databasus's backup set during a database migration; luckily I always kept extra copies.
+              Today <span data-sync="compose-count">33</span> Compose stacks run behind Traefik v3, CrowdSec behavioral IPS, and Authentik SSO, with dual Technitium DNS, PostgreSQL 18, RustFS S3 storage, Grafana Loki &amp; Alloy logging, <span data-sync="adr-number">10</span> ADRs, and <span data-sync="runbook-number">5</span> runbooks. No critical downtime so far, except for one time when I accidentally deleted Databasus's backup set during a database migration; luckily I always kept extra copies.
             </p>
             <div class="journey-moments">
               <h4 class="journey-moments-title">Current Work &amp; Rough Edges</h4>
               <ul class="journey-moments-list">
                 <li><strong>Staging/Prod:</strong> The i7-3770 only runs daily household services. Heavier tools like K3s, Talos, Wazuh, Active Directory, and FreeIPA stay in side lab experiments.</li>
                 <li><strong>This website:</strong> While putting together my CV for a Junior DevOps or SysAdmin internship, I learned HTML and CSS and built <code>whoami</code> by hand.</li>
-                <li><strong>Still unfinished:</strong> Automated 3-2-1 encrypted off-site cloud backups (Backblaze B2 or Cloudflare R2) are still next on my list. Scroll down to the stack graph for the full domain-by-domain tool diffs.</li>
+                <li><strong>Still unfinished:</strong> Local database and volume backups (19 encrypted Dockhand Restic jobs) are now standardized on RustFS S3; automated 3-2-1 encrypted off-site cloud replication (Backblaze B2 or Cloudflare R2) is the last piece left. Scroll down to the stack graph for the full domain-by-domain tool diffs.</li>
               </ul>
             </div>
           </div>
@@ -495,7 +495,7 @@
                     <span class="evo-index">04</span>
                     <span class="evo-domain">Ingress &amp; Perimeter</span>
                   </span>
-                  <span class="evo-winner">&rarr; Traefik v3 + CF Proxy + OpenWrt</span>
+                  <span class="evo-winner">&rarr; Traefik v3 + CrowdSec + CF Proxy + OpenWrt</span>
                 </span>
               </span>
               <span class="evo-branch-list">
@@ -569,7 +569,7 @@
                     <span class="evo-index">06</span>
                     <span class="evo-domain">Databases &amp; Backups</span>
                   </span>
-                  <span class="evo-winner">&rarr; PostgreSQL 18 + Adminer + Databasus</span>
+                  <span class="evo-winner">&rarr; PostgreSQL 18 + Databasus + RustFS S3</span>
                 </span>
               </span>
               <span class="evo-branch-list">
@@ -605,15 +605,10 @@
                     <span class="evo-index">07</span>
                     <span class="evo-domain">Observability &amp; Telemetry</span>
                   </span>
-                  <span class="evo-winner">&rarr; Prometheus + Grafana + Dual Kuma</span>
+                  <span class="evo-winner">&rarr; Prometheus + Loki/Alloy + Grafana + Dual Kuma</span>
                 </span>
               </span>
               <span class="evo-branch-list">
-                <span class="evo-branch-commit evo-sub-standby">
-                  <span class="evo-sub-dot" aria-hidden="true"></span>
-                  <span class="evo-sub-label">Loki &amp; Alloy</span>
-                  <span class="evo-sub-tag">STANDBY</span>
-                </span>
                 <span class="evo-branch-commit evo-sub-muted">
                   <span class="evo-sub-dot" aria-hidden="true"></span>
                   <span class="evo-sub-label">Beszel &middot; Unraid 2026</span>
@@ -1030,6 +1025,14 @@
                         <span class="evo-chip-tag">MAIN</span>
                       </div>
                     </div>
+                    <div class="evo-main-branch">
+                      <span class="evo-main-arm" aria-hidden="true"></span>
+                      <div class="evo-chip evo-chip-main">
+                        <img src="assets/icons/205hlab/crowdsec.svg" width="20" height="20" alt="" decoding="async" loading="lazy" class="evo-chip-icon">
+                        <span class="evo-chip-name">CrowdSec IPS</span>
+                        <span class="evo-chip-tag">MAIN</span>
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -1037,7 +1040,7 @@
               <div class="evo-rationale">
                 <span class="evo-subhead">Why I Switched</span>
                 <p>
-                  Relying on Cloudflare Tunnels alone and pairing them with click-ops Nginx Proxy Manager split LAN and WAN routing while hiding the perimeter stack. On the primary server, OpenWrt VLANs and <code>iptables</code> now allow port 80/443 strictly from Cloudflare Proxy CIDR ranges into Traefik v3 with DNS-01 ACME wildcard TLS. Only the decoupled HAOS laptop keeps an isolated tunnel for out-of-band access.
+                  Relying on Cloudflare Tunnels alone and pairing them with click-ops Nginx Proxy Manager split LAN and WAN routing while hiding the perimeter stack. On the primary server, OpenWrt VLANs and <code>iptables</code> allow port 80/443 strictly from Cloudflare Proxy CIDR ranges into Traefik v3 (with DNS-01 ACME wildcard TLS, LAN-only Traefik Manager for route/log inspection, and a CrowdSec behavioral IPS stream bouncer backed by PostgreSQL 18). Only the decoupled HAOS laptop keeps an isolated tunnel for out-of-band access.
                 </p>
               </div>
             </div>
@@ -1169,6 +1172,14 @@
                         <span class="evo-chip-tag">MAIN</span>
                       </div>
                     </div>
+                    <div class="evo-main-branch">
+                      <span class="evo-main-arm" aria-hidden="true"></span>
+                      <div class="evo-chip evo-chip-main">
+                        <img src="assets/icons/205hlab/rustfs.svg" width="20" height="20" alt="" decoding="async" loading="lazy" class="evo-chip-icon">
+                        <span class="evo-chip-name">RustFS S3</span>
+                        <span class="evo-chip-tag">MAIN</span>
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -1176,12 +1187,13 @@
               <div class="evo-rationale">
                 <span class="evo-subhead">Why I Switched</span>
                 <p>
-                  Per-app SQLite files locked under concurrent writes, and mixing SQLite with standalone MySQL instances managed via phpMyAdmin (plus desktop pgAdmin) fragmented backups and wasted DDR3 RAM. Centralizing every compatible app onto one PostgreSQL 18 instance (<code>--data-checksums</code>, per-app <code>db-init.sql</code>) with Adminer cut overhead and enabled Databasus nightly dumps with automated test-restores into ephemeral PG18 containers (24h RPO).
+                  Per-app SQLite files locked under concurrent writes, and mixing SQLite with standalone MySQL instances managed via phpMyAdmin (plus desktop pgAdmin) fragmented backups and wasted DDR3 RAM. Centralizing every compatible app onto one PostgreSQL 18 instance (<code>--data-checksums</code>, per-app <code>db-init.sql</code>) with Adminer cut overhead, while Databasus now ships daily encrypted backups (PostgreSQL 18, MariaDB, TimescaleDB) to RustFS S3 on <code>BinPool/rustfs</code> alongside 19 scheduled encrypted Dockhand Restic volume jobs and automated ephemeral PG18 test-restores (24h RPO).
                 </p>
               </div>
             </div>
             <footer class="evo-pr-foot">
               <a href="https://github.com/Dr20Ervin/205hlab/blob/main/docs/adr/ADR-001-centralized-postgresql-18.md" target="_blank" rel="noopener noreferrer" class="term-link btn-tactile">[ ADR-001 &#8599; ]</a>
+              <a href="https://github.com/Dr20Ervin/205hlab/blob/main/docs/adr/ADR-009-centralized-rustfs-s3-object-storage.md" target="_blank" rel="noopener noreferrer" class="term-link btn-tactile">[ ADR-009 &#8599; ]</a>
               <a href="https://github.com/Dr20Ervin/205hlab/blob/main/docs/runbooks/disaster-recovery.md" target="_blank" rel="noopener noreferrer" class="term-link btn-tactile">[ Disaster Recovery Runbook &#8599; ]</a>
             </footer>
           </article>
@@ -1203,19 +1215,11 @@
                     </div>
                   </div>
                   <span class="evo-down" aria-hidden="true"></span>
-                  <div class="evo-step-forked">
+                  <div class="evo-step">
                     <div class="evo-chip evo-chip-replaced">
                       <img src="assets/icons/evolution/beszel.svg" width="20" height="20" alt="" decoding="async" loading="lazy" class="evo-chip-icon">
                       <span class="evo-chip-name">Beszel</span>
                       <span class="evo-chip-tag">UNRAID 2026</span>
-                    </div>
-                    <div class="evo-fork-branch evo-fork-branch-standby">
-                      <span class="evo-fork-wire" aria-hidden="true"></span>
-                      <div class="evo-chip evo-chip-standby">
-                        <img src="assets/icons/evolution/loki.svg" width="20" height="20" alt="" decoding="async" loading="lazy" class="evo-chip-icon">
-                        <span class="evo-chip-name">Loki &amp; Alloy</span>
-                        <span class="evo-chip-tag">STANDBY</span>
-                      </div>
                     </div>
                   </div>
                   <span class="evo-down-stem" aria-hidden="true"></span>
@@ -1225,6 +1229,22 @@
                       <div class="evo-chip evo-chip-main">
                         <img src="assets/icons/205hlab/prometheus.svg" width="20" height="20" alt="" decoding="async" loading="lazy" class="evo-chip-icon">
                         <span class="evo-chip-name">Prometheus</span>
+                        <span class="evo-chip-tag">MAIN</span>
+                      </div>
+                    </div>
+                    <div class="evo-main-branch">
+                      <span class="evo-main-arm" aria-hidden="true"></span>
+                      <div class="evo-chip evo-chip-main">
+                        <img src="assets/icons/205hlab/loki.svg" width="20" height="20" alt="" decoding="async" loading="lazy" class="evo-chip-icon">
+                        <span class="evo-chip-name">Grafana Loki</span>
+                        <span class="evo-chip-tag">MAIN</span>
+                      </div>
+                    </div>
+                    <div class="evo-main-branch">
+                      <span class="evo-main-arm" aria-hidden="true"></span>
+                      <div class="evo-chip evo-chip-main">
+                        <img src="assets/icons/205hlab/alloy.svg" width="20" height="20" alt="" decoding="async" loading="lazy" class="evo-chip-icon">
+                        <span class="evo-chip-name">Grafana Alloy</span>
                         <span class="evo-chip-tag">MAIN</span>
                       </div>
                     </div>
@@ -1251,12 +1271,13 @@
               <div class="evo-rationale">
                 <span class="evo-subhead">Why I Switched</span>
                 <p>
-                  After early Prometheus and Grafana setups (plus a brief InfluxDB test), I tried lightweight Beszel during the 2026 Unraid phase before returning to full Prometheus v3 (6 exporters plus OpenWrt and NUT scrapes) and Grafana 13 across 11 versioned dashboards. Dual Uptime Kuma v2 adds out-of-band alerting, while Loki &amp; Alloy stay on standby for multi-node scale.
+                  After early Prometheus and Grafana setups (plus a brief InfluxDB test), I tried lightweight Beszel during the 2026 Unraid phase before returning to full Prometheus v3 (6 exporters plus OpenWrt, CrowdSec, and NUT/PeaNUT scrapes) and Grafana 13 with versioned Git-synced dashboards across 4 folders (Core, Hardware, SaaS, Logs). Grafana Loki 3.7 (local SSD with RAM <code>tmpfs</code> WAL and 14-day compactor retention to keep <code>BinPool</code> HDDs silent) and opt-in Grafana Alloy (<code>loki.enable=true</code>, Traefik JSON, curated <code>journald</code>) centralize logs alongside dual Uptime Kuma v2 out-of-band alerting.
                 </p>
               </div>
             </div>
             <footer class="evo-pr-foot">
               <a href="https://github.com/Dr20Ervin/205hlab/blob/main/docs/adr/ADR-006-dual-instance-uptime-kuma-monitoring.md" target="_blank" rel="noopener noreferrer" class="term-link btn-tactile">[ ADR-006 &#8599; ]</a>
+              <a href="https://github.com/Dr20Ervin/205hlab/blob/main/docs/adr/ADR-010-centralized-loki-alloy-logging.md" target="_blank" rel="noopener noreferrer" class="term-link btn-tactile">[ ADR-010 &#8599; ]</a>
               <a href="https://github.com/Dr20Ervin/205hlab/tree/main/grafana-dashboards" target="_blank" rel="noopener noreferrer" class="term-link btn-tactile" data-umami-event="outbound-project" data-umami-event-repo="205hlab" data-umami-event-section="grafana">[ Grafana Dashboards &#8599; ]</a>
             </footer>
           </article>
@@ -1466,7 +1487,7 @@
               <div class="evo-rationale">
                 <span class="evo-subhead">Why I Switched</span>
                 <p>
-                  Keeping smart home, UPS telemetry, and secondary DNS off the primary compute tower separates maintenance risk from household uptime. The salvaged ASUS X540SA laptop (2C Celeron, 4 GB RAM, built-in battery) runs bare-metal HAOS, the SONOFF Zigbee coordinator, the APC Back-UPS XS 950U NUT server, auxiliary Technitium DNS, and the out-of-band Uptime Kuma watchdog completely independently.
+                  Keeping smart home, UPS telemetry, and secondary DNS off the primary compute tower separates maintenance risk from household uptime. The salvaged ASUS X540SA laptop (2C Celeron, 4 GB RAM, built-in battery) runs bare-metal HAOS, the SONOFF Zigbee coordinator, the APC Back-UPS XS 950U NUT server, auxiliary Technitium DNS, and the out-of-band Uptime Kuma watchdog completely independently. PeaNUT exposes live NUT telemetry and quick battery controls on Node 1, while heavy local Wyoming voice AI (Whisper, Piper Jarvis TTS, and openWakeWord) is offloaded back to Node 1 over <code>MNGT_VLAN</code> so the Celeron appliance stays lean.
                 </p>
               </div>
             </div>

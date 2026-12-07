@@ -45,7 +45,7 @@ For visitor telemetry, cookieless **Umami** analytics runs via the self-hosted `
 | :--- | :--- | :--- |
 | [`site/index.html`](site/index.html) | `/` | Terminal introduction hero, WebP portrait, live telemetry profile links |
 | [`site/about.html`](site/about.html) | `/about.html` | Engineering ledger, UTCN / Eliade education cards, 6-pillar filter grid |
-| [`site/projects.html`](site/projects.html) | `/projects.html` | Interactive `205hlab` topology workbench, 45-service marquee, synced ADRs & runbooks |
+| [`site/projects.html`](site/projects.html) | `/projects.html` | Interactive `205hlab` topology workbench, synced service marquee, synced ADRs & runbooks |
 | [`site/journey.html`](site/journey.html) | `/journey.html` | Interactive 2021-2026 timeline diary and 10-track stack evolution schematic |
 | [`site/404.html`](site/404.html) | `/404.html` | Hardened custom 404 handler (`no-store`, `noindex, nofollow`) |
 

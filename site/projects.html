@@ -225,14 +225,14 @@
               </p>
               <ul class="detail-list">
                 <li><strong>CI &amp; GitOps Deployment:</strong> GitHub Actions tests every compose stack before Dockhand pulls updates from the <code>main</code> branch and injects encrypted secrets at deploy time, keeping plaintext <code>.env</code> files off disk.</li>
-                <li><strong>Backups &amp; Power Redundancy:</strong> Databasus runs daily <code>pg_dump</code> jobs to the OpenZFS mirror (<code>BinPool</code>) and performs restore checks using ephemeral PostgreSQL 18 containers, with NUT gracefully shutting down hosts backed by the APC UPS.</li>
-                <li><strong>Security &amp; Observability:</strong> Public <code>*.205hlab.com</code> routes go through Authentik (OIDC/ForwardAuth), internal admin web interfaces stay LAN-only (<code>*.internal.205hlab.com</code>), and Prometheus v3, Grafana 13, and dual-node Uptime Kuma handle monitoring.</li>
+                <li><strong>Backups &amp; Power Redundancy:</strong> Databasus runs daily encrypted backups (PostgreSQL 18, MariaDB, TimescaleDB) to RustFS S3 on the OpenZFS mirror (<code>BinPool/rustfs</code>) with ephemeral PostgreSQL 18 restore checks alongside 19 scheduled encrypted Dockhand Restic volume jobs, while NUT and PeaNUT monitor the APC UPS for graceful shutdowns.</li>
+                <li><strong>Security &amp; Observability:</strong> Public <code>*.205hlab.com</code> routes go through CrowdSec behavioral IPS and Authentik (OIDC/ForwardAuth), internal admin web interfaces stay LAN-only (<code>*.internal.205hlab.com</code>, including Traefik Manager and Vaultwarden), and Prometheus v3, Grafana Loki 3.7 + Alloy, Grafana 13, and dual-node Uptime Kuma handle monitoring.</li>
               </ul>
               <div class="mini-specs">
                 <div class="mini-spec-row"><span>CI / GITOPS</span><strong>GitHub Actions &middot; Dockhand</strong></div>
-                <div class="mini-spec-row"><span>BACKUPS / RPO</span><strong>Databasus Verify &middot; 24h RPO</strong></div>
-                <div class="mini-spec-row"><span>OBSERVABILITY</span><strong>Prometheus v3 &middot; Grafana 13 &middot; Kuma</strong></div>
-                <div class="mini-spec-row"><span>SECURITY / TLS</span><strong>CF WAF &middot; DNS-01 ACME &middot; Authentik</strong></div>
+                <div class="mini-spec-row"><span>BACKUPS / RPO</span><strong>Databasus + Restic &rarr; RustFS S3 &middot; 24h RPO</strong></div>
+                <div class="mini-spec-row"><span>OBSERVABILITY</span><strong>Prometheus v3 &middot; Loki &amp; Alloy &middot; Grafana 13 &middot; Kuma</strong></div>
+                <div class="mini-spec-row"><span>SECURITY / TLS</span><strong>CF WAF &middot; CrowdSec IPS &middot; DNS-01 ACME &middot; Authentik</strong></div>
               </div>
             </div>
 
@@ -270,14 +270,15 @@
               <span class="inspector-kicker">NODE 1 / COMPUTE &amp; STORAGE</span>
               <h3>Fujitsu ESPRIMO P710</h3>
               <p>
-                Refurbished business desktop running containerized applications, Traefik reverse proxy ingress, Authentik IAM,
-                a hardened PostgreSQL 18 database server, and the mirrored <code>BinPool</code> OpenZFS pool for persistent storage.
+                Refurbished business desktop running containerized applications, Traefik reverse proxy ingress, CrowdSec behavioral IPS,
+                Authentik IAM, a hardened PostgreSQL 18 database server, Grafana Loki &amp; Alloy logging, RustFS S3 object storage,
+                and the mirrored <code>BinPool</code> OpenZFS pool for persistent storage.
               </p>
               <div class="mini-specs">
                 <div class="mini-spec-row"><span>CPU / RAM</span><strong>Intel i7-3770 &middot; 32 GB DDR3</strong></div>
                 <div class="mini-spec-row"><span>OS &amp; SCRATCH SSDs</span><strong>240 GB A400 + 480 GB SU630</strong></div>
                 <div class="mini-spec-row"><span>ZFS MIRROR</span><strong>2&times; 4 TB Hitachi Enterprise</strong></div>
-                <div class="mini-spec-row"><span>SHARED DATA / IAM</span><strong><a href="https://github.com/Dr20Ervin/205hlab/blob/main/docs/adr/ADR-001-centralized-postgresql-18.md" target="_blank" rel="noopener noreferrer" class="term-link">ADR-001</a> &middot; <a href="https://github.com/Dr20Ervin/205hlab/blob/main/docs/adr/ADR-004-dockhand-gitops-continuous-deployment.md" target="_blank" rel="noopener noreferrer" class="term-link">ADR-004 &#8599;</a></strong></div>
+                <div class="mini-spec-row"><span>KEY ADRS</span><strong><a href="https://github.com/Dr20Ervin/205hlab/blob/main/docs/adr/ADR-001-centralized-postgresql-18.md" target="_blank" rel="noopener noreferrer" class="term-link">ADR-001</a> &middot; <a href="https://github.com/Dr20Ervin/205hlab/blob/main/docs/adr/ADR-004-dockhand-gitops-continuous-deployment.md" target="_blank" rel="noopener noreferrer" class="term-link">ADR-004</a> &middot; <a href="https://github.com/Dr20Ervin/205hlab/blob/main/docs/adr/ADR-009-centralized-rustfs-s3-object-storage.md" target="_blank" rel="noopener noreferrer" class="term-link">ADR-009</a> &middot; <a href="https://github.com/Dr20Ervin/205hlab/blob/main/docs/adr/ADR-010-centralized-loki-alloy-logging.md" target="_blank" rel="noopener noreferrer" class="term-link">ADR-010 &#8599;</a></strong></div>
               </div>
             </div>
 
@@ -305,7 +306,7 @@
               <ol class="trace-steps">
                 <li><strong>Cloudflare Edge:</strong> Uses DNSSEC hostname lookup, enforces WAF security policies, and routes HTTPS (443) through the Cloudflare-allowlisted WAN port.</li>
                 <li><strong>OpenWrt AX6S:</strong> Routes traffic across VLANs to the Traefik entry point on Node 1.</li>
-                <li><strong>Traefik &amp; Authentik:</strong> Validates TLS and checks native OIDC or ForwardAuth policy per <a href="https://github.com/Dr20Ervin/205hlab/blob/main/docs/adr/ADR-002-authentik-unified-iam.md" target="_blank" rel="noopener noreferrer" class="term-link">ADR-002</a>.</li>
+                <li><strong>Traefik, CrowdSec &amp; Authentik:</strong> Validates TLS, screens requests via the CrowdSec stream bouncer (<code>v1.8.2</code>), and enforces native OIDC or ForwardAuth policy per <a href="https://github.com/Dr20Ervin/205hlab/blob/main/docs/adr/ADR-002-authentik-unified-iam.md" target="_blank" rel="noopener noreferrer" class="term-link">ADR-002</a>.</li>
                 <li><strong>Application &amp; PostgreSQL 18:</strong> Serves the isolated container application backed by the centralized database and ZFS mirror.</li>
               </ol>
               <div class="term-actions">
@@ -346,7 +347,7 @@
               <span class="status-pip" aria-hidden="true"></span>
               <span>Online</span>
             </a>
-            <span class="selfhost-stats" data-sync="selfhost-stats">30 Compose &middot; 67 Containers</span>
+            <span class="selfhost-stats" data-sync="selfhost-stats">33 Compose &middot; 70 Containers</span>
           </div>
 
           <figure class="selfhost-marquee" data-sync="selfhost-marquee">
@@ -356,6 +357,10 @@
                 <a href="https://github.com/Dr20Ervin/205hlab/tree/main/compose/postgres" target="_blank" rel="noopener noreferrer" class="service-tile">
                   <img src="assets/icons/205hlab/adminer.svg" alt="Adminer" width="34" height="34" decoding="async" class="service-icon">
                   <span class="service-name">Adminer</span>
+                </a>
+                <a href="https://github.com/Dr20Ervin/205hlab/tree/main/compose/alloy" target="_blank" rel="noopener noreferrer" class="service-tile">
+                  <img src="assets/icons/205hlab/alloy.svg" alt="Alloy" width="34" height="34" decoding="async" class="service-icon">
+                  <span class="service-name">Alloy</span>
                 </a>
                 <a href="https://github.com/Dr20Ervin/205hlab/tree/main/compose/authentik" target="_blank" rel="noopener noreferrer" class="service-tile">
                   <img src="assets/icons/205hlab/authentik.svg" alt="Authentik" width="34" height="34" decoding="async" class="service-icon">
@@ -374,8 +379,8 @@
                   <span class="service-name">Byparr</span>
                 </a>
                 <a href="https://github.com/Dr20Ervin/205hlab/tree/main/compose/prom-exporters" target="_blank" rel="noopener noreferrer" class="service-tile">
-                  <img src="assets/icons/205hlab/cadvisor.svg" alt="Cadvisor" width="34" height="34" decoding="async" class="service-icon">
-                  <span class="service-name">Cadvisor</span>
+                  <img src="assets/icons/205hlab/cadvisor.svg" alt="cAdvisor" width="34" height="34" decoding="async" class="service-icon">
+                  <span class="service-name">cAdvisor</span>
                 </a>
                 <a href="https://github.com/Dr20Ervin/205hlab/tree/main/compose/changedetection" target="_blank" rel="noopener noreferrer" class="service-tile">
                   <img src="assets/icons/205hlab/changedetection.svg" alt="ChangeDetection" width="34" height="34" decoding="async" class="service-icon">
@@ -384,6 +389,10 @@
                 <a href="https://github.com/Dr20Ervin/205hlab/tree/main/compose/servarr" target="_blank" rel="noopener noreferrer" class="service-tile">
                   <img src="assets/icons/205hlab/chaptarr.svg" alt="Chaptarr" width="34" height="34" decoding="async" class="service-icon">
                   <span class="service-name">Chaptarr</span>
+                </a>
+                <a href="https://github.com/Dr20Ervin/205hlab/tree/main/compose/crowdsec" target="_blank" rel="noopener noreferrer" class="service-tile">
+                  <img src="assets/icons/205hlab/crowdsec.svg" alt="CrowdSec" width="34" height="34" decoding="async" class="service-icon">
+                  <span class="service-name">CrowdSec</span>
                 </a>
                 <a href="https://github.com/Dr20Ervin/205hlab/tree/main/compose/databasus" target="_blank" rel="noopener noreferrer" class="service-tile">
                   <img src="assets/icons/205hlab/databasus.svg" alt="Databasus" width="34" height="34" decoding="async" class="service-icon">
@@ -429,9 +438,13 @@
                   <img src="assets/icons/205hlab/lidarr.svg" alt="Lidarr" width="34" height="34" decoding="async" class="service-icon">
                   <span class="service-name">Lidarr</span>
                 </a>
-                <a href="https://github.com/Dr20Ervin/205hlab/tree/main/compose" target="_blank" rel="noopener noreferrer" class="service-tile">
-                  <img src="assets/icons/205hlab/mariadb.svg" alt="Mariadb" width="34" height="34" decoding="async" class="service-icon">
-                  <span class="service-name">Mariadb</span>
+                <a href="https://github.com/Dr20Ervin/205hlab/tree/main/compose/loki" target="_blank" rel="noopener noreferrer" class="service-tile">
+                  <img src="assets/icons/205hlab/loki.svg" alt="Loki" width="34" height="34" decoding="async" class="service-icon">
+                  <span class="service-name">Loki</span>
+                </a>
+                <a href="https://github.com/Dr20Ervin/205hlab/tree/main/compose/uptime-kuma" target="_blank" rel="noopener noreferrer" class="service-tile">
+                  <img src="assets/icons/205hlab/mariadb.svg" alt="MariaDB" width="34" height="34" decoding="async" class="service-icon">
+                  <span class="service-name">MariaDB</span>
                 </a>
                 <a href="https://github.com/Dr20Ervin/205hlab/tree/main/compose/mealie" target="_blank" rel="noopener noreferrer" class="service-tile">
                   <img src="assets/icons/205hlab/mealie.svg" alt="Mealie" width="34" height="34" decoding="async" class="service-icon">
@@ -450,22 +463,18 @@
                   <span class="service-name">Omni-Tools</span>
                 </a>
                 <a href="https://github.com/Dr20Ervin/205hlab/tree/main/compose/network-mon" target="_blank" rel="noopener noreferrer" class="service-tile">
-                  <img src="assets/icons/205hlab/openspeedtest.svg" alt="Openspeedtest" width="34" height="34" decoding="async" class="service-icon">
-                  <span class="service-name">Openspeedtest</span>
-                </a>
-                <a href="https://github.com/Dr20Ervin/205hlab/tree/main/compose/paperless" target="_blank" rel="noopener noreferrer" class="service-tile">
-                  <img src="assets/icons/205hlab/paperless-ngx.svg" alt="Paperless-ngx" width="34" height="34" decoding="async" class="service-icon">
-                  <span class="service-name">Paperless-ngx</span>
-                </a>
-                <a href="https://github.com/Dr20Ervin/205hlab/tree/main/compose/peanut" target="_blank" rel="noopener noreferrer" class="service-tile">
-                  <img src="assets/icons/205hlab/peanut.svg" alt="Peanut" width="34" height="34" decoding="async" class="service-icon">
-                  <span class="service-name">Peanut</span>
+                  <img src="assets/icons/205hlab/openspeedtest.svg" alt="OpenSpeedTest" width="34" height="34" decoding="async" class="service-icon">
+                  <span class="service-name">OpenSpeedTest</span>
                 </a>
               </div>
               <div class="marquee-group" aria-hidden="true">
                 <a href="https://github.com/Dr20Ervin/205hlab/tree/main/compose/postgres" target="_blank" rel="noopener noreferrer" class="service-tile" tabindex="-1">
                   <img src="assets/icons/205hlab/adminer.svg" alt="" width="34" height="34" decoding="async" class="service-icon">
                   <span class="service-name">Adminer</span>
+                </a>
+                <a href="https://github.com/Dr20Ervin/205hlab/tree/main/compose/alloy" target="_blank" rel="noopener noreferrer" class="service-tile" tabindex="-1">
+                  <img src="assets/icons/205hlab/alloy.svg" alt="" width="34" height="34" decoding="async" class="service-icon">
+                  <span class="service-name">Alloy</span>
                 </a>
                 <a href="https://github.com/Dr20Ervin/205hlab/tree/main/compose/authentik" target="_blank" rel="noopener noreferrer" class="service-tile" tabindex="-1">
                   <img src="assets/icons/205hlab/authentik.svg" alt="" width="34" height="34" decoding="async" class="service-icon">
@@ -485,7 +494,7 @@
                 </a>
                 <a href="https://github.com/Dr20Ervin/205hlab/tree/main/compose/prom-exporters" target="_blank" rel="noopener noreferrer" class="service-tile" tabindex="-1">
                   <img src="assets/icons/205hlab/cadvisor.svg" alt="" width="34" height="34" decoding="async" class="service-icon">
-                  <span class="service-name">Cadvisor</span>
+                  <span class="service-name">cAdvisor</span>
                 </a>
                 <a href="https://github.com/Dr20Ervin/205hlab/tree/main/compose/changedetection" target="_blank" rel="noopener noreferrer" class="service-tile" tabindex="-1">
                   <img src="assets/icons/205hlab/changedetection.svg" alt="" width="34" height="34" decoding="async" class="service-icon">
@@ -494,6 +503,10 @@
                 <a href="https://github.com/Dr20Ervin/205hlab/tree/main/compose/servarr" target="_blank" rel="noopener noreferrer" class="service-tile" tabindex="-1">
                   <img src="assets/icons/205hlab/chaptarr.svg" alt="" width="34" height="34" decoding="async" class="service-icon">
                   <span class="service-name">Chaptarr</span>
+                </a>
+                <a href="https://github.com/Dr20Ervin/205hlab/tree/main/compose/crowdsec" target="_blank" rel="noopener noreferrer" class="service-tile" tabindex="-1">
+                  <img src="assets/icons/205hlab/crowdsec.svg" alt="" width="34" height="34" decoding="async" class="service-icon">
+                  <span class="service-name">CrowdSec</span>
                 </a>
                 <a href="https://github.com/Dr20Ervin/205hlab/tree/main/compose/databasus" target="_blank" rel="noopener noreferrer" class="service-tile" tabindex="-1">
                   <img src="assets/icons/205hlab/databasus.svg" alt="" width="34" height="34" decoding="async" class="service-icon">
@@ -539,9 +552,13 @@
                   <img src="assets/icons/205hlab/lidarr.svg" alt="" width="34" height="34" decoding="async" class="service-icon">
                   <span class="service-name">Lidarr</span>
                 </a>
-                <a href="https://github.com/Dr20Ervin/205hlab/tree/main/compose" target="_blank" rel="noopener noreferrer" class="service-tile" tabindex="-1">
+                <a href="https://github.com/Dr20Ervin/205hlab/tree/main/compose/loki" target="_blank" rel="noopener noreferrer" class="service-tile" tabindex="-1">
+                  <img src="assets/icons/205hlab/loki.svg" alt="" width="34" height="34" decoding="async" class="service-icon">
+                  <span class="service-name">Loki</span>
+                </a>
+                <a href="https://github.com/Dr20Ervin/205hlab/tree/main/compose/uptime-kuma" target="_blank" rel="noopener noreferrer" class="service-tile" tabindex="-1">
                   <img src="assets/icons/205hlab/mariadb.svg" alt="" width="34" height="34" decoding="async" class="service-icon">
-                  <span class="service-name">Mariadb</span>
+                  <span class="service-name">MariaDB</span>
                 </a>
                 <a href="https://github.com/Dr20Ervin/205hlab/tree/main/compose/mealie" target="_blank" rel="noopener noreferrer" class="service-tile" tabindex="-1">
                   <img src="assets/icons/205hlab/mealie.svg" alt="" width="34" height="34" decoding="async" class="service-icon">
@@ -561,15 +578,7 @@
                 </a>
                 <a href="https://github.com/Dr20Ervin/205hlab/tree/main/compose/network-mon" target="_blank" rel="noopener noreferrer" class="service-tile" tabindex="-1">
                   <img src="assets/icons/205hlab/openspeedtest.svg" alt="" width="34" height="34" decoding="async" class="service-icon">
-                  <span class="service-name">Openspeedtest</span>
-                </a>
-                <a href="https://github.com/Dr20Ervin/205hlab/tree/main/compose/paperless" target="_blank" rel="noopener noreferrer" class="service-tile" tabindex="-1">
-                  <img src="assets/icons/205hlab/paperless-ngx.svg" alt="" width="34" height="34" decoding="async" class="service-icon">
-                  <span class="service-name">Paperless-ngx</span>
-                </a>
-                <a href="https://github.com/Dr20Ervin/205hlab/tree/main/compose/peanut" target="_blank" rel="noopener noreferrer" class="service-tile" tabindex="-1">
-                  <img src="assets/icons/205hlab/peanut.svg" alt="" width="34" height="34" decoding="async" class="service-icon">
-                  <span class="service-name">Peanut</span>
+                  <span class="service-name">OpenSpeedTest</span>
                 </a>
               </div>
               </div>
@@ -577,6 +586,14 @@
             <div class="marquee-row marquee-row-right">
               <div class="marquee-track">
               <div class="marquee-group">
+                <a href="https://github.com/Dr20Ervin/205hlab/tree/main/compose/paperless" target="_blank" rel="noopener noreferrer" class="service-tile">
+                  <img src="assets/icons/205hlab/paperless-ngx.svg" alt="Paperless-ngx" width="34" height="34" decoding="async" class="service-icon">
+                  <span class="service-name">Paperless-ngx</span>
+                </a>
+                <a href="https://github.com/Dr20Ervin/205hlab/tree/main/compose/peanut" target="_blank" rel="noopener noreferrer" class="service-tile">
+                  <img src="assets/icons/205hlab/peanut.svg" alt="PeaNUT" width="34" height="34" decoding="async" class="service-icon">
+                  <span class="service-name">PeaNUT</span>
+                </a>
                 <a href="https://github.com/Dr20Ervin/205hlab/tree/main/compose/postgres" target="_blank" rel="noopener noreferrer" class="service-tile">
                   <img src="assets/icons/205hlab/postgres.svg" alt="PostgreSQL" width="34" height="34" decoding="async" class="service-icon">
                   <span class="service-name">PostgreSQL</span>
@@ -589,7 +606,7 @@
                   <img src="assets/icons/205hlab/prometheus.svg" alt="Prometheus" width="34" height="34" decoding="async" class="service-icon">
                   <span class="service-name">Prometheus</span>
                 </a>
-                <a href="https://github.com/Dr20Ervin/205hlab/tree/main/compose" target="_blank" rel="noopener noreferrer" class="service-tile">
+                <a href="https://github.com/Dr20Ervin/205hlab/tree/main/compose/prom-exporters" target="_blank" rel="noopener noreferrer" class="service-tile">
                   <img src="assets/icons/205hlab/prometheus-node-exporter.svg" alt="Prometheus Node Exporter" width="34" height="34" decoding="async" class="service-icon">
                   <span class="service-name">Prometheus Node Exporter</span>
                 </a>
@@ -618,8 +635,8 @@
                   <span class="service-name">Redis</span>
                 </a>
                 <a href="https://github.com/Dr20Ervin/205hlab/tree/main/compose/rustfs" target="_blank" rel="noopener noreferrer" class="service-tile">
-                  <img src="assets/icons/205hlab/rustfs.svg" alt="Rustfs" width="34" height="34" decoding="async" class="service-icon">
-                  <span class="service-name">Rustfs</span>
+                  <img src="assets/icons/205hlab/rustfs.svg" alt="RustFS" width="34" height="34" decoding="async" class="service-icon">
+                  <span class="service-name">RustFS</span>
                 </a>
                 <a href="https://github.com/Dr20Ervin/205hlab/tree/main/compose/searxng" target="_blank" rel="noopener noreferrer" class="service-tile">
                   <img src="assets/icons/205hlab/searxng.svg" alt="SearXNG" width="34" height="34" decoding="async" class="service-icon">
@@ -678,11 +695,19 @@
                   <span class="service-name">Vikunja</span>
                 </a>
                 <a href="https://github.com/Dr20Ervin/205hlab/tree/main/compose/whoami" target="_blank" rel="noopener noreferrer" class="service-tile">
-                  <img src="assets/icons/205hlab/whoami.svg" alt="Whoami" width="34" height="34" decoding="async" class="service-icon">
-                  <span class="service-name">Whoami</span>
+                  <img src="assets/icons/205hlab/whoami.svg" alt="whoami" width="34" height="34" decoding="async" class="service-icon">
+                  <span class="service-name">whoami</span>
                 </a>
               </div>
               <div class="marquee-group" aria-hidden="true">
+                <a href="https://github.com/Dr20Ervin/205hlab/tree/main/compose/paperless" target="_blank" rel="noopener noreferrer" class="service-tile" tabindex="-1">
+                  <img src="assets/icons/205hlab/paperless-ngx.svg" alt="" width="34" height="34" decoding="async" class="service-icon">
+                  <span class="service-name">Paperless-ngx</span>
+                </a>
+                <a href="https://github.com/Dr20Ervin/205hlab/tree/main/compose/peanut" target="_blank" rel="noopener noreferrer" class="service-tile" tabindex="-1">
+                  <img src="assets/icons/205hlab/peanut.svg" alt="" width="34" height="34" decoding="async" class="service-icon">
+                  <span class="service-name">PeaNUT</span>
+                </a>
                 <a href="https://github.com/Dr20Ervin/205hlab/tree/main/compose/postgres" target="_blank" rel="noopener noreferrer" class="service-tile" tabindex="-1">
                   <img src="assets/icons/205hlab/postgres.svg" alt="" width="34" height="34" decoding="async" class="service-icon">
                   <span class="service-name">PostgreSQL</span>
@@ -695,7 +720,7 @@
                   <img src="assets/icons/205hlab/prometheus.svg" alt="" width="34" height="34" decoding="async" class="service-icon">
                   <span class="service-name">Prometheus</span>
                 </a>
-                <a href="https://github.com/Dr20Ervin/205hlab/tree/main/compose" target="_blank" rel="noopener noreferrer" class="service-tile" tabindex="-1">
+                <a href="https://github.com/Dr20Ervin/205hlab/tree/main/compose/prom-exporters" target="_blank" rel="noopener noreferrer" class="service-tile" tabindex="-1">
                   <img src="assets/icons/205hlab/prometheus-node-exporter.svg" alt="" width="34" height="34" decoding="async" class="service-icon">
                   <span class="service-name">Prometheus Node Exporter</span>
                 </a>
@@ -725,7 +750,7 @@
                 </a>
                 <a href="https://github.com/Dr20Ervin/205hlab/tree/main/compose/rustfs" target="_blank" rel="noopener noreferrer" class="service-tile" tabindex="-1">
                   <img src="assets/icons/205hlab/rustfs.svg" alt="" width="34" height="34" decoding="async" class="service-icon">
-                  <span class="service-name">Rustfs</span>
+                  <span class="service-name">RustFS</span>
                 </a>
                 <a href="https://github.com/Dr20Ervin/205hlab/tree/main/compose/searxng" target="_blank" rel="noopener noreferrer" class="service-tile" tabindex="-1">
                   <img src="assets/icons/205hlab/searxng.svg" alt="" width="34" height="34" decoding="async" class="service-icon">
@@ -785,7 +810,7 @@
                 </a>
                 <a href="https://github.com/Dr20Ervin/205hlab/tree/main/compose/whoami" target="_blank" rel="noopener noreferrer" class="service-tile" tabindex="-1">
                   <img src="assets/icons/205hlab/whoami.svg" alt="" width="34" height="34" decoding="async" class="service-icon">
-                  <span class="service-name">Whoami</span>
+                  <span class="service-name">whoami</span>
                 </a>
               </div>
               </div>
@@ -1000,7 +1025,7 @@
         <div class="docs-panel">
           <div class="docs-panel-head">
             <h3>Architecture Decision Records</h3>
-            <span class="cell-tag" data-sync="adr-count">9 ACCEPTED</span>
+            <span class="cell-tag" data-sync="adr-count">10 ACCEPTED</span>
           </div>
           <div class="doc-pager" data-sync="adr-body">
             <input type="radio" name="adr-page" id="adr-page-1" class="sr-only" data-page-radio="1" aria-label="ADR page 1" checked>
@@ -1069,6 +1094,13 @@
                   <span class="doc-id">ADR-009</span>
                   <span class="doc-title">Adopt RustFS (SNSD on OpenZFS) as Centralized S3 Object Storage</span>
                   <span class="doc-meta">Data Tier &#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://github.com/Dr20Ervin/205hlab/blob/main/docs/adr/ADR-010-centralized-loki-alloy-logging.md" target="_blank" rel="noopener noreferrer" class="doc-item">
+                  <span class="doc-id">ADR-010</span>
+                  <span class="doc-title">Deploy Lean, Silent, SSD-Friendly Centralized Logging with Grafana Loki and Grafana Alloy</span>
+                  <span class="doc-meta">Observability &#8599;</span>
                 </a>
               </li>
             </ul>
@@ -1151,7 +1183,7 @@
       <div id="adr-all-popover" popover class="uml-popover docs-popover">
         <div class="popover-bar">
           <div>
-            <span class="rail-index" data-sync="adr-popover-count">9 ACCEPTED</span>
+            <span class="rail-index" data-sync="adr-popover-count">10 ACCEPTED</span>
             <h3 class="popover-title">All Architecture Decision Records</h3>
           </div>
           <button type="button" popovertarget="adr-all-popover" popovertargetaction="hide" class="popover-close">[ Close / ESC ]</button>
@@ -1219,6 +1251,13 @@
                 <span class="doc-id">ADR-009</span>
                 <span class="doc-title">Adopt RustFS (SNSD on OpenZFS) as Centralized S3 Object Storage</span>
                 <span class="doc-meta">Data Tier &#8599;</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://github.com/Dr20Ervin/205hlab/blob/main/docs/adr/ADR-010-centralized-loki-alloy-logging.md" target="_blank" rel="noopener noreferrer" class="doc-item">
+                <span class="doc-id">ADR-010</span>
+                <span class="doc-title">Deploy Lean, Silent, SSD-Friendly Centralized Logging with Grafana Loki and Grafana Alloy</span>
+                <span class="doc-meta">Observability &#8599;</span>
               </a>
             </li>
           </ul>
