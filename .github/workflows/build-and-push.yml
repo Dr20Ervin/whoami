@@ -19,6 +19,16 @@ on:
         required: false
         type: string
         default: ""
+      tag:
+        description: "Optional release tag (e.g. v1.0.4) to publish to GHCR"
+        required: false
+        type: string
+        default: ""
+      minor_tag:
+        description: "Optional major.minor tag (e.g. v1.0) to publish to GHCR"
+        required: false
+        type: string
+        default: ""
 
 permissions:
   contents: read
@@ -59,6 +69,8 @@ jobs:
             type=raw,value=dev,enable=${{ github.ref == 'refs/heads/dev' }}
             type=semver,pattern=v{{version}}
             type=semver,pattern=v{{major}}.{{minor}}
+            type=raw,value=${{ inputs.tag }},enable=${{ inputs.tag != '' }}
+            type=raw,value=${{ inputs.minor_tag }},enable=${{ inputs.minor_tag != '' }}
             type=sha,prefix=sha-,format=short
             type=raw,value=latest,enable={{is_default_branch}}
 

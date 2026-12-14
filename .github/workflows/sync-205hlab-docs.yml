@@ -18,12 +18,15 @@ jobs:
       contents: write
     outputs:
       changed: ${{ steps.commit.outputs.changed }}
+      tag: ${{ steps.commit.outputs.tag }}
+      minor_tag: ${{ steps.commit.outputs.minor_tag }}
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
           ref: main
+          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -49,8 +52,23 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A site/projects.html site/journey.html site/assets/icons/205hlab
           git commit -m "chore(site): sync 205hlab docs, services, and icons"
-          git push
+
+          LATEST_TAG=$(git tag -l 'v[0-9]*.[0-9]*.[0-9]*' --sort=-v:refname | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | head -n1 || true)
+          if [ -z "$LATEST_TAG" ]; then
+            MAJOR=0
+            MINOR=0
+            PATCH=0
+          else
+            IFS=. read -r MAJOR MINOR PATCH <<< "${LATEST_TAG#v}"
+          fi
+          NEXT_TAG="v${MAJOR}.${MINOR}.$((PATCH + 1))"
+          MINOR_TAG="v${MAJOR}.${MINOR}"
+
+          git tag -a "$NEXT_TAG" -m "chore(site): sync 205hlab docs, services, and icons ($NEXT_TAG)"
+          git push origin main "$NEXT_TAG"
           echo "changed=true" >> "$GITHUB_OUTPUT"
+          echo "tag=$NEXT_TAG" >> "$GITHUB_OUTPUT"
+          echo "minor_tag=$MINOR_TAG" >> "$GITHUB_OUTPUT"
 
   rebuild:
     needs: sync
@@ -60,4 +78,6 @@ jobs:
       packages: write
     uses: ./.github/workflows/build-and-push.yml
     with:
-      ref: main
+      ref: ${{ needs.sync.outputs.tag }}
+      tag: ${{ needs.sync.outputs.tag }}
+      minor_tag: ${{ needs.sync.outputs.minor_tag }}

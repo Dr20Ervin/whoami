@@ -152,7 +152,7 @@ docker compose down
 | Workflow | Trigger | Purpose |
 | :--- | :--- | :--- |
 | [`build-and-push.yml`](.github/workflows/build-and-push.yml) | Push (`main`, `dev`, `v*.*.*`), PR, dispatch, `workflow_call` | Builds OCI tar once, scans with Trivy (`CRITICAL`/`HIGH` fail), runs `nginx -t` and hardened `--read-only` smoke tests, pushes to `ghcr.io/dr20ervin/whoami` (`latest`/`sha-<short>` on `main`, `dev` on `dev`, `vX.Y.Z`/`vX.Y` on semver tags). |
-| [`sync-205hlab-docs.yml`](.github/workflows/sync-205hlab-docs.yml) | Daily `04:00 UTC`, `repository_dispatch`, manual | Pulls ADRs, runbooks, stack counts, and service icons from `Dr20Ervin/205hlab` via [`scripts/sync_205hlab_docs.py`](scripts/sync_205hlab_docs.py) and [`scripts/sync_205hlab_services.py`](scripts/sync_205hlab_services.py), commits changes to `main`, and calls `build-and-push.yml`. |
+| [`sync-205hlab-docs.yml`](.github/workflows/sync-205hlab-docs.yml) | Daily `04:00 UTC`, `repository_dispatch`, manual | Pulls ADRs, runbooks, stack counts, and service icons from `Dr20Ervin/205hlab` via [`scripts/sync_205hlab_docs.py`](scripts/sync_205hlab_docs.py) and [`scripts/sync_205hlab_services.py`](scripts/sync_205hlab_services.py), commits changes to `main`, auto-bumps the next SemVer patch tag (`vX.Y.(Z+1)`), and calls `build-and-push.yml` to publish the new tag, `vX.Y`, and `latest` to GHCR. |
 | [`security-gitleaks.yml`](.github/workflows/security-gitleaks.yml) | Push, PR, manual | Full-history Gitleaks secret scan (`fetch-depth: 0`). |
 | [`qodana_code_quality.yml`](.github/workflows/qodana_code_quality.yml) | Push (`main`, `releases/*`), PR, manual | JetBrains Qodana static analysis configured via [`qodana.yaml`](qodana.yaml). |
 
