@@ -1170,10 +1170,12 @@
         <div class="docs-panel">
           <div class="docs-panel-head">
             <h3>Operational Runbooks</h3>
-            <span class="cell-tag" data-sync="runbook-count">5 PROCEDURES</span>
+            <span class="cell-tag" data-sync="runbook-count">6 PROCEDURES</span>
           </div>
           <div class="doc-pager" data-sync="runbook-body">
-            <ul class="doc-list">
+            <input type="radio" name="runbook-page" id="runbook-page-1" class="sr-only" data-page-radio="1" aria-label="RUNBOOK page 1" checked>
+            <input type="radio" name="runbook-page" id="runbook-page-2" class="sr-only" data-page-radio="2" aria-label="RUNBOOK page 2">
+            <ul class="doc-list doc-page" data-page="1">
               <li>
                 <a href="https://github.com/Dr20Ervin/205hlab/blob/main/docs/runbooks/disaster-recovery.md" target="_blank" rel="noopener noreferrer" class="doc-item">
                   <span class="doc-id">SOP-01</span>
@@ -1210,8 +1212,29 @@
                 </a>
               </li>
             </ul>
-            <nav class="doc-pager-bar doc-pager-bar-single" aria-label="Operational Runbooks pagination">
-              <span class="pager-status">1 / 1</span>
+            <ul class="doc-list doc-page" data-page="2">
+              <li>
+                <a href="https://github.com/Dr20Ervin/205hlab/blob/main/docs/runbooks/zfs-pool-recovery.md" target="_blank" rel="noopener noreferrer" class="doc-item">
+                  <span class="doc-id">SOP-06</span>
+                  <span class="doc-title">OpenZFS BinPool Boot-Loop Isolation, zdb Uberblock Triage, RO Rescue, Mirror-Split Rebuild, &amp; zpool replace</span>
+                  <span class="doc-meta">RTO &lt; 15m &#8599;</span>
+                </a>
+              </li>
+            </ul>
+            <nav class="doc-pager-bar" data-page="1" aria-label="Operational Runbooks pagination, page 1">
+              <span class="doc-pager-nav">
+                <span class="pager-btn pager-btn-disabled" aria-disabled="true">&lt;</span>
+                <span class="pager-status">1 / 2</span>
+                <label for="runbook-page-2" class="pager-btn" aria-label="Next page">&gt;</label>
+              </span>
+              <button type="button" popovertarget="runbook-all-popover" class="pager-btn">[ All ]</button>
+            </nav>
+            <nav class="doc-pager-bar" data-page="2" aria-label="Operational Runbooks pagination, page 2">
+              <span class="doc-pager-nav">
+                <label for="runbook-page-1" class="pager-btn" aria-label="Previous page">&lt;</label>
+                <span class="pager-status">2 / 2</span>
+                <span class="pager-btn pager-btn-disabled" aria-disabled="true">&gt;</span>
+              </span>
               <button type="button" popovertarget="runbook-all-popover" class="pager-btn">[ All ]</button>
             </nav>
           </div>
@@ -1326,7 +1349,7 @@
       <div id="runbook-all-popover" popover class="uml-popover docs-popover">
         <div class="popover-bar">
           <div>
-            <span class="rail-index" data-sync="runbook-popover-count">5 PROCEDURES</span>
+            <span class="rail-index" data-sync="runbook-popover-count">6 PROCEDURES</span>
             <h3 class="popover-title">All Operational Runbooks</h3>
           </div>
           <button type="button" popovertarget="runbook-all-popover" popovertargetaction="hide" class="popover-close">[ Close / ESC ]</button>
@@ -1365,6 +1388,13 @@
               <a href="https://github.com/Dr20Ervin/205hlab/blob/main/docs/runbooks/power-outage-and-storage-health.md" target="_blank" rel="noopener noreferrer" class="doc-item">
                 <span class="doc-id">SOP-05</span>
                 <span class="doc-title">APC Back-UPS XS 950U Events, Post-Outage Boot, OpenZFS Scrubs, S.M.A.R.T., &amp; PG18 Checksums</span>
+                <span class="doc-meta">RTO &lt; 15m &#8599;</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://github.com/Dr20Ervin/205hlab/blob/main/docs/runbooks/zfs-pool-recovery.md" target="_blank" rel="noopener noreferrer" class="doc-item">
+                <span class="doc-id">SOP-06</span>
+                <span class="doc-title">OpenZFS BinPool Boot-Loop Isolation, zdb Uberblock Triage, RO Rescue, Mirror-Split Rebuild, &amp; zpool replace</span>
                 <span class="doc-meta">RTO &lt; 15m &#8599;</span>
               </a>
             </li>
