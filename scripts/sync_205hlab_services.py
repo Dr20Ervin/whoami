@@ -55,6 +55,7 @@ ICON_STACK_ALIASES: dict[str, str] = {
     "mariadb": "uptime-kuma",
     "omnitools": "web-tools",
     "paperless-ngx": "paperless",
+    "prometheus": "prom-exporters",
     "prometheus-node-exporter": "prom-exporters",
     "redis": "paperless",
     "timescaledb": "tracearr",

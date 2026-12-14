@@ -287,7 +287,7 @@
               In May 2026, during my second semester at UTCN, I built <strong>Pong Reloaded</strong> in C++20 and Raylib to go past plain OOP assignments, then showed the game to a professor for feedback. During the summer I upgraded the P710 to an i7-3770 and tried Unraid for a month after a brief run on Ubuntu. Unraid hid too much of the underlying OS, so I stopped for two months to plan things properly and rebuilt the tower in October as <strong>205hlab</strong> on bare-metal Ubuntu Server LTS.
             </p>
             <p>
-              Today <span data-sync="compose-count">34</span> Compose stacks run behind Traefik v3, CrowdSec behavioral IPS, and Authentik SSO, with dual Technitium DNS, PostgreSQL 18, RustFS S3 storage, Grafana Loki &amp; Alloy logging, <span data-sync="adr-number">12</span> ADRs, and <span data-sync="runbook-number">6</span> runbooks. No critical downtime so far, except for one time when I accidentally deleted Databasus's backup set during a database migration; luckily I always kept extra copies.
+              Today <span data-sync="compose-count">34</span> Compose stacks run behind Traefik v3, CrowdSec behavioral IPS, and Authentik SSO, with dual Technitium DNS, PostgreSQL 18, RustFS S3 storage, the full Grafana LGTM observability stack (Mimir, Loki, Tempo, Alloy, Grafana), <span data-sync="adr-number">13</span> ADRs, and <span data-sync="runbook-number">6</span> runbooks. No critical downtime so far, except for one time when I accidentally deleted Databasus's backup set during a database migration; luckily I always kept extra copies.
             </p>
             <div class="journey-moments">
               <h4 class="journey-moments-title">Current Work &amp; Rough Edges</h4>
@@ -605,10 +605,14 @@
                     <span class="evo-index">07</span>
                     <span class="evo-domain">Observability &amp; Telemetry</span>
                   </span>
-                  <span class="evo-winner">&rarr; Prometheus + Loki/Alloy + Grafana + Dual Kuma</span>
+                  <span class="evo-winner">&rarr; Full Grafana LGTM + Alloy + Dual Kuma</span>
                 </span>
               </span>
               <span class="evo-branch-list">
+                <span class="evo-branch-commit evo-sub-muted">
+                  <span class="evo-sub-dot" aria-hidden="true"></span>
+                  <span class="evo-sub-label">Prometheus v3 &middot; 2022&ndash;26</span>
+                </span>
                 <span class="evo-branch-commit evo-sub-muted">
                   <span class="evo-sub-dot" aria-hidden="true"></span>
                   <span class="evo-sub-label">Beszel &middot; Unraid 2026</span>
@@ -836,6 +840,7 @@
             <footer class="evo-pr-foot">
               <a href="https://github.com/Dr20Ervin/205hlab#-physical-infrastructure" target="_blank" rel="noopener noreferrer" class="term-link btn-tactile" data-umami-event="outbound-project" data-umami-event-repo="205hlab" data-umami-event-section="hardware">[ Hardware &amp; Storage &#8599; ]</a>
               <a href="https://github.com/Dr20Ervin/205hlab/blob/main/docs/runbooks/power-outage-and-storage-health.md" target="_blank" rel="noopener noreferrer" class="term-link btn-tactile">[ Power &amp; Storage Runbook &#8599; ]</a>
+              <a href="https://github.com/Dr20Ervin/205hlab/blob/main/docs/runbooks/zfs-pool-recovery.md" target="_blank" rel="noopener noreferrer" class="term-link btn-tactile">[ ZFS Pool Recovery Runbook &#8599; ]</a>
             </footer>
           </article>
 
@@ -1222,13 +1227,21 @@
                       <span class="evo-chip-tag">UNRAID 2026</span>
                     </div>
                   </div>
+                  <span class="evo-down" aria-hidden="true"></span>
+                  <div class="evo-step">
+                    <div class="evo-chip evo-chip-replaced">
+                      <img src="assets/icons/evolution/prometheus.svg" width="20" height="20" alt="" decoding="async" loading="lazy" class="evo-chip-icon">
+                      <span class="evo-chip-name">Prometheus v3</span>
+                      <span class="evo-chip-tag">2022&ndash;26</span>
+                    </div>
+                  </div>
                   <span class="evo-down-stem" aria-hidden="true"></span>
                   <div class="evo-main-branches">
                     <div class="evo-main-branch">
                       <span class="evo-main-arm" aria-hidden="true"></span>
                       <div class="evo-chip evo-chip-main">
-                        <img src="assets/icons/205hlab/prometheus.svg" width="20" height="20" alt="" decoding="async" loading="lazy" class="evo-chip-icon">
-                        <span class="evo-chip-name">Prometheus</span>
+                        <img src="assets/icons/205hlab/mimir.svg" width="20" height="20" alt="" decoding="async" loading="lazy" class="evo-chip-icon">
+                        <span class="evo-chip-name">Grafana Mimir</span>
                         <span class="evo-chip-tag">MAIN</span>
                       </div>
                     </div>
@@ -1237,6 +1250,14 @@
                       <div class="evo-chip evo-chip-main">
                         <img src="assets/icons/205hlab/loki.svg" width="20" height="20" alt="" decoding="async" loading="lazy" class="evo-chip-icon">
                         <span class="evo-chip-name">Grafana Loki</span>
+                        <span class="evo-chip-tag">MAIN</span>
+                      </div>
+                    </div>
+                    <div class="evo-main-branch">
+                      <span class="evo-main-arm" aria-hidden="true"></span>
+                      <div class="evo-chip evo-chip-main">
+                        <img src="assets/icons/205hlab/tempo.svg" width="20" height="20" alt="" decoding="async" loading="lazy" class="evo-chip-icon">
+                        <span class="evo-chip-name">Grafana Tempo</span>
                         <span class="evo-chip-tag">MAIN</span>
                       </div>
                     </div>
@@ -1252,7 +1273,7 @@
                       <span class="evo-main-arm" aria-hidden="true"></span>
                       <div class="evo-chip evo-chip-main">
                         <img src="assets/icons/205hlab/grafana.svg" width="20" height="20" alt="" decoding="async" loading="lazy" class="evo-chip-icon">
-                        <span class="evo-chip-name">Grafana</span>
+                        <span class="evo-chip-name">Grafana 13</span>
                         <span class="evo-chip-tag">MAIN</span>
                       </div>
                     </div>
@@ -1271,13 +1292,16 @@
               <div class="evo-rationale">
                 <span class="evo-subhead">Why I Switched</span>
                 <p>
-                  After early Prometheus and Grafana setups (plus a brief InfluxDB test), I tried lightweight Beszel during the 2026 Unraid phase before returning to full Prometheus v3 (6 exporters plus OpenWrt, CrowdSec, and NUT/PeaNUT scrapes) and Grafana 13 with versioned Git-synced dashboards across 4 folders (Core, Hardware, SaaS, Logs). Grafana Loki 3.7 (local SSD with RAM <code>tmpfs</code> WAL and 14-day compactor retention to keep <code>BinPool</code> HDDs silent) and opt-in Grafana Alloy (<code>loki.enable=true</code>, Traefik JSON, curated <code>journald</code>) centralize logs alongside dual Uptime Kuma v2 out-of-band alerting.
+                  After InfluxDB experiments, Beszel on Unraid, and standalone Prometheus v3 (capped at 30 days on the unmirrored QLC SSD), I unified telemetry into a 4-for-4 <strong>Full Grafana LGTM</strong> stack. <strong>Grafana Mimir 3.2</strong> replaced standalone Prometheus with a 24h local SSD head and <strong>365-day</strong> blocks on RustFS S3 (<code>mimir-blocks</code> on <code>BinPool</code>, 6h compactor to keep HDDs quiet), fed by <strong>Grafana Alloy</strong> across all 21 metric scrapes. <strong>Grafana Loki 3.7</strong> (RAM <code>tmpfs</code> WAL, 14-day SSD compactor) handles opt-in logs (<code>loki.enable=true</code>, Traefik JSON, curated <code>journald</code>), while zero-Kafka <strong>Grafana Tempo 3.1</strong> stores 7 days of traces on local SSD via Alloy OTel tail-sampling (<code>100%</code> errors/<code>&gt;500ms</code>, <code>10%</code> OK) from Traefik v3.8 and Authentik 2026.11 for clickable Logs &harr; Traces correlation. <strong>Grafana 13</strong> pairs 18 Git-synced dashboards across 5 folders with 21 CI-validated Mimir/Loki alert rules and dual Uptime Kuma v2 out-of-band alerting, while <strong>Grafana Pyroscope</strong> profiling is intentionally deferred on single-node production to avoid kernel eBPF privilege expansion (<code>CAP_BPF</code>/<code>pid: host</code>).
                 </p>
               </div>
             </div>
             <footer class="evo-pr-foot">
               <a href="https://github.com/Dr20Ervin/205hlab/blob/main/docs/adr/ADR-006-dual-instance-uptime-kuma-monitoring.md" target="_blank" rel="noopener noreferrer" class="term-link btn-tactile">[ ADR-006 &#8599; ]</a>
               <a href="https://github.com/Dr20Ervin/205hlab/blob/main/docs/adr/ADR-010-centralized-loki-alloy-logging.md" target="_blank" rel="noopener noreferrer" class="term-link btn-tactile">[ ADR-010 &#8599; ]</a>
+              <a href="https://github.com/Dr20Ervin/205hlab/blob/main/docs/adr/ADR-011-long-term-mimir-s3-metrics.md" target="_blank" rel="noopener noreferrer" class="term-link btn-tactile">[ ADR-011 &#8599; ]</a>
+              <a href="https://github.com/Dr20Ervin/205hlab/blob/main/docs/adr/ADR-012-lightweight-tempo-otel-tracing.md" target="_blank" rel="noopener noreferrer" class="term-link btn-tactile">[ ADR-012 &#8599; ]</a>
+              <a href="https://github.com/Dr20Ervin/205hlab/blob/main/docs/adr/ADR-013-defer-continuous-profiling-pyroscope.md" target="_blank" rel="noopener noreferrer" class="term-link btn-tactile">[ ADR-013 &#8599; ]</a>
               <a href="https://github.com/Dr20Ervin/205hlab/tree/main/grafana-dashboards" target="_blank" rel="noopener noreferrer" class="term-link btn-tactile" data-umami-event="outbound-project" data-umami-event-repo="205hlab" data-umami-event-section="grafana">[ Grafana Dashboards &#8599; ]</a>
             </footer>
           </article>

@@ -224,14 +224,14 @@
                 I treat it as a proper system with GitOps, nightly backups, and automated restore checks.
               </p>
               <ul class="detail-list">
-                <li><strong>CI &amp; GitOps Deployment:</strong> GitHub Actions tests every compose stack before Dockhand pulls updates from the <code>main</code> branch and injects encrypted secrets at deploy time, keeping plaintext <code>.env</code> files off disk.</li>
+                <li><strong>CI &amp; GitOps Deployment:</strong> GitHub Actions validates every compose stack, 18 Grafana Git Sync dashboards, and 21 Mimir/Loki alert rules (<code>mimirtool</code>) before Dockhand pulls updates from the <code>main</code> branch and injects encrypted secrets at deploy time, keeping plaintext <code>.env</code> files off disk.</li>
                 <li><strong>Backups &amp; Power Redundancy:</strong> Databasus runs daily encrypted backups (PostgreSQL 18, MariaDB, TimescaleDB) to RustFS S3 on the OpenZFS mirror (<code>BinPool/rustfs</code>) with ephemeral PostgreSQL 18 restore checks alongside 19 scheduled encrypted Dockhand Restic volume jobs, while NUT and PeaNUT monitor the APC UPS for graceful shutdowns.</li>
-                <li><strong>Security &amp; Observability:</strong> Public <code>*.205hlab.com</code> routes go through CrowdSec behavioral IPS and Authentik (OIDC/ForwardAuth), internal admin web interfaces stay LAN-only (<code>*.internal.205hlab.com</code>, including Traefik Manager and Vaultwarden), and Prometheus v3, Grafana Loki 3.7 + Alloy, Grafana 13, and dual-node Uptime Kuma handle monitoring.</li>
+                <li><strong>Security &amp; Observability:</strong> Public <code>*.205hlab.com</code> routes go through CrowdSec behavioral IPS and Authentik (OIDC/ForwardAuth), internal admin web interfaces stay LAN-only (<code>*.internal.205hlab.com</code>, including Traefik Manager and Vaultwarden), and the full Grafana LGTM stack (Mimir 3.2 on RustFS S3, Loki 3.7, Tempo 3.1, Alloy, Grafana 13) alongside dual-node Uptime Kuma handles monitoring.</li>
               </ul>
               <div class="mini-specs">
                 <div class="mini-spec-row"><span>CI / GITOPS</span><strong>GitHub Actions &middot; Dockhand</strong></div>
                 <div class="mini-spec-row"><span>BACKUPS / RPO</span><strong>Databasus + Restic &rarr; RustFS S3 &middot; 24h RPO</strong></div>
-                <div class="mini-spec-row"><span>OBSERVABILITY</span><strong>Prometheus v3 &middot; Loki &amp; Alloy &middot; Grafana 13 &middot; Kuma</strong></div>
+                <div class="mini-spec-row"><span>OBSERVABILITY</span><strong>Full Grafana LGTM &middot; Alloy &middot; Dual Kuma</strong></div>
                 <div class="mini-spec-row"><span>SECURITY / TLS</span><strong>CF WAF &middot; CrowdSec IPS &middot; DNS-01 ACME &middot; Authentik</strong></div>
               </div>
             </div>
@@ -271,14 +271,14 @@
               <h3>Fujitsu ESPRIMO P710</h3>
               <p>
                 Refurbished business desktop running containerized applications, Traefik reverse proxy ingress, CrowdSec behavioral IPS,
-                Authentik IAM, a hardened PostgreSQL 18 database server, Grafana Loki &amp; Alloy logging, RustFS S3 object storage,
-                and the mirrored <code>BinPool</code> OpenZFS pool for persistent storage.
+                Authentik IAM, a hardened PostgreSQL 18 database server, full Grafana LGTM observability (Mimir, Loki, Tempo, Alloy, Grafana 13),
+                RustFS S3 object storage, and the mirrored <code>BinPool</code> OpenZFS pool for persistent storage.
               </p>
               <div class="mini-specs">
                 <div class="mini-spec-row"><span>CPU / RAM</span><strong>Intel i7-3770 &middot; 32 GB DDR3</strong></div>
                 <div class="mini-spec-row"><span>OS &amp; SCRATCH SSDs</span><strong>240 GB A400 + 480 GB SU630</strong></div>
                 <div class="mini-spec-row"><span>ZFS MIRROR</span><strong>2&times; 4 TB Hitachi Enterprise</strong></div>
-                <div class="mini-spec-row"><span>KEY ADRS</span><strong><a href="https://github.com/Dr20Ervin/205hlab/blob/main/docs/adr/ADR-001-centralized-postgresql-18.md" target="_blank" rel="noopener noreferrer" class="term-link">ADR-001</a> &middot; <a href="https://github.com/Dr20Ervin/205hlab/blob/main/docs/adr/ADR-004-dockhand-gitops-continuous-deployment.md" target="_blank" rel="noopener noreferrer" class="term-link">ADR-004</a> &middot; <a href="https://github.com/Dr20Ervin/205hlab/blob/main/docs/adr/ADR-009-centralized-rustfs-s3-object-storage.md" target="_blank" rel="noopener noreferrer" class="term-link">ADR-009</a> &middot; <a href="https://github.com/Dr20Ervin/205hlab/blob/main/docs/adr/ADR-010-centralized-loki-alloy-logging.md" target="_blank" rel="noopener noreferrer" class="term-link">ADR-010 &#8599;</a></strong></div>
+                <div class="mini-spec-row"><span>KEY ADRS</span><strong><a href="https://github.com/Dr20Ervin/205hlab/blob/main/docs/adr/ADR-001-centralized-postgresql-18.md" target="_blank" rel="noopener noreferrer" class="term-link">ADR-001</a> &middot; <a href="https://github.com/Dr20Ervin/205hlab/blob/main/docs/adr/ADR-004-dockhand-gitops-continuous-deployment.md" target="_blank" rel="noopener noreferrer" class="term-link">ADR-004</a> &middot; <a href="https://github.com/Dr20Ervin/205hlab/blob/main/docs/adr/ADR-009-centralized-rustfs-s3-object-storage.md" target="_blank" rel="noopener noreferrer" class="term-link">ADR-009</a> &middot; <a href="https://github.com/Dr20Ervin/205hlab/blob/main/docs/adr/ADR-011-long-term-mimir-s3-metrics.md" target="_blank" rel="noopener noreferrer" class="term-link">ADR-011</a> &middot; <a href="https://github.com/Dr20Ervin/205hlab/blob/main/docs/adr/ADR-012-lightweight-tempo-otel-tracing.md" target="_blank" rel="noopener noreferrer" class="term-link">ADR-012 &#8599;</a></strong></div>
               </div>
             </div>
 
@@ -306,7 +306,7 @@
               <ol class="trace-steps">
                 <li><strong>Cloudflare Edge:</strong> Uses DNSSEC hostname lookup, enforces WAF security policies, and routes HTTPS (443) through the Cloudflare-allowlisted WAN port.</li>
                 <li><strong>OpenWrt AX6S:</strong> Routes traffic across VLANs to the Traefik entry point on Node 1.</li>
-                <li><strong>Traefik, CrowdSec &amp; Authentik:</strong> Validates TLS, screens requests via the CrowdSec stream bouncer (<code>v1.8.2</code>), and enforces native OIDC or ForwardAuth policy per <a href="https://github.com/Dr20Ervin/205hlab/blob/main/docs/adr/ADR-002-authentik-unified-iam.md" target="_blank" rel="noopener noreferrer" class="term-link">ADR-002</a>.</li>
+                <li><strong>Traefik, CrowdSec &amp; Authentik:</strong> Validates TLS, screens requests via the CrowdSec stream bouncer (<code>v1.8.2</code>), propagates OpenTelemetry W3C traces into Alloy/Tempo (<a href="https://github.com/Dr20Ervin/205hlab/blob/main/docs/adr/ADR-012-lightweight-tempo-otel-tracing.md" target="_blank" rel="noopener noreferrer" class="term-link">ADR-012</a>), and enforces native OIDC or ForwardAuth policy per <a href="https://github.com/Dr20Ervin/205hlab/blob/main/docs/adr/ADR-002-authentik-unified-iam.md" target="_blank" rel="noopener noreferrer" class="term-link">ADR-002</a>.</li>
                 <li><strong>Application &amp; PostgreSQL 18:</strong> Serves the isolated container application backed by the centralized database and ZFS mirror.</li>
               </ol>
               <div class="term-actions">
@@ -610,7 +610,7 @@
                   <img src="assets/icons/205hlab/profilarr.svg" alt="Profilarr" width="34" height="34" decoding="async" class="service-icon">
                   <span class="service-name">Profilarr</span>
                 </a>
-                <a href="https://github.com/Dr20Ervin/205hlab/tree/main/compose" target="_blank" rel="noopener noreferrer" class="service-tile">
+                <a href="https://github.com/Dr20Ervin/205hlab/tree/main/compose/prom-exporters" target="_blank" rel="noopener noreferrer" class="service-tile">
                   <img src="assets/icons/205hlab/prometheus.svg" alt="Prometheus" width="34" height="34" decoding="async" class="service-icon">
                   <span class="service-name">Prometheus</span>
                 </a>
@@ -728,7 +728,7 @@
                   <img src="assets/icons/205hlab/profilarr.svg" alt="" width="34" height="34" decoding="async" class="service-icon">
                   <span class="service-name">Profilarr</span>
                 </a>
-                <a href="https://github.com/Dr20Ervin/205hlab/tree/main/compose" target="_blank" rel="noopener noreferrer" class="service-tile" tabindex="-1">
+                <a href="https://github.com/Dr20Ervin/205hlab/tree/main/compose/prom-exporters" target="_blank" rel="noopener noreferrer" class="service-tile" tabindex="-1">
                   <img src="assets/icons/205hlab/prometheus.svg" alt="" width="34" height="34" decoding="async" class="service-icon">
                   <span class="service-name">Prometheus</span>
                 </a>
@@ -1041,7 +1041,7 @@
         <div class="docs-panel">
           <div class="docs-panel-head">
             <h3>Architecture Decision Records</h3>
-            <span class="cell-tag" data-sync="adr-count">12 ACCEPTED</span>
+            <span class="cell-tag" data-sync="adr-count">13 ACCEPTED</span>
           </div>
           <div class="doc-pager" data-sync="adr-body">
             <input type="radio" name="adr-page" id="adr-page-1" class="sr-only" data-page-radio="1" aria-label="ADR page 1" checked>
@@ -1133,6 +1133,13 @@
                 <a href="https://github.com/Dr20Ervin/205hlab/blob/main/docs/adr/ADR-012-lightweight-tempo-otel-tracing.md" target="_blank" rel="noopener noreferrer" class="doc-item">
                   <span class="doc-id">ADR-012</span>
                   <span class="doc-title">Deploy Lightweight Grafana Tempo on Local SSD with Alloy Tail-Sampling for Full LGTM Tracing</span>
+                  <span class="doc-meta">Observability &#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://github.com/Dr20Ervin/205hlab/blob/main/docs/adr/ADR-013-defer-continuous-profiling-pyroscope.md" target="_blank" rel="noopener noreferrer" class="doc-item">
+                  <span class="doc-id">ADR-013</span>
+                  <span class="doc-title">Defer Continuous Profiling (Grafana Pyroscope) on Single-Node Production</span>
                   <span class="doc-meta">Observability &#8599;</span>
                 </a>
               </li>
@@ -1247,7 +1254,7 @@
       <div id="adr-all-popover" popover class="uml-popover docs-popover">
         <div class="popover-bar">
           <div>
-            <span class="rail-index" data-sync="adr-popover-count">12 ACCEPTED</span>
+            <span class="rail-index" data-sync="adr-popover-count">13 ACCEPTED</span>
             <h3 class="popover-title">All Architecture Decision Records</h3>
           </div>
           <button type="button" popovertarget="adr-all-popover" popovertargetaction="hide" class="popover-close">[ Close / ESC ]</button>
@@ -1335,6 +1342,13 @@
               <a href="https://github.com/Dr20Ervin/205hlab/blob/main/docs/adr/ADR-012-lightweight-tempo-otel-tracing.md" target="_blank" rel="noopener noreferrer" class="doc-item">
                 <span class="doc-id">ADR-012</span>
                 <span class="doc-title">Deploy Lightweight Grafana Tempo on Local SSD with Alloy Tail-Sampling for Full LGTM Tracing</span>
+                <span class="doc-meta">Observability &#8599;</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://github.com/Dr20Ervin/205hlab/blob/main/docs/adr/ADR-013-defer-continuous-profiling-pyroscope.md" target="_blank" rel="noopener noreferrer" class="doc-item">
+                <span class="doc-id">ADR-013</span>
+                <span class="doc-title">Defer Continuous Profiling (Grafana Pyroscope) on Single-Node Production</span>
                 <span class="doc-meta">Observability &#8599;</span>
               </a>
             </li>
