@@ -8,6 +8,7 @@ import html
 import pathlib
 import re
 import sys
+import urllib.parse
 import urllib.request
 
 RAW_BASE_URL = "https://raw.githubusercontent.com/Dr20Ervin/205hlab/main"
@@ -77,6 +78,22 @@ def _clean_markdown(text: str) -> str:
     return " ".join(cleaned.split())
 
 
+def _resolve_doc_url(href: str, rel_dir: str) -> str:
+    """Validate and resolve a synced doc href to an HTTPS URL."""
+    cleaned = href.strip()
+    if not cleaned or any(ch.isspace() or ord(ch) < 32 for ch in cleaned):
+        raise ValueError(f"Unsafe doc href: {href!r}")
+    parsed = urllib.parse.urlparse(cleaned)
+    if parsed.scheme or cleaned.startswith("//"):
+        if parsed.scheme != "https" or not parsed.netloc:
+            raise ValueError(f"Refusing non-HTTPS doc URL: {href!r}")
+        return cleaned
+    parts = cleaned.split("/")
+    if cleaned.startswith("/") or ".." in parts or "" in parts:
+        raise ValueError(f"Unsafe relative doc href: {href!r}")
+    return f"{BLOB_BASE_URL}/{rel_dir}/{cleaned}"
+
+
 def parse_adrs(markdown: str) -> list[DocEntry]:
     entries: list[DocEntry] = []
     for line in _extract_section_lines(markdown, "Architecture Decision Log"):
@@ -87,8 +104,7 @@ def parse_adrs(markdown: str) -> list[DocEntry]:
         if status.lower() != "accepted":
             continue
         domain = _clean_markdown(match.group("domain")).split("&")[0].strip()
-        href = match.group("href").strip()
-        url = href if href.startswith("http") else f"{BLOB_BASE_URL}/docs/adr/{href}"
+        url = _resolve_doc_url(match.group("href"), "docs/adr")
         entries.append(
             DocEntry(
                 doc_id=_clean_markdown(match.group("id")),
@@ -124,8 +140,7 @@ def parse_runbooks(markdown: str) -> list[DocEntry]:
     ):
         match = RUNBOOK_ROW_RE.match(line.strip())
         assert match is not None
-        href = match.group("href").strip()
-        url = href if href.startswith("http") else f"{BLOB_BASE_URL}/docs/runbooks/{href}"
+        url = _resolve_doc_url(match.group("href"), "docs/runbooks")
         entries.append(
             DocEntry(
                 doc_id=f"SOP-{idx:02d}",

@@ -81,8 +81,9 @@ def _build_request(url: str, accept: str | None = None) -> urllib.request.Reques
     headers = {"User-Agent": "whoami-services-sync/1.0"}
     if accept:
         headers["Accept"] = accept
+    parsed = urllib.parse.urlparse(url)
     token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
-    if token:
+    if token and parsed.scheme == "https" and parsed.hostname == "api.github.com":
         headers["Authorization"] = f"Bearer {token}"
     return urllib.request.Request(url, headers=headers)
 
@@ -210,39 +211,74 @@ def _raster_dimensions(content: bytes, suffix: str) -> tuple[int, int]:
     return 34, 34
 
 
-def _is_clean_svg_attr(attr_name: str) -> bool:
+BLOCKED_SVG_TAGS = {"script", "foreignobject", "iframe", "object", "embed"}
+ALLOWED_RASTER_DATA_PREFIXES = (
+    "data:image/png;",
+    "data:image/jpeg;",
+    "data:image/webp;",
+    "data:image/gif;",
+    "data:img/png;",
+)
+
+
+def _local_name(name: str) -> str:
+    return name.rsplit("}", 1)[-1].lower()
+
+
+def _is_blocked_svg_tag(tag: str) -> bool:
+    return ("}" in tag and not tag.startswith(f"{{{SVG_NS}}}")) or (
+        _local_name(tag) in BLOCKED_SVG_TAGS
+    )
+
+
+def _is_clean_svg_attr(attr_name: str, attr_value: str) -> bool:
     if attr_name.startswith("data-"):
         return False
     if "}" in attr_name:
-        return attr_name.startswith(f"{{{XLINK_NS}}}") or attr_name.startswith(
-            f"{{{XML_NS}}}"
-        )
+        if not (
+            attr_name.startswith(f"{{{XLINK_NS}}}")
+            or attr_name.startswith(f"{{{XML_NS}}}")
+        ):
+            return False
+    local = _local_name(attr_name)
+    if local.startswith("on"):
+        return False
+    if local == "href":
+        val = attr_value.strip()
+        val_lower = val.lower()
+        return val.startswith("#") or val_lower.startswith(ALLOWED_RASTER_DATA_PREFIXES)
     return True
 
 
 def _strip_svg_metadata(element: ElementTree.Element) -> None:
     for child in list(element):
-        if "}" in child.tag and not child.tag.startswith(f"{{{SVG_NS}}}"):
+        if _is_blocked_svg_tag(child.tag):
             element.remove(child)
         else:
             _strip_svg_metadata(child)
 
-    for attr_name in list(element.attrib):
-        if not _is_clean_svg_attr(attr_name):
+    for attr_name, attr_value in list(element.attrib.items()):
+        if not _is_clean_svg_attr(attr_name, attr_value):
             del element.attrib[attr_name]
 
 
 def _sanitize_svg(content: bytes) -> bytes:
     raw_text = content.decode("utf-8", errors="ignore")
+    if re.search(r"<!\s*(?:DOCTYPE|ENTITY)\b", raw_text, flags=re.IGNORECASE):
+        raise ValueError("Refusing SVG containing DOCTYPE or ENTITY declaration")
+
     has_extra_ns = bool(re.search(r"\bxmlns:(?!xlink\b)[A-Za-z0-9_-]+=", raw_text))
     has_unused_xlink = "xmlns:xlink=" in raw_text and "xlink:" not in raw_text.replace(
         "xmlns:xlink=", ""
     )
 
     root = ElementTree.fromstring(content)
+    if _is_blocked_svg_tag(root.tag):
+        raise ValueError(f"Refusing SVG with blocked root tag: {root.tag!r}")
+
     needs_attr_or_tag_strip = any(
-        ("}" in el.tag and not el.tag.startswith(f"{{{SVG_NS}}}"))
-        or any(not _is_clean_svg_attr(k) for k in el.attrib)
+        _is_blocked_svg_tag(el.tag)
+        or any(not _is_clean_svg_attr(k, v) for k, v in el.attrib.items())
         for el in root.iter()
     )
     if not (has_extra_ns or has_unused_xlink or needs_attr_or_tag_strip):
