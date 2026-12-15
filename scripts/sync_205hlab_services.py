@@ -289,6 +289,23 @@ def _is_blocked_svg_tag(tag: str) -> bool:
     )
 
 
+def _has_unsafe_css_text(text: str) -> bool:
+    cleaned = re.sub(r"/\*.*?\*/", "", text, flags=re.S)
+    if re.search(r"(?:javascript|vbscript)\s*:|@import\b", cleaned, flags=re.IGNORECASE):
+        return True
+    for match in re.finditer(r"url\s*\(([^)]*)\)", cleaned, flags=re.IGNORECASE):
+        target = match.group(1).strip().strip("\"'").strip()
+        if not target.startswith("#"):
+            return True
+    return False
+
+
+def _is_unsafe_style_element(element: ElementTree.Element) -> bool:
+    return _local_name(element.tag) == "style" and _has_unsafe_css_text(
+        "".join(element.itertext())
+    )
+
+
 def _is_clean_svg_attr(attr_name: str, attr_value: str) -> bool:
     if attr_name.startswith("data-"):
         return False
@@ -301,12 +318,8 @@ def _is_clean_svg_attr(attr_name: str, attr_value: str) -> bool:
     local = _local_name(attr_name)
     if local.startswith("on"):
         return False
-    if re.search(r"(?:javascript|vbscript)\s*:|@import\b", attr_value, flags=re.IGNORECASE):
+    if _has_unsafe_css_text(attr_value):
         return False
-    for match in re.finditer(r"url\s*\(([^)]*)\)", attr_value, flags=re.IGNORECASE):
-        target = match.group(1).strip().strip("\"'").strip()
-        if not target.startswith("#"):
-            return False
     if local in URL_BEARING_SVG_ATTRS:
         val = attr_value.strip()
         val_lower = val.lower()
@@ -316,7 +329,7 @@ def _is_clean_svg_attr(attr_name: str, attr_value: str) -> bool:
 
 def _strip_svg_metadata(element: ElementTree.Element) -> None:
     for child in list(element):
-        if _is_blocked_svg_tag(child.tag):
+        if _is_blocked_svg_tag(child.tag) or _is_unsafe_style_element(child):
             element.remove(child)
         else:
             _strip_svg_metadata(child)
@@ -337,11 +350,12 @@ def _sanitize_svg(content: bytes) -> bytes:
     )
 
     root = ElementTree.fromstring(content)
-    if _is_blocked_svg_tag(root.tag):
+    if _is_blocked_svg_tag(root.tag) or _is_unsafe_style_element(root):
         raise ValueError(f"Refusing SVG with blocked root tag: {root.tag!r}")
 
     needs_attr_or_tag_strip = any(
         _is_blocked_svg_tag(el.tag)
+        or _is_unsafe_style_element(el)
         or any(not _is_clean_svg_attr(k, v) for k, v in el.attrib.items())
         for el in root.iter()
     )
