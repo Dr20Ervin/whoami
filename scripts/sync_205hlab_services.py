@@ -11,6 +11,7 @@ import pathlib
 import re
 import struct
 import sys
+import urllib.error
 import urllib.parse
 import urllib.request
 from xml.etree import ElementTree
@@ -77,19 +78,51 @@ class ServiceIcon:
         self.height = height
 
 
+def _is_github_api_url(url: str) -> bool:
+    parsed = urllib.parse.urlparse(url)
+    return (
+        parsed.scheme == "https"
+        and parsed.hostname == "api.github.com"
+        and parsed.port in (None, 443)
+    )
+
+
+class _SafeRedirectHandler(urllib.request.HTTPRedirectHandler):
+    """Reject non-HTTPS redirects and strip Authorization off api.github.com."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        parsed = urllib.parse.urlparse(newurl)
+        if parsed.scheme != "https":
+            raise urllib.error.HTTPError(
+                newurl,
+                code,
+                f"Refusing non-HTTPS redirect to {newurl!r}",
+                headers,
+                fp,
+            )
+        new_req = super().redirect_request(req, fp, code, msg, headers, newurl)
+        if new_req is not None and not _is_github_api_url(new_req.full_url):
+            for hdr_map in (new_req.headers, new_req.unredirected_hdrs):
+                for key in [k for k in hdr_map if k.lower() == "authorization"]:
+                    del hdr_map[key]
+        return new_req
+
+
+_URL_OPENER = urllib.request.build_opener(_SafeRedirectHandler)
+
+
 def _build_request(url: str, accept: str | None = None) -> urllib.request.Request:
     headers = {"User-Agent": "whoami-services-sync/1.0"}
     if accept:
         headers["Accept"] = accept
-    parsed = urllib.parse.urlparse(url)
     token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
-    if token and parsed.scheme == "https" and parsed.hostname == "api.github.com":
+    if token and _is_github_api_url(url):
         headers["Authorization"] = f"Bearer {token}"
     return urllib.request.Request(url, headers=headers)
 
 
 def _http_get_bytes(url: str, accept: str | None = None) -> bytes:
-    with urllib.request.urlopen(_build_request(url, accept=accept), timeout=25) as resp:
+    with _URL_OPENER.open(_build_request(url, accept=accept), timeout=25) as resp:
         data: bytes = resp.read()
     return data
 
@@ -211,7 +244,32 @@ def _raster_dimensions(content: bytes, suffix: str) -> tuple[int, int]:
     return 34, 34
 
 
-BLOCKED_SVG_TAGS = {"script", "foreignobject", "iframe", "object", "embed"}
+BLOCKED_SVG_TAGS = {
+    "a",
+    "animate",
+    "animatecolor",
+    "animatemotion",
+    "animatetransform",
+    "discard",
+    "embed",
+    "foreignobject",
+    "handler",
+    "iframe",
+    "mpath",
+    "object",
+    "script",
+    "set",
+}
+URL_BEARING_SVG_ATTRS = {
+    "href",
+    "src",
+    "action",
+    "formaction",
+    "poster",
+    "to",
+    "from",
+    "values",
+}
 ALLOWED_RASTER_DATA_PREFIXES = (
     "data:image/png;",
     "data:image/jpeg;",
@@ -243,7 +301,13 @@ def _is_clean_svg_attr(attr_name: str, attr_value: str) -> bool:
     local = _local_name(attr_name)
     if local.startswith("on"):
         return False
-    if local == "href":
+    if re.search(r"(?:javascript|vbscript)\s*:|@import\b", attr_value, flags=re.IGNORECASE):
+        return False
+    for match in re.finditer(r"url\s*\(([^)]*)\)", attr_value, flags=re.IGNORECASE):
+        target = match.group(1).strip().strip("\"'").strip()
+        if not target.startswith("#"):
+            return False
+    if local in URL_BEARING_SVG_ATTRS:
         val = attr_value.strip()
         val_lower = val.lower()
         return val.startswith("#") or val_lower.startswith(ALLOWED_RASTER_DATA_PREFIXES)
