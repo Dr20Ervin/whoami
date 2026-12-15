@@ -289,13 +289,25 @@ def _is_blocked_svg_tag(tag: str) -> bool:
     )
 
 
+FRAGMENT_REF_RE = re.compile(r"^#[A-Za-z0-9_.:-]+$")
+UNSAFE_CSS_RE = re.compile(
+    r"(?:javascript|vbscript|https?|file|ftp|data)\s*:"
+    r"|//"
+    r"|@(?:import|font-face|namespace)\b"
+    r"|(?:(?:-webkit-)?image-set|expression|src)\s*\("
+    r"|(?:-moz-binding|behavior)\s*:",
+    flags=re.IGNORECASE,
+)
+
+
 def _has_unsafe_css_text(text: str) -> bool:
-    cleaned = re.sub(r"/\*.*?\*/", "", text, flags=re.S)
-    if re.search(r"(?:javascript|vbscript)\s*:|@import\b", cleaned, flags=re.IGNORECASE):
+    if "\\" in text or "/*" in text or "*/" in text:
         return True
-    for match in re.finditer(r"url\s*\(([^)]*)\)", cleaned, flags=re.IGNORECASE):
+    if UNSAFE_CSS_RE.search(text):
+        return True
+    for match in re.finditer(r"\burl\s*\(([^)]*)\)?", text, flags=re.IGNORECASE):
         target = match.group(1).strip().strip("\"'").strip()
-        if not target.startswith("#"):
+        if not FRAGMENT_REF_RE.fullmatch(target):
             return True
     return False
 
@@ -318,12 +330,16 @@ def _is_clean_svg_attr(attr_name: str, attr_value: str) -> bool:
     local = _local_name(attr_name)
     if local.startswith("on"):
         return False
-    if _has_unsafe_css_text(attr_value):
+    if "\\" in attr_value or "/*" in attr_value or "*/" in attr_value:
         return False
     if local in URL_BEARING_SVG_ATTRS:
         val = attr_value.strip()
         val_lower = val.lower()
-        return val.startswith("#") or val_lower.startswith(ALLOWED_RASTER_DATA_PREFIXES)
+        return bool(FRAGMENT_REF_RE.fullmatch(val)) or val_lower.startswith(
+            ALLOWED_RASTER_DATA_PREFIXES
+        )
+    if _has_unsafe_css_text(attr_value):
+        return False
     return True
 
 
@@ -343,6 +359,8 @@ def _sanitize_svg(content: bytes) -> bytes:
     raw_text = content.decode("utf-8", errors="ignore")
     if re.search(r"<!\s*(?:DOCTYPE|ENTITY)\b", raw_text, flags=re.IGNORECASE):
         raise ValueError("Refusing SVG containing DOCTYPE or ENTITY declaration")
+    if re.search(r"<\?(?!xml(?:\s|\?>))", raw_text, flags=re.IGNORECASE):
+        raise ValueError("Refusing SVG containing XML processing instruction")
 
     has_extra_ns = bool(re.search(r"\bxmlns:(?!xlink\b)[A-Za-z0-9_-]+=", raw_text))
     has_unused_xlink = "xmlns:xlink=" in raw_text and "xlink:" not in raw_text.replace(
@@ -350,8 +368,12 @@ def _sanitize_svg(content: bytes) -> bytes:
     )
 
     root = ElementTree.fromstring(content)
-    if _is_blocked_svg_tag(root.tag) or _is_unsafe_style_element(root):
-        raise ValueError(f"Refusing SVG with blocked root tag: {root.tag!r}")
+    if (
+        _local_name(root.tag) != "svg"
+        or _is_blocked_svg_tag(root.tag)
+        or _is_unsafe_style_element(root)
+    ):
+        raise ValueError(f"Refusing SVG with invalid root tag: {root.tag!r}")
 
     needs_attr_or_tag_strip = any(
         _is_blocked_svg_tag(el.tag)
