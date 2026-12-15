@@ -11,6 +11,7 @@ import pathlib
 import re
 import struct
 import sys
+import urllib.error
 import urllib.parse
 import urllib.request
 from xml.etree import ElementTree
@@ -77,18 +78,51 @@ class ServiceIcon:
         self.height = height
 
 
+def _is_github_api_url(url: str) -> bool:
+    parsed = urllib.parse.urlparse(url)
+    return (
+        parsed.scheme == "https"
+        and parsed.hostname == "api.github.com"
+        and parsed.port in (None, 443)
+    )
+
+
+class _SafeRedirectHandler(urllib.request.HTTPRedirectHandler):
+    """Reject non-HTTPS redirects and strip Authorization off api.github.com."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        parsed = urllib.parse.urlparse(newurl)
+        if parsed.scheme != "https":
+            raise urllib.error.HTTPError(
+                newurl,
+                code,
+                f"Refusing non-HTTPS redirect to {newurl!r}",
+                headers,
+                fp,
+            )
+        new_req = super().redirect_request(req, fp, code, msg, headers, newurl)
+        if new_req is not None and not _is_github_api_url(new_req.full_url):
+            for hdr_map in (new_req.headers, new_req.unredirected_hdrs):
+                for key in [k for k in hdr_map if k.lower() == "authorization"]:
+                    del hdr_map[key]
+        return new_req
+
+
+_URL_OPENER = urllib.request.build_opener(_SafeRedirectHandler)
+
+
 def _build_request(url: str, accept: str | None = None) -> urllib.request.Request:
     headers = {"User-Agent": "whoami-services-sync/1.0"}
     if accept:
         headers["Accept"] = accept
     token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
-    if token:
+    if token and _is_github_api_url(url):
         headers["Authorization"] = f"Bearer {token}"
     return urllib.request.Request(url, headers=headers)
 
 
 def _http_get_bytes(url: str, accept: str | None = None) -> bytes:
-    with urllib.request.urlopen(_build_request(url, accept=accept), timeout=25) as resp:
+    with _URL_OPENER.open(_build_request(url, accept=accept), timeout=25) as resp:
         data: bytes = resp.read()
     return data
 
@@ -210,39 +244,141 @@ def _raster_dimensions(content: bytes, suffix: str) -> tuple[int, int]:
     return 34, 34
 
 
-def _is_clean_svg_attr(attr_name: str) -> bool:
+BLOCKED_SVG_TAGS = {
+    "a",
+    "animate",
+    "animatecolor",
+    "animatemotion",
+    "animatetransform",
+    "discard",
+    "embed",
+    "foreignobject",
+    "handler",
+    "iframe",
+    "mpath",
+    "object",
+    "script",
+    "set",
+}
+URL_BEARING_SVG_ATTRS = {
+    "href",
+    "src",
+    "action",
+    "formaction",
+    "poster",
+    "to",
+    "from",
+    "values",
+}
+ALLOWED_RASTER_DATA_PREFIXES = (
+    "data:image/png;",
+    "data:image/jpeg;",
+    "data:image/webp;",
+    "data:image/gif;",
+    "data:img/png;",
+)
+
+
+def _local_name(name: str) -> str:
+    return name.rsplit("}", 1)[-1].lower()
+
+
+def _is_blocked_svg_tag(tag: str) -> bool:
+    return ("}" in tag and not tag.startswith(f"{{{SVG_NS}}}")) or (
+        _local_name(tag) in BLOCKED_SVG_TAGS
+    )
+
+
+FRAGMENT_REF_RE = re.compile(r"^#[A-Za-z0-9_.:-]+$")
+UNSAFE_CSS_RE = re.compile(
+    r"(?:javascript|vbscript|https?|file|ftp|data)\s*:"
+    r"|//"
+    r"|@(?:import|font-face|namespace)\b"
+    r"|(?:(?:-webkit-)?image-set|expression|src)\s*\("
+    r"|(?:-moz-binding|behavior)\s*:",
+    flags=re.IGNORECASE,
+)
+
+
+def _has_unsafe_css_text(text: str) -> bool:
+    if "\\" in text or "/*" in text or "*/" in text:
+        return True
+    if UNSAFE_CSS_RE.search(text):
+        return True
+    for match in re.finditer(r"\burl\s*\(([^)]*)\)?", text, flags=re.IGNORECASE):
+        target = match.group(1).strip().strip("\"'").strip()
+        if not FRAGMENT_REF_RE.fullmatch(target):
+            return True
+    return False
+
+
+def _is_unsafe_style_element(element: ElementTree.Element) -> bool:
+    return _local_name(element.tag) == "style" and _has_unsafe_css_text(
+        "".join(element.itertext())
+    )
+
+
+def _is_clean_svg_attr(attr_name: str, attr_value: str) -> bool:
     if attr_name.startswith("data-"):
         return False
     if "}" in attr_name:
-        return attr_name.startswith(f"{{{XLINK_NS}}}") or attr_name.startswith(
-            f"{{{XML_NS}}}"
+        if not (
+            attr_name.startswith(f"{{{XLINK_NS}}}")
+            or attr_name.startswith(f"{{{XML_NS}}}")
+        ):
+            return False
+    local = _local_name(attr_name)
+    if local.startswith("on"):
+        return False
+    if "\\" in attr_value or "/*" in attr_value or "*/" in attr_value:
+        return False
+    if local in URL_BEARING_SVG_ATTRS:
+        val = attr_value.strip()
+        val_lower = val.lower()
+        return bool(FRAGMENT_REF_RE.fullmatch(val)) or val_lower.startswith(
+            ALLOWED_RASTER_DATA_PREFIXES
         )
+    if _has_unsafe_css_text(attr_value):
+        return False
     return True
 
 
 def _strip_svg_metadata(element: ElementTree.Element) -> None:
     for child in list(element):
-        if "}" in child.tag and not child.tag.startswith(f"{{{SVG_NS}}}"):
+        if _is_blocked_svg_tag(child.tag) or _is_unsafe_style_element(child):
             element.remove(child)
         else:
             _strip_svg_metadata(child)
 
-    for attr_name in list(element.attrib):
-        if not _is_clean_svg_attr(attr_name):
+    for attr_name, attr_value in list(element.attrib.items()):
+        if not _is_clean_svg_attr(attr_name, attr_value):
             del element.attrib[attr_name]
 
 
 def _sanitize_svg(content: bytes) -> bytes:
     raw_text = content.decode("utf-8", errors="ignore")
+    if re.search(r"<!\s*(?:DOCTYPE|ENTITY)\b", raw_text, flags=re.IGNORECASE):
+        raise ValueError("Refusing SVG containing DOCTYPE or ENTITY declaration")
+    if re.search(r"<\?(?!xml(?:\s|\?>))", raw_text, flags=re.IGNORECASE):
+        raise ValueError("Refusing SVG containing XML processing instruction")
+
     has_extra_ns = bool(re.search(r"\bxmlns:(?!xlink\b)[A-Za-z0-9_-]+=", raw_text))
     has_unused_xlink = "xmlns:xlink=" in raw_text and "xlink:" not in raw_text.replace(
         "xmlns:xlink=", ""
     )
 
     root = ElementTree.fromstring(content)
+    if (
+        _local_name(root.tag) != "svg"
+        or _is_blocked_svg_tag(root.tag)
+        or _is_unsafe_style_element(root)
+    ):
+        raise ValueError(f"Refusing SVG with invalid root tag: {root.tag!r}")
+
     needs_attr_or_tag_strip = any(
-        ("}" in el.tag and not el.tag.startswith(f"{{{SVG_NS}}}"))
-        or any(not _is_clean_svg_attr(k) for k in el.attrib)
+        _is_blocked_svg_tag(el.tag)
+        or _is_unsafe_style_element(el)
+        or any(not _is_clean_svg_attr(k, v) for k, v in el.attrib.items())
         for el in root.iter()
     )
     if not (has_extra_ns or has_unused_xlink or needs_attr_or_tag_strip):

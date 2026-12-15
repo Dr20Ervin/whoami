@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1.7
 
-FROM alpine:3.21 AS assets
+FROM alpine:3.24 AS assets
 WORKDIR /work
 
 COPY site/ ./site/

@@ -16,6 +16,25 @@ if [ -n "$UMAMI_WEBSITE_ID" ]; then
             ;;
     esac
 
+    NL=$(printf '\nx')
+    NL=${NL%x}
+    CR=$(printf '\rx')
+    CR=${CR%x}
+
+    case "$UMAMI_SCRIPT_SRC" in
+        *"$NL"*|*"$CR"*|*../*|*/..|*..*)
+            printf 'ERROR: UMAMI_SCRIPT_SRC contains invalid characters or traversal: %s\n' "$UMAMI_SCRIPT_SRC" >&2
+            exit 1
+            ;;
+    esac
+
+    case "$UMAMI_DOMAINS" in
+        *"$NL"*|*"$CR"*)
+            printf 'ERROR: UMAMI_DOMAINS contains invalid newline characters\n' >&2
+            exit 1
+            ;;
+    esac
+
     if ! printf '%s' "$UMAMI_SCRIPT_SRC" | grep -Eq '^(https://[A-Za-z0-9.-]+)?/[A-Za-z0-9._/-]+$'; then
         printf 'ERROR: UMAMI_SCRIPT_SRC contains invalid characters: %s\n' "$UMAMI_SCRIPT_SRC" >&2
         exit 1
